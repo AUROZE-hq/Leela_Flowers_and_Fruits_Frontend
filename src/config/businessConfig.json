@@ -1,0 +1,21 @@
+{
+  "businessName": "Leela Flowers and Fruits Cayambe",
+  "siteUrl": "https://www.leelaflowersandfruits.com",
+  "primaryCity": "Doha",
+  "country": "Qatar",
+  "countryCode": "QA",
+  "tagline": "Bringing Nature's Beauty to Qatar Homes",
+  "emailAddress": "info@leelaflowersandfruits.com",
+  "whatsappNumber": "+974 6686 2040",
+  "whatsappUrl": "https://wa.me/97466862040",
+  "instagramUsername": "leelaflowersandfruits",
+  "instagramUrl": "https://www.instagram.com/leelaflowersandfruits/",
+  "logoPath": "/images/leela-logo.jpeg",
+  "socialImagePath": "/images/bulk-wholesale-doha-sunset.webp",
+  "homepageTitle": "Leela Flowers & Fruits Qatar | Florist Doha",
+  "homepageDescription": "Leela Flowers and Fruits Cayambe in Doha, Qatar offers home and villa floral styling, wholesale flowers, and fresh-fruit supply for business enquiries.",
+  "homepageImageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset",
+  "publishedRoutes": [
+    "/"
+  ]
+}

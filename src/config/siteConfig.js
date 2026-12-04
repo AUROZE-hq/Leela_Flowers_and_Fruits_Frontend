@@ -1,0 +1,30 @@
+import business from './businessConfig.json'
+import { normalizeSiteUrl } from '../seo/seoMetadata'
+
+const configuredSiteUrl = import.meta.env.VITE_SITE_URL?.trim() || business.siteUrl
+
+export const siteConfig = {
+  businessName: business.businessName,
+  wordmark: 'LEELA',
+  tagline: business.tagline,
+  location: `${business.primaryCity}, ${business.country}`,
+  siteUrl: normalizeSiteUrl(configuredSiteUrl),
+  socialImagePath: business.socialImagePath,
+  logoPath: business.logoPath,
+  videoPath: '/videos/Deco1.mp4',
+  posterPath: '/images/loading-pencil-background.webp',
+  homeDecorationImagePath: '/images/home-decoration-living-room.webp',
+  wholesaleImagePath: '/images/bulk-wholesale-doha-sunset.webp',
+  instagramUsername: business.instagramUsername,
+  instagramUrl: business.instagramUrl,
+  whatsappUrl: business.whatsappUrl,
+  whatsappNumber: business.whatsappNumber,
+  emailAddress: business.emailAddress,
+  enquiryApiEndpoint: import.meta.env.VITE_ENQUIRY_API_URL?.trim() || '',
+  serviceValues: {
+    homeDecoration: 'home-decoration',
+    wholesale: 'bulk-wholesale',
+    hotelsEvents: 'hotels-events',
+    freshFruit: 'fresh-fruit',
+  },
+}
