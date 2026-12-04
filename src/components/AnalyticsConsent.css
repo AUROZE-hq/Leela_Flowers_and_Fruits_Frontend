@@ -1,0 +1,80 @@
+.analytics-consent {
+  position: fixed;
+  z-index: 90;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  width: min(540px, calc(100vw - 32px));
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid rgba(0, 60, 53, 0.18);
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--forest);
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 38, 32, 0.2);
+  gap: 18px;
+}
+
+.analytics-consent-copy {
+  min-width: 0;
+}
+
+.analytics-consent h2 {
+  margin: 0 0 6px;
+  color: var(--emerald);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.analytics-consent p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.analytics-consent .analytics-consent-error {
+  margin-top: 8px;
+  color: #a32121;
+}
+
+.analytics-consent-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column-reverse;
+  gap: 7px;
+}
+
+.analytics-consent-actions button {
+  min-height: 34px;
+  border: 1px solid var(--emerald);
+  border-radius: 3px;
+  padding: 6px 10px;
+  color: var(--emerald);
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analytics-consent-actions .analytics-consent-accept {
+  color: #fff;
+  background: var(--emerald);
+}
+
+@media (max-width: 520px) {
+  .analytics-consent {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .analytics-consent-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .analytics-consent-actions button {
+    flex: 1;
+  }
+}
