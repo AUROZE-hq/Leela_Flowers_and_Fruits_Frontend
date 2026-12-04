@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --emerald: #003c35;
+  --forest: #173c2d;
+  --gold: #d5aa55;
+  --white: #ffffff;
+  --rose: #c90025;
+  --ivory: #f8f6f0;
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: Raleway, "Segoe UI", Arial, sans-serif;
+  color: var(--emerald);
+  background: var(--ivory);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ivory);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--emerald);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(213, 170, 85, 0.78);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
