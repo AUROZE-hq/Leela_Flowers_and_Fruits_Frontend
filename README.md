@@ -48,7 +48,7 @@ Place the MP4 promotional video at:
 
 The video is configured for autoplay, mute, looping, and inline playback. If the file is unavailable, the page displays a branded Coming Soon fallback.
 
-## SEO setup
+## SEO setup.
 
 Business identity, the canonical production domain, verified contact details, homepage metadata, social-sharing image, and published routes are centralized in `src/config/businessConfig.json`.
 
