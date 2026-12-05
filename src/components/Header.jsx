@@ -1,5 +1,6 @@
 import { Camera, Mail, MessageCircle } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import useLanguage from '../i18n/useLanguage'
 import { trackEvent } from '../services/analytics'
@@ -33,7 +34,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand-link" href="/" aria-label={copy.header.homeLabel}>
+        <Link className="brand-link" to="/" aria-label={copy.header.homeLabel}>
           {!logoMissing && (
             <img
               className="brand-logo"
@@ -46,7 +47,23 @@ function Header() {
             <strong>{siteConfig.wordmark}</strong>
             <small>{siteConfig.businessName}</small>
           </span>
-        </a>
+        </Link>
+
+        <nav className="primary-nav" aria-label={copy.navigation.primary}>
+          <Link to="/">{copy.navigation.home}</Link>
+          <Link to="/about">{copy.navigation.about}</Link>
+          <Link to="/contact">{copy.navigation.contact}</Link>
+          <details className="primary-nav-services">
+            <summary>{copy.navigation.services}</summary>
+            <div className="primary-nav-dropdown">
+              <Link to="/flower-delivery-doha">{copy.navigation.flowerDelivery}</Link>
+              <Link to="/flower-bouquets-qatar">{copy.navigation.flowerBouquets}</Link>
+              <Link to="/home-flower-decoration">{copy.navigation.homeDecoration}</Link>
+              <Link to="/wholesale-flowers-qatar">{copy.navigation.wholesaleFlowers}</Link>
+              <Link to="/fresh-fruits-qatar">{copy.navigation.freshFruits}</Link>
+            </div>
+          </details>
+        </nav>
 
         <div className="header-actions">
           <div className="header-contact-details">

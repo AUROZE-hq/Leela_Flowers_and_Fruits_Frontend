@@ -10,10 +10,42 @@ const publicDirectory = resolve(projectRoot, 'public')
 const business = JSON.parse(await readFile(businessPath, 'utf8'))
 const env = loadEnv('production', projectRoot, '')
 const siteUrl = normalizeSiteUrl(env.VITE_SITE_URL?.trim() || business.siteUrl)
-const uniqueRoutes = [...new Set(business.publishedRoutes)]
+const routes = business.publishedRoutes
+const routeSet = new Set(routes)
 
-if (!uniqueRoutes.includes('/')) {
+if (!Array.isArray(routes) || !routeSet.has('/')) {
   throw new Error('The published route list must include the homepage route "/".')
+}
+
+if (routeSet.size !== routes.length) {
+  throw new Error('The published route list contains duplicate paths.')
+}
+
+if (routeSet.has('*') || routeSet.has('/404') || routeSet.has('/not-found')) {
+  throw new Error('Not Found routes must not be included in the published route list.')
+}
+
+const seoRoutes = Object.keys(business.seoPages || {})
+const missingSeoRoutes = routes.filter(route => route !== '/' && !seoRoutes.includes(route))
+const unpublishedSeoRoutes = seoRoutes.filter(route => !routeSet.has(route))
+
+if (missingSeoRoutes.length || unpublishedSeoRoutes.length) {
+  throw new Error(
+    `Published routes and SEO metadata routes must match. Missing metadata: ${missingSeoRoutes.join(', ') || 'none'}; unpublished metadata: ${unpublishedSeoRoutes.join(', ') || 'none'}.`,
+  )
+}
+
+const pages = routes.map(route => route === '/'
+  ? {
+      title: business.homepageTitle,
+      description: business.homepageDescription,
+    }
+  : business.seoPages[route])
+const titles = pages.map(page => page.title)
+const descriptions = pages.map(page => page.description)
+
+if (new Set(titles).size !== titles.length || new Set(descriptions).size !== descriptions.length) {
+  throw new Error('Published pages must have unique SEO titles and descriptions.')
 }
 
 function canonicalRouteUrl(route) {
@@ -40,7 +72,7 @@ function escapeXml(value) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...uniqueRoutes.map(route => `  <url><loc>${escapeXml(canonicalRouteUrl(route))}</loc></url>`),
+  ...routes.map(route => `  <url><loc>${escapeXml(canonicalRouteUrl(route))}</loc></url>`),
   '</urlset>',
   '',
 ].join('\n')

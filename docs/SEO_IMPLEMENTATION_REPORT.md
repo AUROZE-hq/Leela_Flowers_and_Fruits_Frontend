@@ -1,24 +1,26 @@
 # SEO Implementation Report
 
-## Scope
+## Current architecture
 
-The project is a React and Vite client-rendered Coming Soon website. The SEO implementation covers the single published homepage. No empty service or location pages have been added.
+The site uses React Router Framework Mode with Vite, prerendering the eight published routes and enabling SSR for requests that are not prerendered. The production build writes one HTML document per published route under `build/client` and a Node.js server bundle under `build/server`. The existing homepage design and shared application components are retained.
 
-## Existing state reviewed
-
-- The site had a generic title and description but no canonical URL, sitemap, robots file, structured data or verification-token configuration.
-- The site has one public route and no route-specific service pages.
-- Contact details were already supplied by the business owner and are retained in the central configuration.
-- The app has English and Arabic interface text on the same URL; it does not have separate localized URLs.
+The Vercel React Router preset is configured, and `vercel.json` aligns trailing-slash handling with the existing canonical URLs. No Vercel Preview or Production Deployment has been made; real deployment behavior still requires a Preview Deployment test.
 
 ## Changes implemented
 
+- Migrated the Vite app to React Router Framework Mode and configured its published-route prerender list from `src/config/businessConfig.json`.
+- Enabled SSR for non-prerendered requests and configured the wildcard Not Found loader to return HTTP 404. Added the official `@vercel/react-router` preset for Vercel's framework integration.
+- Added `vercel.json` with `trailingSlash: true` to match the current non-root canonical URL format; no generic rewrite was added.
+- Reused the existing page components and shared layout for the eight public routes, including the wildcard Not Found page. Not Found is not in the published-route configuration or sitemap.
+- Added route-specific titles, descriptions, canonicals, Open Graph/Twitter metadata, page headings, and JSON-LD page types. A build validator checks rendered HTML, uniqueness, image references, and sitemap coverage.
+- Added `@react-router/node` and `isbot` to runtime dependencies required by React Router's build/runtime integration; added `@react-router/dev` as a development dependency for the Vite framework plugin.
+- Updated the SEO file generator to validate published routes and create `sitemap.xml` and `robots.txt`.
+
 - Centralized verified identity, domain, Doha/Qatar location, contact links, social profile, logo, social image and current published routes in `src/config/businessConfig.json`.
-- Added build-time homepage title, description, canonical, Open Graph and Twitter metadata from that configuration.
-- Added JSON-LD for `Organization`, `Florist`, `WebSite` and `WebPage`. Schema includes only the known city/country, user-provided contacts and official Instagram profile.
-- Generated `public/sitemap.xml` and `public/robots.txt` from the published-route list and canonical site URL on production builds.
+- Added JSON-LD for `Organization`, `Florist`, `WebSite` and route-appropriate page types (`WebPage`, `AboutPage`, or `ContactPage`). Schema includes only the known city/country, owner-provided contacts and official Instagram profile.
+- Generated `public/sitemap.xml` and `public/robots.txt` from the published-route list and canonical site URL before production builds.
 - Added optional Google Search Console and Bing verification tags. No verification token is configured until the owner obtains one.
-- Added a no-JavaScript homepage text fallback. The interactive page remains client-rendered; the site was not migrated to another framework.
+- The eight published pages are statically prerendered; unmatched document requests are served by the React Router server bundle and return 404 from the wildcard route. Client-side navigation remains enabled.
 - Added accessible descriptive text for the promotional video and kept the existing metadata preload and video poster.
 - Existing service photos have descriptive alt text and are lazy-loaded below the fold. Decorative logo images use empty alt text.
 - Added optional GA4 event hooks for contact clicks, service enquiry actions, valid enquiry attempts, successful API submissions, and user-triggered video controls. The GA4 script does not load until a visitor grants analytics consent. No measurement ID is configured.
@@ -27,22 +29,25 @@ The project is a React and Vite client-rendered Coming Soon website. The SEO imp
 ## Published metadata and crawl coverage
 
 - Canonical host: `https://www.leelaflowersandfruits.com`
-- Published routes: homepage `/` only.
+- Published routes: `/`, `/about`, `/contact`, `/flower-delivery-doha`, `/flower-bouquets-qatar`, `/home-flower-decoration`, `/wholesale-flowers-qatar`, and `/fresh-fruits-qatar`.
 - Current title: `Leela Flowers & Fruits Qatar | Florist Doha`
 - Current description: `Leela Flowers and Fruits Cayambe in Doha, Qatar offers home and villa floral styling, wholesale flowers, and fresh-fruit supply for business enquiries.`
-- Sitemap: generated at `/sitemap.xml`; currently contains the homepage only.
+- Each page has a unique configured title, description, canonical, Open Graph title/description/image, and H1.
+- Sitemap: generated at `/sitemap.xml` from the eight published routes; the Not Found route is excluded.
 - Robots: generated at `/robots.txt`; allows crawling and points to the sitemap.
-- Canonical: absolute HTTPS root URL; query strings and alternate hostnames are not added as canonical routes.
+- Canonicals: absolute HTTPS URLs, with trailing slashes on non-root routes; query strings and alternate hostnames are not included.
 - `hreflang` is intentionally omitted: English and Arabic currently share one URL and do not have separate equivalent pages.
-- `Service` and `BreadcrumbList` schema are intentionally omitted until distinct service pages exist.
+- `Service` and `BreadcrumbList` schema are omitted because service details sufficient to support those claims have not been verified.
 
 ## Local-business data limitations
 
 No street address, postal code, opening hours, confirmed service-area list, prices, reviews or awards were supplied. They are therefore omitted from structured data and should not be invented. The schema contains only Doha and Qatar as the known locality/country. Confirm the exact address or service-area business status and actual coverage before adding more location claims.
 
-## Rendering and indexability decision
+## Rendering and indexability
 
-The site remains on Vite and React; a framework migration or full SSR stack was not justified for the current single-page site. SEO metadata and JSON-LD are emitted into the initial HTML at build time, and a concise no-JavaScript fallback is present. The interactive homepage itself remains client-rendered and initially shows the existing loading experience. After deployment, check Search Console's rendered-page inspection. If Google cannot reliably see the page content, add static prerendering before publishing the planned service routes.
+React Router's Vite integration builds and prerenders all eight configured public pages to `build/client`. SSR is enabled for requests without a prerendered file; the wildcard route returns an HTTP 404 and renders the existing Not Found page. That route is not included in the sitemap. The production build validates each published route's output file, unique metadata, canonical, Open Graph values, H1, initial content, structured-data type, and image reference.
+
+The local React Router server returned HTTP 200 for `/about` and HTTP 404 for an unknown path. Vercel's framework output-directory handling and deployed HTTP behavior still require confirmation on a Preview Deployment; no generic rewrite should be added because it can mask unknown paths with HTTP 200.
 
 ## Performance and media observations
 
@@ -57,7 +62,7 @@ The site remains on Vite and React; a framework migration or full SSR stack was 
 1. Deploy the site to the confirmed HTTPS domain.
 2. Add the domain property in Google Search Console and complete ownership verification. If using the HTML-tag method, set `VITE_GOOGLE_SITE_VERIFICATION` to the exact token.
 3. If using Bing Webmaster Tools, set `VITE_BING_SITE_VERIFICATION` to its exact token.
-4. Run `npm run build`, deploy `dist/`, then confirm the homepage metadata, verification tags, `/robots.txt` and `/sitemap.xml` in the deployed source.
+4. Run `npm run build`, configure the confirmed static output directory (`build/client`) in the hosting project, then confirm the page metadata, verification tags, `/robots.txt` and `/sitemap.xml` in the deployed source.
 5. Submit `https://www.leelaflowersandfruits.com/sitemap.xml` in both webmaster tools.
 6. Inspect the homepage's rendered HTML, canonical, mobile rendering, crawl/index status and Core Web Vitals. Monitor crawl and indexing reports after launch.
 

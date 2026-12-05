@@ -95,7 +95,7 @@
   margin-top: 15px;
 }
 
-.loading-brand-copy h1 {
+.loading-brand-heading {
   margin: 0;
   color: var(--emerald);
   font-family: Georgia, "Times New Roman", serif;
@@ -346,7 +346,7 @@
     margin-top: 8px;
   }
 
-  .loading-brand-copy h1 {
+  .loading-brand-heading {
     font-size: clamp(1.7rem, 8vw, 2.1rem);
   }
 
@@ -416,7 +416,7 @@
     margin-top: 18px;
   }
 
-  .loading-brand-copy h1 {
+  .loading-brand-heading {
     font-size: clamp(2.8rem, 4vw, 3.5rem);
   }
 
@@ -456,7 +456,7 @@
     width: min(120px, 20vh);
   }
 
-  .loading-brand-copy h1 {
+  .loading-brand-heading {
     font-size: 1.7rem;
   }
 

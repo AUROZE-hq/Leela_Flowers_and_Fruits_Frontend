@@ -116,7 +116,7 @@ function LoadingScreen({ onComplete }) {
         reduceMotion={shouldReduceMotion}
       />
 
-      <main className="loading-content">
+      <div className="loading-content">
         <div className="loading-logo-stage">
           <motion.div className="loading-logo-glow" style={{ opacity: logoHaloOpacity }} />
           <motion.div
@@ -139,7 +139,7 @@ function LoadingScreen({ onComplete }) {
         </div>
 
         <motion.div className="loading-brand-copy" style={{ opacity: brandOpacity, y: brandY }}>
-          <h1>LEELA</h1>
+          <p className="loading-brand-heading">LEELA</p>
           <p className="loading-business-name">FLOWERS AND FRUITS CAYAMBE</p>
           <p className="loading-tagline">Bringing Nature’s Beauty to Qatar Homes</p>
         </motion.div>
@@ -178,7 +178,7 @@ function LoadingScreen({ onComplete }) {
             <span className="loading-percent" aria-hidden="true">{percent}%</span>
           </div>
         </div>
-      </main>
+      </div>
 
       <button className="loading-skip" type="button" onClick={onComplete}>
         Skip intro

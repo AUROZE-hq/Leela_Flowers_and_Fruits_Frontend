@@ -2,20 +2,21 @@
 
 ## Scope and evidence
 
-This plan maps the keywords supplied for Leela Flowers and Fruits Cayambe to the current Coming Soon homepage and to future pages that should only be published after the corresponding service and coverage are confirmed. No search-volume or keyword-difficulty figures are claimed; none were supplied or independently measured.
+This plan maps the supplied keyword ideas to the current published routes and possible future content. No search-volume or keyword-difficulty figures are claimed; none were supplied or independently measured. Published pages describe enquiries and ask visitors to confirm availability and fulfilment details; their existence should not be read as confirmation of unverified coverage, guarantees, or service terms.
 
-The current site has one canonical public page: `/`. Do not create near-identical pages by swapping Qatar neighbourhood names.
+The current site has eight canonical public pages, each with a prerendered HTML document. Do not create near-identical pages by swapping Qatar neighbourhood names.
 
 ## English keyword groups
 
-| Search intent | Keyword opportunities | Current or recommended destination |
+| Search intent | Keyword opportunities | Current destination |
 | --- | --- | --- |
 | Brand and local discovery | Leela Flowers and Fruits Cayambe; florist Doha; flower shop Doha; florist Qatar; flower shop Qatar; flowers Qatar; fresh flowers Doha | Homepage `/` |
-| Delivery and online purchase | flower delivery Doha; flower delivery Qatar; online flower shop Qatar; buy flowers online Qatar; bouquet delivery Doha | Future `/services/flower-delivery-qatar` or `/services/flower-bouquets-doha`, only after ordering and delivery are available |
-| Bouquets and gifts | flower bouquets Qatar; birthday flowers Qatar; birthday bouquet Doha; anniversary flowers Qatar; romantic rose bouquet Qatar; red roses Doha; luxury flower gifts Qatar; Valentine's Day flowers Qatar; Mother's Day flowers Doha; graduation flowers Qatar; surprise flower delivery Doha | Future bouquet/gifting page or genuinely useful seasonal guides |
-| Home and event decoration | home floral decoration Qatar; villa flower decoration Doha; majlis flower decoration Qatar; wedding flower decoration Qatar; wedding florist Doha; luxury wedding flowers Qatar; event flower decoration Qatar; weekly flower decoration Doha | Homepage currently describes home/villa styling; create separate pages only for confirmed services |
-| Hotel and corporate supply | hotel flower decoration Doha; corporate flower arrangements Qatar; corporate flower supply Doha; flowers for hotels Qatar | Future `/services/hotel-corporate-flower-supply` after the service and relevant arrangements are confirmed |
-| Wholesale and fresh fruit | wholesale flowers Qatar; bulk flowers supplier Qatar; fresh flower supplier Doha; hotel flower supplier Qatar; wholesale roses Qatar; fresh fruit supplier Qatar | Homepage currently describes wholesale supply; future `/services/wholesale-flowers-qatar` and `/services/fresh-fruits-qatar` only when each has useful, distinct content |
+| About and contact | Leela Flowers and Fruits; contact florist Doha; contact flowers Qatar | `/about`, `/contact` |
+| Delivery and online purchase | flower delivery Doha; flower delivery Qatar; online flower shop Qatar; buy flowers online Qatar; bouquet delivery Doha | `/flower-delivery-doha`; availability, coverage, timing, and terms must be confirmed directly |
+| Bouquets and gifts | flower bouquets Qatar; birthday flowers Qatar; birthday bouquet Doha; anniversary flowers Qatar; romantic rose bouquet Qatar; red roses Doha; luxury flower gifts Qatar; Valentine's Day flowers Qatar; Mother's Day flowers Doha; graduation flowers Qatar; surprise flower delivery Doha | `/flower-bouquets-qatar`; confirm varieties, pricing, and fulfilment directly |
+| Home and event decoration | home floral decoration Qatar; villa flower decoration Doha; majlis flower decoration Qatar; wedding flower decoration Qatar; wedding florist Doha; luxury wedding flowers Qatar; event flower decoration Qatar; weekly flower decoration Doha | `/home-flower-decoration`; page content focuses on residential and villa styling |
+| Hotel and corporate supply | hotel flower decoration Doha; corporate flower arrangements Qatar; corporate flower supply Doha; flowers for hotels Qatar | `/wholesale-flowers-qatar`; only make specific supply or arrangement claims when confirmed |
+| Wholesale and fresh fruit | wholesale flowers Qatar; bulk flowers supplier Qatar; fresh flower supplier Doha; hotel flower supplier Qatar; wholesale roses Qatar; fresh fruit supplier Qatar | `/wholesale-flowers-qatar`, `/fresh-fruits-qatar`; confirm selection and terms directly |
 
 ## Long-tail topics
 
@@ -49,16 +50,16 @@ Doha is the verified primary city in the current business configuration. The fol
 | Status | Suggested page | Search focus | Publish when |
 | --- | --- | --- | --- |
 | Published | `/` | Brand, florist Doha, home/villa styling, wholesale and fresh-fruit enquiries | Current page |
-| Planned | `/services/flower-delivery-qatar` | Flower delivery Qatar / Doha | Delivery coverage, ordering and fulfilment details are confirmed |
-| Planned | `/services/flower-bouquets-doha` | Bouquets, gifting and online purchase | Bouquet range, purchase process and delivery details are confirmed |
-| Planned | `/services/wedding-flower-decoration-qatar` | Wedding floral decoration | Wedding service, portfolio and enquiry process are confirmed |
-| Planned | `/services/home-villa-floral-decoration` | Home, villa and majlis styling | Service details and original examples are available |
-| Planned | `/services/hotel-corporate-flower-supply` | Hotel and corporate supply | Contract, frequency and ordering information are confirmed |
-| Planned | `/services/wholesale-flowers-qatar` | Wholesale and bulk flowers | Product, buyer and supply details are confirmed |
-| Planned | `/services/fresh-fruits-qatar` | Fresh-fruit supply | Product range and fulfilment details are confirmed |
-| Conditional | `/locations/doha` and specific locality pages | Local service discovery | The page can provide distinct service and location information, not just a changed place name |
+| Published | `/about` | Business information and brand discovery | Review claims against confirmed business information |
+| Published | `/contact` | Contact and enquiry intent | Keep contact methods accurate |
+| Published | `/flower-delivery-doha` | Flower delivery Doha | Coverage, timing, and terms are confirmed directly with the business |
+| Published | `/flower-bouquets-qatar` | Flower bouquets Qatar | Confirm varieties, pricing, and fulfilment directly |
+| Published | `/home-flower-decoration` | Home and villa floral styling | Current page content |
+| Published | `/wholesale-flowers-qatar` | Wholesale flower business enquiries | Confirm available selection and terms directly |
+| Published | `/fresh-fruits-qatar` | Fresh-fruit business enquiries | Confirm selection and terms directly |
+| Conditional | `/locations/doha` and specific locality pages | Local service discovery | Publish only with distinct local information and confirmed coverage |
 
-Only published routes belong in the sitemap. Update `publishedRoutes` in `src/config/businessConfig.json` when a page is live and ready to be indexed.
+Only published routes belong in the sitemap. The current eight routes are listed in `publishedRoutes` in `src/config/businessConfig.json`; update that list when publication status changes.
 
 ## Content plan
 

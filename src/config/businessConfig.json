@@ -16,6 +16,71 @@
   "homepageDescription": "Leela Flowers and Fruits Cayambe in Doha, Qatar offers home and villa floral styling, wholesale flowers, and fresh-fruit supply for business enquiries.",
   "homepageImageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset",
   "publishedRoutes": [
-    "/"
-  ]
+    "/",
+    "/about",
+    "/contact",
+    "/flower-delivery-doha",
+    "/flower-bouquets-qatar",
+    "/home-flower-decoration",
+    "/wholesale-flowers-qatar",
+    "/fresh-fruits-qatar"
+  ],
+  "seoPages": {
+    "/about": {
+      "title": "About Leela Flowers & Fruits | Doha, Qatar",
+      "description": "Learn about Leela Flowers and Fruits Cayambe and its stated floral styling, flower supply, and fresh-fruit enquiries in Doha, Qatar.",
+      "h1": "Flowers and fresh fruits for Qatar",
+      "schemaType": "AboutPage",
+      "imagePath": "/images/home-decoration-living-room.webp",
+      "imageAlt": "Floral arrangement in a living room"
+    },
+    "/contact": {
+      "title": "Contact Leela Flowers & Fruits | Doha, Qatar",
+      "description": "Contact Leela Flowers and Fruits in Doha, Qatar by enquiry form, email or WhatsApp to discuss floral styling and business supply enquiries.",
+      "h1": "Contact Leela Flowers and Fruits",
+      "schemaType": "ContactPage",
+      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
+    },
+    "/flower-delivery-doha": {
+      "title": "Flower Delivery in Doha | Enquiries to Leela Flowers & Fruits",
+      "description": "Ask Leela about flower arrangements in Doha, Qatar. Confirm availability, delivery coverage, timing, and terms directly before arranging delivery.",
+      "h1": "Flower Delivery in Doha",
+      "schemaType": "WebPage",
+      "imagePath": "/images/home-decoration-living-room.webp",
+      "imageAlt": "Floral arrangement in a living room"
+    },
+    "/flower-bouquets-qatar": {
+      "title": "Flower Bouquets in Qatar | Leela Flowers & Fruits",
+      "description": "Enquire about natural flower bouquets in Qatar. Discuss arrangement preferences and confirm current varieties, pricing, and fulfilment directly.",
+      "h1": "Flower Bouquets in Qatar",
+      "schemaType": "WebPage",
+      "imagePath": "/images/home-decoration-living-room.webp",
+      "imageAlt": "Floral arrangement in a living room"
+    },
+    "/home-flower-decoration": {
+      "title": "Home Flower Decoration in Doha | Leela Flowers & Fruits",
+      "description": "Explore residential and villa floral styling for private villas, majlis spaces, weekly decoration, and special occasions in Doha.",
+      "h1": "Home Flower Decoration",
+      "schemaType": "WebPage",
+      "imagePath": "/images/home-decoration-living-room.webp",
+      "imageAlt": "Floral arrangement in a living room"
+    },
+    "/wholesale-flowers-qatar": {
+      "title": "Wholesale Flowers in Qatar | Business Enquiries | Leela Flowers & Fruits",
+      "description": "Business enquiries for selected wholesale flowers and fresh fruits for hotels, companies, event organisers, and business customers in Qatar.",
+      "h1": "Wholesale Flowers in Qatar",
+      "schemaType": "WebPage",
+      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
+    },
+    "/fresh-fruits-qatar": {
+      "title": "Fresh Fruits in Qatar | Business Enquiries | Leela Flowers & Fruits",
+      "description": "Enquire about fresh-fruit supply for hotels, companies, event organisers, and business customers in Doha, Qatar; confirm selection and terms directly.",
+      "h1": "Fresh Fruits in Qatar",
+      "schemaType": "WebPage",
+      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
+    }
+  }
 }

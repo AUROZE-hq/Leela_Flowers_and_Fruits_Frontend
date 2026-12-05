@@ -1,3 +1,5 @@
+import business from '../config/businessConfig.json' with { type: 'json' }
+
 function absoluteUrl(siteUrl, path) {
   return new URL(path, `${siteUrl}/`).toString()
 }
@@ -18,13 +20,45 @@ export function normalizeSiteUrl(value) {
   return url.origin
 }
 
-export function createHomepageStructuredData(config) {
-  const homepageUrl = `${config.siteUrl}/`
+function getSiteUrl() {
+  const configuredUrl = import.meta.env.VITE_SITE_URL?.trim() || business.siteUrl
+  return normalizeSiteUrl(configuredUrl)
+}
+
+function getPageData(path) {
+  if (path === '/') {
+    return {
+      title: business.homepageTitle,
+      description: business.homepageDescription,
+      h1: 'Coming Soon',
+      schemaType: 'WebPage',
+      imagePath: business.socialImagePath,
+      imageAlt: business.homepageImageAlt,
+    }
+  }
+
+  const page = business.seoPages[path]
+  if (!page) throw new Error(`SEO metadata is missing for published route: ${path}`)
+  return page
+}
+
+function canonicalRouteUrl(siteUrl, route) {
+  if (typeof route !== 'string' || !route.startsWith('/') || route.startsWith('//') || route.includes('?') || route.includes('#')) {
+    throw new Error(`Invalid canonical route: ${route}`)
+  }
+
+  const canonicalPath = route === '/'
+    ? '/'
+    : `/${route.split('/').filter(Boolean).join('/')}/`
+
+  return absoluteUrl(siteUrl, canonicalPath)
+}
+
+function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
+  const homepageUrl = `${siteUrl}/`
   const organizationId = `${homepageUrl}#organization`
-  const businessId = `${homepageUrl}#florist`
+  const floristId = `${homepageUrl}#florist`
   const websiteId = `${homepageUrl}#website`
-  const imageUrl = absoluteUrl(config.siteUrl, config.socialImagePath)
-  const logoUrl = absoluteUrl(config.siteUrl, config.logoPath)
 
   return {
     '@context': 'https://schema.org',
@@ -32,48 +66,48 @@ export function createHomepageStructuredData(config) {
       {
         '@type': 'Organization',
         '@id': organizationId,
-        name: config.businessName,
+        name: business.businessName,
         url: homepageUrl,
         logo: {
           '@type': 'ImageObject',
-          url: logoUrl,
+          url: absoluteUrl(siteUrl, business.logoPath),
         },
-        sameAs: [config.instagramUrl],
+        sameAs: [business.instagramUrl],
       },
       {
         '@type': 'Florist',
-        '@id': businessId,
-        name: config.businessName,
+        '@id': floristId,
+        name: business.businessName,
         url: homepageUrl,
-        description: config.homepageDescription,
-        image: imageUrl,
-        logo: logoUrl,
-        email: config.emailAddress,
-        telephone: config.whatsappNumber,
+        description: business.homepageDescription,
+        image: absoluteUrl(siteUrl, business.socialImagePath),
+        logo: absoluteUrl(siteUrl, business.logoPath),
+        email: business.emailAddress,
+        telephone: business.whatsappNumber,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: config.primaryCity,
-          addressCountry: config.countryCode,
+          addressLocality: business.primaryCity,
+          addressCountry: business.countryCode,
         },
-        sameAs: [config.instagramUrl],
+        sameAs: [business.instagramUrl],
         parentOrganization: { '@id': organizationId },
       },
       {
         '@type': 'WebSite',
         '@id': websiteId,
         url: homepageUrl,
-        name: config.businessName,
+        name: business.businessName,
         publisher: { '@id': organizationId },
         inLanguage: 'en',
       },
       {
-        '@type': 'WebPage',
-        '@id': `${homepageUrl}#webpage`,
-        url: homepageUrl,
-        name: config.homepageTitle,
-        description: config.homepageDescription,
+        '@type': page.schemaType,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: page.title,
+        description: page.description,
         isPartOf: { '@id': websiteId },
-        about: { '@id': businessId },
+        about: { '@id': floristId },
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: imageUrl,
@@ -84,50 +118,54 @@ export function createHomepageStructuredData(config) {
   }
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[character])
-}
-
-export function createSeoHeadHtml(config, verification = {}) {
-  const homepageUrl = `${config.siteUrl}/`
-  const imageUrl = absoluteUrl(config.siteUrl, config.socialImagePath)
-  const schema = JSON.stringify(createHomepageStructuredData(config)).replace(/</g, '\\u003c')
+export function createPageMeta(route) {
+  const page = getPageData(route)
+  const siteUrl = getSiteUrl()
+  const canonicalUrl = canonicalRouteUrl(siteUrl, route)
+  const imageUrl = absoluteUrl(siteUrl, page.imagePath)
+  const structuredData = createStructuredData(siteUrl, page, canonicalUrl, imageUrl)
   const tags = [
-    `<title>${escapeHtml(config.homepageTitle)}</title>`,
-    `<meta name="description" content="${escapeHtml(config.homepageDescription)}" />`,
-    `<link rel="canonical" href="${escapeHtml(homepageUrl)}" />`,
-    '<meta name="robots" content="index, follow" />',
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${escapeHtml(config.businessName)}" />`,
-    `<meta property="og:title" content="${escapeHtml(config.homepageTitle)}" />`,
-    `<meta property="og:description" content="${escapeHtml(config.homepageDescription)}" />`,
-    `<meta property="og:url" content="${escapeHtml(homepageUrl)}" />`,
-    `<meta property="og:locale" content="en_QA" />`,
-    `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(config.homepageImageAlt)}" />`,
-    '<meta property="og:image:width" content="1365" />',
-    '<meta property="og:image:height" content="768" />',
-    '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${escapeHtml(config.homepageTitle)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(config.homepageDescription)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
-    `<meta name="twitter:image:alt" content="${escapeHtml(config.homepageImageAlt)}" />`,
+    { title: page.title },
+    { name: 'description', content: page.description },
+    { tagName: 'link', rel: 'canonical', href: canonicalUrl },
+    { name: 'robots', content: 'index, follow' },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: business.businessName },
+    { property: 'og:title', content: page.title },
+    { property: 'og:description', content: page.description },
+    { property: 'og:url', content: canonicalUrl },
+    { property: 'og:locale', content: 'en_QA' },
+    { property: 'og:image', content: imageUrl },
+    { property: 'og:image:alt', content: page.imageAlt },
+    { property: 'og:image:width', content: '1365' },
+    { property: 'og:image:height', content: '768' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: page.title },
+    { name: 'twitter:description', content: page.description },
+    { name: 'twitter:image', content: imageUrl },
+    { name: 'twitter:image:alt', content: page.imageAlt },
+    { 'script:ld+json': structuredData },
   ]
 
+  const verification = {
+    google: import.meta.env.VITE_GOOGLE_SITE_VERIFICATION?.trim(),
+    bing: import.meta.env.VITE_BING_SITE_VERIFICATION?.trim(),
+  }
+
   if (verification.google) {
-    tags.push(`<meta name="google-site-verification" content="${escapeHtml(verification.google)}" />`)
+    tags.push({ name: 'google-site-verification', content: verification.google })
   }
 
   if (verification.bing) {
-    tags.push(`<meta name="msvalidate.01" content="${escapeHtml(verification.bing)}" />`)
+    tags.push({ name: 'msvalidate.01', content: verification.bing })
   }
 
-  tags.push(`<script type="application/ld+json">${schema}</script>`)
-  return tags.join('\n    ')
+  return tags
+}
+
+export function createNotFoundMeta() {
+  return [
+    { title: `Page Not Found | ${business.businessName}` },
+    { name: 'robots', content: 'noindex, nofollow' },
+  ]
 }

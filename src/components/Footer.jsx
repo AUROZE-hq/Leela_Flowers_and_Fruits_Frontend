@@ -1,4 +1,5 @@
 import { Camera, Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { Link } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import useLanguage from '../i18n/useLanguage'
 import { analyticsConfigured, openAnalyticsSettings, trackEvent } from '../services/analytics'
@@ -60,6 +61,17 @@ function Footer() {
               {copy.privacy.manage}
             </button>
           )}
+        </nav>
+        <nav className="footer-page-links" aria-label={copy.navigation.primary}>
+          <h2>{copy.navigation.pages}</h2>
+          <Link to="/">{copy.navigation.home}</Link>
+          <Link to="/about">{copy.navigation.about}</Link>
+          <Link to="/contact">{copy.navigation.contact}</Link>
+          <Link to="/flower-delivery-doha">{copy.navigation.flowerDelivery}</Link>
+          <Link to="/flower-bouquets-qatar">{copy.navigation.flowerBouquets}</Link>
+          <Link to="/home-flower-decoration">{copy.navigation.homeDecoration}</Link>
+          <Link to="/wholesale-flowers-qatar">{copy.navigation.wholesaleFlowers}</Link>
+          <Link to="/fresh-fruits-qatar">{copy.navigation.freshFruits}</Link>
         </nav>
       </div>
       <div className="footer-copyright">
