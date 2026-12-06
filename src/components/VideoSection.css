@@ -92,7 +92,8 @@
   text-transform: uppercase;
 }
 
-.hero-video-copy h1 {
+.hero-video-copy h1,
+.hero-display-title {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 8vw, 5.5rem);
@@ -186,7 +187,8 @@
     left: 10px;
   }
 
-  .hero-video-copy h1 {
+  .hero-video-copy h1,
+  .hero-display-title {
     font-size: clamp(1.65rem, 7.2vw, 2.4rem);
   }
 
@@ -217,7 +219,8 @@
 }
 
 @media (max-width: 360px) {
-  .hero-video-copy h1 {
+  .hero-video-copy h1,
+  .hero-display-title {
     font-size: 1.55rem;
   }
 
@@ -244,7 +247,8 @@
     bottom: clamp(40px, 5vw, 58px);
   }
 
-  .hero-video-copy h1 {
+  .hero-video-copy h1,
+  .hero-display-title {
     font-size: clamp(2.5rem, 6.2vw, 5rem);
   }
 

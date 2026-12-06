@@ -50,6 +50,63 @@
   line-height: 1.75;
 }
 
+.content-page-section {
+  max-width: 760px;
+  margin-top: 38px;
+  color: #53655d;
+  line-height: 1.8;
+}
+
+.content-page-section h2,
+.content-page-related h2,
+.contact-page-related h2 {
+  margin: 0 0 14px;
+  color: var(--emerald);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.content-page-section p {
+  margin: 0;
+}
+
+.content-page-subsection {
+  margin-top: 22px;
+}
+
+.content-page-subsection h3 {
+  margin: 0 0 8px;
+  color: var(--forest);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.content-page-related,
+.contact-page-related {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 60, 53, 0.18);
+}
+
+.content-page-related ul,
+.contact-page-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  gap: 12px 22px;
+  list-style: none;
+}
+
+.content-page-related a,
+.contact-page-related a {
+  color: var(--emerald);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .content-page-cta {
   display: inline-flex;
   width: fit-content;
@@ -71,9 +128,19 @@
   padding-top: 48px;
 }
 
+.contact-page-related {
+  width: min(100% - 48px, 920px);
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
 @media (max-width: 560px) {
   .content-page,
   .contact-page-heading {
+    width: calc(100% - 36px);
+  }
+
+  .contact-page-related {
     width: calc(100% - 36px);
   }
 }

@@ -17,7 +17,7 @@ function pageData(route) {
     return {
       title: business.homepageTitle,
       description: business.homepageDescription,
-      h1: 'Coming Soon',
+      h1: business.homepageH1,
       imagePath: business.socialImagePath,
       imageAlt: business.homepageImageAlt,
       schemaType: 'WebPage',
@@ -79,6 +79,11 @@ for (const route of business.publishedRoutes) {
 
   const description = findMeta(html, 'name', 'description')
   assert.equal(decodeHtml(description?.content || ''), page.description, `${route} has the wrong description`)
+  const robotsTags = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .map(match => htmlAttributes(match[0]))
+    .filter(attributes => attributes.name === 'robots')
+  assert.equal(robotsTags.length, 1, `${route} must have exactly one robots directive`)
+  assert.equal(robotsTags[0].content, 'index, follow', `${route} has the wrong robots directive`)
 
   const canonicalTags = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map(match => htmlAttributes(match[0]))
@@ -91,16 +96,32 @@ for (const route of business.publishedRoutes) {
   assert.equal(findMeta(html, 'property', 'og:image')?.content, expectedImage, `${route} has the wrong Open Graph image`)
   assert.equal(findMeta(html, 'property', 'og:url')?.content, expectedCanonical, `${route} has the wrong Open Graph URL`)
   assert.equal(decodeHtml(findMeta(html, 'property', 'og:image:alt')?.content || ''), page.imageAlt, `${route} has the wrong Open Graph image alt text`)
+  assert.equal(decodeHtml(findMeta(html, 'name', 'twitter:title')?.content || ''), page.title, `${route} has the wrong Twitter title`)
+  assert.equal(decodeHtml(findMeta(html, 'name', 'twitter:description')?.content || ''), page.description, `${route} has the wrong Twitter description`)
 
   const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(match => textContent(match[1]))
-  assert.ok(headings.includes(page.h1), `${route} is missing its configured H1 "${page.h1}"`)
+  assert.equal(headings.length, 1, `${route} must have exactly one H1`)
+  assert.equal(headings[0], page.h1, `${route} has the wrong H1`)
+  assert.ok([...html.matchAll(/<h2\b/gi)].length > 0, `${route} is missing an H2 heading`)
+  assert.ok([...html.matchAll(/<h3\b/gi)].length > 0, `${route} is missing an H3 heading`)
   assert.ok(decodeHtml(html).includes(page.description.slice(0, 40)), `${route} is missing meaningful initial page content`)
 
-  const jsonLdSource = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1]
-  assert.ok(jsonLdSource, `${route} is missing JSON-LD structured data`)
+  const jsonLdScripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
+  assert.equal(jsonLdScripts.length, 1, `${route} must have exactly one JSON-LD script`)
+  const jsonLdSource = jsonLdScripts[0][1]
   const jsonLd = JSON.parse(jsonLdSource)
+  const schemaTypes = jsonLd['@graph'].map(node => node['@type'])
+  assert.ok(schemaTypes.includes('Organization'), `${route} is missing Organization structured data`)
+  assert.ok(schemaTypes.includes('Florist'), `${route} is missing Florist structured data`)
+  assert.ok(schemaTypes.includes('WebSite'), `${route} is missing WebSite structured data`)
   const pageSchema = jsonLd['@graph'].find(node => node['@id'] === `${expectedCanonical}#webpage`)
   assert.equal(pageSchema?.['@type'], page.schemaType, `${route} has the wrong page structured data type`)
+
+  const imageTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => htmlAttributes(match[0]))
+  assert.ok(imageTags.every(attributes => attributes.alt !== undefined), `${route} has an image without an alt attribute`)
+  if (route !== '/') {
+    assert.ok(html.includes('aria-label="Related Leela Flowers and Fruits pages"'), `${route} is missing contextual internal links`)
+  }
 
   await access(resolve(publicDirectory, page.imagePath.slice(1)))
   titles.push(title)
@@ -114,9 +135,22 @@ assert.equal(new Set(canonicals).size, canonicals.length, 'Published canonical U
 assert.ok(!business.publishedRoutes.some(route => route === '*' || route.includes('not-found')), 'Not Found must not be published')
 
 const sitemap = await readFile(resolve(publicDirectory, 'sitemap.xml'), 'utf8')
-for (const route of business.publishedRoutes) {
-  assert.ok(sitemap.includes(`<loc>${canonicalUrl(route)}</loc>`), `Sitemap is missing ${route}`)
-}
+const sitemapLocations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
+assert.deepEqual(
+  sitemapLocations,
+  business.publishedRoutes.map(canonicalUrl),
+  'Sitemap must contain exactly the published canonical URLs in route order',
+)
 assert.ok(!sitemap.includes('/not-found'), 'Not Found must not appear in the sitemap')
+
+const robots = await readFile(resolve(publicDirectory, 'robots.txt'), 'utf8')
+assert.ok(robots.includes('User-agent: *'), 'robots.txt must define the default user agent')
+assert.ok(robots.includes('Allow: /'), 'robots.txt must allow published pages')
+assert.ok(!/^Disallow:\s*\/\s*$/m.test(robots), 'robots.txt must not block the entire site')
+assert.deepEqual(
+  [...robots.matchAll(/^Sitemap:\s*(.+)$/gm)].map(match => match[1]),
+  [`${siteUrl}/sitemap.xml`],
+  'robots.txt must reference exactly the configured sitemap URL',
+)
 
 console.info(`Validated static HTML, metadata, content, and structured data for ${business.publishedRoutes.length} routes.`)

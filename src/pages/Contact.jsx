@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import ConciergeSection from '../components/ConciergeSection'
 import useLanguage from '../i18n/useLanguage'
@@ -28,6 +29,14 @@ function Contact() {
           highlightService={false}
           sectionRef={null}
         />
+        <nav className="contact-page-related" aria-label={content.relatedLinksLabel}>
+          <h2>{content.relatedLinksTitle}</h2>
+          <ul>
+            {content.relatedLinks.map(link => (
+              <li key={link.href}><Link to={link.href}>{link.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </PageLayout>
   )

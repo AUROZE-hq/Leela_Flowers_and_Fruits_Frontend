@@ -14,6 +14,28 @@ function ContentPage({ content }) {
             {content.points.map(point => <li key={point}>{point}</li>)}
           </ul>
         )}
+        {content.sections?.map(section => (
+          <section className="content-page-section" key={section.title}>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {section.subsections?.map(subsection => (
+              <section className="content-page-subsection" key={subsection.title}>
+                <h3>{subsection.title}</h3>
+                <p>{subsection.text}</p>
+              </section>
+            ))}
+          </section>
+        ))}
+        {content.relatedLinks?.length > 0 && (
+          <nav className="content-page-related" aria-label={content.relatedLinksLabel}>
+            <h2>{content.relatedLinksTitle}</h2>
+            <ul>
+              {content.relatedLinks.map(link => (
+                <li key={link.href}><Link to={link.href}>{link.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <Link className="button-primary content-page-cta" to={content.ctaHref || '/contact'}>
           {content.cta}
         </Link>

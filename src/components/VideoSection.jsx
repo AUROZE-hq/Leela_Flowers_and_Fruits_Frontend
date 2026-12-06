@@ -72,7 +72,8 @@ function VideoSection() {
           <div className="hero-corner-label">{copy.hero.eyebrow}</div>
           <div className="hero-video-copy">
             <p className="hero-location">{copy.hero.location}</p>
-            <h1 id="hero-title">{copy.hero.title}</h1>
+            <h1 className="sr-only" id="hero-title">{copy.hero.seoTitle}</h1>
+            <p className="hero-display-title" aria-hidden="true">{copy.hero.title}</p>
             <span className="hero-gold-line" aria-hidden="true" />
             <p className="hero-subtitle">{copy.hero.subtitle}</p>
           </div>

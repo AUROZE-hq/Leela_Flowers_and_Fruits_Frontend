@@ -30,7 +30,7 @@ function getPageData(path) {
     return {
       title: business.homepageTitle,
       description: business.homepageDescription,
-      h1: 'Coming Soon',
+      h1: business.homepageH1,
       schemaType: 'WebPage',
       imagePath: business.socialImagePath,
       imageAlt: business.homepageImageAlt,

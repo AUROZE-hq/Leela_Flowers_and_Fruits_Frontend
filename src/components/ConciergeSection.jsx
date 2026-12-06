@@ -150,7 +150,7 @@ function ConciergeSection({ selectedService, onServiceChange, highlightService, 
         <div className="enquiry-form-panel">
           <div className="form-heading">
             <h3>{contact.formTitle}</h3>
-            <p>{contact.formDescription}</p>
+            <p>{siteConfig.enquiryApiEndpoint ? contact.formDescription : contact.formUnavailable}</p>
           </div>
 
           <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
