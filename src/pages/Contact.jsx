@@ -5,7 +5,7 @@ import { createPageMeta } from '../seo/seoMetadata'
 import PageLayout from './PageLayout'
 import './Pages.css'
 
-export function meta() {
+ export function meta() {
   return createPageMeta('/contact')
 }
 
