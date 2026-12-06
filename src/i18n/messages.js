@@ -20,7 +20,7 @@ const english = {
     about: {
       eyebrow: 'About Leela',
       title: 'Leela Flowers and Fruits Cayambe',
-      description: 'Leela Flowers and Fruits Cayambe presents floral styling and flower and fresh-fruit supply enquiries for homes and business customers in Doha, Qatar.',
+      description: 'Leela Flowers and Fruits Cayambe presents floral styling and flower and fresh-fruit supply enquiries for homes and business customers in Qatar.',
       imageAlt: 'Floral arrangement in a living room',
       points: [
         'The existing service range includes residential and villa floral styling, including majlis spaces and special occasions.',
@@ -29,7 +29,7 @@ const english = {
       ],
       sections: [{
         title: 'About Leela Flowers and Fruits Cayambe',
-        paragraphs: ['Leela Flowers and Fruits Cayambe is presented on this website as a Doha-based floral business serving enquiries from homes and business customers in Qatar.'],
+        paragraphs: ['The website describes Leela Flowers and Fruits Cayambe’s floral styling and flower and fresh-fruit enquiries for homes and business customers in Qatar.'],
         subsections: [
           { title: 'Floral styling for homes', text: 'The published information describes styling for private villas and majlis spaces, with arrangements for special occasions. Ask Leela to confirm current requirements and availability.' },
           { title: 'Flower and fresh-fruit business enquiries', text: 'Hotels, companies, event organisers and other business customers can enquire about the stated flower and fresh-fruit supply offering.' },
@@ -510,7 +510,7 @@ const arabic = {
     about: {
       eyebrow: 'عن ليلى',
       title: 'ليلى للزهور والفواكه كايامبي',
-      description: 'تقدم ليلى للزهور والفواكه كايامبي استفسارات حول تنسيق الزهور وتوريد الزهور والفواكه الطازجة للمنازل والعملاء التجاريين في الدوحة، قطر.',
+      description: 'تقدم ليلى للزهور والفواكه كايامبي استفسارات حول تنسيق الزهور وتوريد الزهور والفواكه الطازجة للمنازل والعملاء التجاريين في قطر.',
       imageAlt: 'تنسيق زهور في غرفة معيشة',
       points: [
         'تشمل الخدمات المذكورة تنسيق الزهور للمنازل والفلل، بما في ذلك المجالس والمناسبات الخاصة.',
@@ -519,7 +519,7 @@ const arabic = {
       ],
         sections: [{
           title: 'عن ليلى للزهور والفواكه كايامبي',
-          paragraphs: ['تُعرّف ليلى للزهور والفواكه كايامبي في هذا الموقع بأنها شركة تنسيق زهور في الدوحة، وتستقبل استفسارات المنازل والعملاء التجاريين في قطر.'],
+          paragraphs: ['يوضح الموقع أن ليلى للزهور والفواكه كايامبي تستقبل استفسارات تنسيق الزهور وتوريد الزهور والفواكه الطازجة للمنازل والعملاء التجاريين في قطر.'],
           subsections: [
             { title: 'تنسيق الزهور للمنازل', text: 'تذكر المعلومات المنشورة تنسيق الزهور للفلل الخاصة والمجالس والمناسبات. يرجى سؤال ليلى عن المتطلبات والتوفر الحالي.' },
             { title: 'استفسارات الزهور والفواكه للأعمال', text: 'يمكن للفنادق والشركات ومنظمي الفعاليات والعملاء التجاريين الاستفسار عن خدمات توريد الزهور والفواكه المذكورة.' },

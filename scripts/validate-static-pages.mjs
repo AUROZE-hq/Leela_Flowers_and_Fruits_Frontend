@@ -173,6 +173,8 @@ for (const { route, language } of variants) {
   assert.ok(schemaTypes.includes('Organization'), `${language}:${route} is missing Organization structured data`)
   assert.ok(schemaTypes.includes('Florist'), `${language}:${route} is missing Florist structured data`)
   assert.ok(schemaTypes.includes('WebSite'), `${language}:${route} is missing WebSite structured data`)
+  const identitySchemas = jsonLd['@graph'].filter(node => ['Organization', 'Florist'].includes(node['@type']))
+  assert.ok(identitySchemas.every(node => !('address' in node)), `${language}:${route} must not publish an unconfirmed business address`)
   const websiteSchema = jsonLd['@graph'].find(node => node['@type'] === 'WebSite')
   assert.deepEqual(websiteSchema.inLanguage, ['en-QA', 'ar-QA'], `${language}:${route} has incorrect WebSite languages`)
   const pageSchema = jsonLd['@graph'].find(node => node['@id'] === `${expectedCanonical}#webpage`)

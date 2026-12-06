@@ -162,11 +162,6 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl, language) {
         logo: absoluteUrl(siteUrl, business.logoPath),
         email: business.emailAddress,
         telephone: business.whatsappNumber,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: business.primaryCity,
-          addressCountry: business.countryCode,
-        },
         sameAs: [business.instagramUrl],
         parentOrganization: { '@id': organizationId },
       },
