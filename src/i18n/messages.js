@@ -11,6 +11,10 @@ const english = {
     homeDecoration: 'Home Flower Decoration',
     wholesaleFlowers: 'Wholesale Flowers Qatar',
     freshFruits: 'Fresh Fruits Qatar',
+    hotelDecoration: 'Hotel & Corporate Flower Decoration',
+    weddingEventDecoration: 'Wedding & Event Flower Decoration',
+    institutionalDecoration: 'Institutional Flower Decoration Qatar',
+    wholesaleFruits: 'Wholesale Fruits Qatar',
   },
   pages: {
     about: {
@@ -177,6 +181,181 @@ const english = {
       ],
       cta: 'Enquire about fresh fruits',
     },
+    hotelCorporateDecoration: {
+      eyebrow: 'Hospitality and workplace enquiries',
+      title: 'Hotel Flower Decoration Qatar',
+      description: 'Enquire about hotel flower decoration in Qatar with Leela Flowers and Fruits Cayambe. Share your venue and brief to discuss whether the requested arrangements can be supported.',
+      points: [],
+      image: {
+        src: '/images/home-decoration-living-room.webp',
+        alt: 'Floral arrangements displayed in an elegant living-room interior.',
+      },
+      sections: [
+        {
+          title: 'Hotel flower arrangements in Qatar',
+          paragraphs: ['Hotels considering floral decoration can share the areas, design preferences and practical requirements. Ask about hotel flower suppliers in Qatar and confirm the scope, timing, access, availability and terms directly.'],
+          subsections: [
+            { title: 'Reception and lobby arrangements', text: 'Reception flower decoration can be discussed for a specific entrance, lobby or guest area. Share the setting and desired style; no venue installation or completed hotel project is represented here.' },
+          ],
+        },
+        {
+          title: 'Corporate flower decoration and office arrangements in Doha',
+          paragraphs: ['For corporate flower decoration in Qatar or office flower arrangements in Doha, describe the rooms, intended use and preferred schedule. Corporate floral services in Doha are not listed with fixed packages, so confirm whether the requested scope is suitable.'],
+        },
+        {
+          title: 'Restaurant and hospitality decoration',
+          paragraphs: ['Restaurant flower decoration in Qatar can be raised as an enquiry for dining, entrance or shared areas. Provide any operating constraints and confirm practical arrangements with Leela before making plans.'],
+        },
+        {
+          title: 'Regular arrangements and maintenance enquiries',
+          paragraphs: ['Ask whether recurring floral arrangements or maintenance can be discussed. The website does not publish a regular service schedule, maintenance plan or related terms; confirm availability and responsibilities directly.'],
+        },
+      ],
+      faqTitle: 'Hotel flower decoration FAQs',
+      faqs: [
+        { question: 'Does Leela publish hotel decoration packages or rates?', answer: 'No hotel decoration packages or rates are published here. Share your venue, brief and timing to ask about scope, current availability and terms.' },
+        { question: 'Can I ask about regular arrangements or maintenance?', answer: 'Yes, you can raise those requirements in an enquiry. The website does not confirm a recurring schedule or maintenance service, so ask Leela to confirm what may be available.' },
+        { question: 'Are the images examples of completed hotel projects?', answer: 'No completed hotel project is documented by the image on this page. It shows a floral interior and should not be read as evidence of a hotel installation.' },
+      ],
+      relatedLinksTitle: 'Related Leela services',
+      relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
+      relatedLinks: [
+        { href: '/home-flower-decoration', label: 'Home Flower Decoration Qatar' },
+        { href: '/wholesale-flowers-qatar', label: 'Wholesale Flowers Qatar' },
+        { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
+      ],
+      cta: 'Make a business enquiry',
+    },
+    weddingEventDecoration: {
+      eyebrow: 'Wedding and event enquiries',
+      title: 'Wedding Flower Decoration Qatar',
+      description: 'Discuss wedding flower decoration in Qatar with Leela Flowers and Fruits Cayambe. Share your venue, date and floral brief to ask about suitability and availability.',
+      points: [],
+      image: {
+        src: '/images/Luxurious Floral Living Room.png',
+        alt: 'Flower arch and floral arrangements in an elegant indoor setting.',
+      },
+      sections: [
+        {
+          title: 'Wedding floral decoration in Qatar',
+          paragraphs: ['Wedding flowers in Doha can be discussed as a project enquiry. Share the venue, date, preferred style and areas to be decorated; confirm the design scope, availability and terms directly before making plans.'],
+        },
+        {
+          title: 'Bridal bouquets',
+          paragraphs: ['For a wedding bouquet in Qatar, describe the preferred shape, colours and flowers if known. No bouquet catalogue, flower varieties, prices or availability are published on this page.'],
+        },
+        {
+          title: 'Stage and entrance flower decoration',
+          paragraphs: ['Stage flower decoration and entrance arrangements can be included in an event brief. Provide venue dimensions, access details and any setup timing so the requirements can be reviewed.'],
+        },
+        {
+          title: 'Private and corporate events',
+          paragraphs: ['Event flower decoration in Qatar may be raised for private occasions or corporate events. For corporate event flower decoration, include the event type, venue and expected schedule; confirm whether the scope can be accommodated.'],
+        },
+        {
+          title: 'Custom floral arrangements',
+          paragraphs: ['If you are considering luxury wedding floral arrangements or a custom design, share references and practical requirements. A request is not a confirmed booking; agree availability, scope and terms directly with Leela.'],
+        },
+      ],
+      faqTitle: 'Wedding and event flower decoration FAQs',
+      faqs: [
+        { question: 'Are wedding packages or prices listed?', answer: 'No wedding packages or prices are published here. Send the date, venue and design brief to ask about a suitable scope and confirm terms.' },
+        { question: 'Can I enquire about bridal bouquets, stages or entrances?', answer: 'You may include those items in an enquiry. This page does not confirm that a particular design, flower or event date is available.' },
+        { question: 'Does the image show a completed Leela wedding?', answer: 'No completed wedding is documented by the image on this page. It is an image of floral arrangements in an indoor setting.' },
+      ],
+      relatedLinksTitle: 'Related flower services',
+      relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
+      relatedLinks: [
+        { href: '/flower-bouquets-qatar', label: 'Flower Bouquets Qatar' },
+        { href: '/home-flower-decoration', label: 'Home Flower Decoration Qatar' },
+        { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
+      ],
+      cta: 'Make an event enquiry',
+    },
+    institutionalDecoration: {
+      eyebrow: 'Institutional project enquiries',
+      title: 'Institutional Flower Decoration Qatar',
+      description: 'Explore institutional flower decoration enquiries in Qatar with Leela Flowers and Fruits Cayambe. Share a project brief to ask whether the requested scope can be considered.',
+      points: [],
+      image: {
+        src: '/images/Ornate Archway Overlooking Doha Skyline.png',
+        alt: 'Illustration of flowers and fruit beside the Doha skyline under an ornate archway.',
+      },
+      sections: [
+        {
+          title: 'Office and institutional arrangements',
+          paragraphs: ['Office flower decoration in Qatar can be raised for a workplace or institutional setting. Government office flower arrangements are not presented as an existing contract or approved service; provide the location and requirements for direct confirmation.'],
+        },
+        {
+          title: 'Public-space floral decoration',
+          paragraphs: ['For public space flower decoration in Qatar, describe the site, access conditions and intended use. Any permissions, safety requirements and project scope must be confirmed by the relevant parties before work is planned.'],
+        },
+        {
+          title: 'Reception and common-area arrangements',
+          paragraphs: ['Reception and shared-area arrangements can be described in an enquiry, including the space, preferred style and timing. The page does not represent a completed institutional installation.'],
+        },
+        {
+          title: 'Large-scale project enquiries',
+          paragraphs: ['For commercial floral services, large-scale floral decoration or institutional flower supply in Qatar, share a written brief, approximate scale, site information and target dates. No project capacity, government approval, certification or contract is claimed here.'],
+        },
+      ],
+      faqTitle: 'Institutional flower decoration FAQs',
+      faqs: [
+        { question: 'Does Leela claim government contracts, approvals or certifications?', answer: 'No. This page makes no claim of government contracts, approvals, certifications or completed institutional projects.' },
+        { question: 'Can Leela confirm capacity for a large-scale project?', answer: 'No project capacity is published here. Share the scope, site details and timing so Leela can respond to the specific enquiry.' },
+        { question: 'What should an institutional enquiry include?', answer: 'Include the organisation and site context, approximate areas or quantities, access requirements, target dates and any relevant project brief. Confirm permissions and terms with the responsible parties.' },
+      ],
+      relatedLinksTitle: 'Related business enquiries',
+      relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
+      relatedLinks: [
+        { href: '/hotel-corporate-flower-decoration', label: 'Hotel and Corporate Flower Decoration' },
+        { href: '/wholesale-flowers-qatar', label: 'Wholesale Flowers Qatar' },
+        { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
+      ],
+      cta: 'Make a project enquiry',
+    },
+    wholesaleFruits: {
+      eyebrow: 'Business fruit enquiries',
+      title: 'Wholesale Fruits Qatar',
+      description: 'Enquire about wholesale fruits in Qatar for business use. Share your requirements with Leela Flowers and Fruits Cayambe and confirm selection, availability and terms directly.',
+      points: [],
+      image: {
+        src: '/images/bulk-wholesale-doha-sunset.webp',
+        alt: 'Leela-branded vehicle beside flowers and crates of fruit in Doha at sunset.',
+      },
+      sections: [
+        {
+          title: 'Wholesale fruit supply in Qatar',
+          paragraphs: ['Businesses comparing bulk fruit suppliers in Qatar can ask about fresh fruit supply for business use and share approximate requirements. No fruit varieties, minimum quantities, prices or delivery guarantees are published here.'],
+        },
+        {
+          title: 'Fresh fruit selection',
+          paragraphs: ['The current fruit selection is not listed on this page. Ask a wholesale fruit supplier in Doha about the selection available at the time of enquiry and confirm product details before proceeding.'],
+        },
+        {
+          title: 'Hotel and hospitality supply enquiries',
+          paragraphs: ['Hotels and hospitality businesses can share their purchasing needs when asking about hotel fruit suppliers in Qatar. Confirm selection, quantities, schedule, availability and supply terms directly.'],
+        },
+        {
+          title: 'Corporate fruit supply and bulk orders',
+          paragraphs: ['For corporate fruit supply in Doha or another bulk order, include the business use, approximate quantity and required timing. No minimum order quantity or delivery coverage is stated; request confirmation for your specific location and requirements.'],
+        },
+      ],
+      faqTitle: 'Wholesale fruit enquiries FAQs',
+      faqs: [
+        { question: 'Which fruit varieties and prices are available?', answer: 'No current fruit list or prices are published here. Contact Leela to ask about the selection and confirm product details and pricing before proceeding.' },
+        { question: 'Is there a minimum bulk quantity?', answer: 'No minimum order quantity is published. Share the quantity you are considering and ask the team to confirm any applicable terms.' },
+        { question: 'Is delivery guaranteed throughout Qatar?', answer: 'No delivery coverage or guarantee is published. Provide the destination and request confirmation of availability, timing and terms.' },
+      ],
+      relatedLinksTitle: 'Related business enquiries',
+      relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
+      relatedLinks: [
+        { href: '/fresh-fruits-qatar', label: 'Fresh Fruits Qatar' },
+        { href: '/wholesale-flowers-qatar', label: 'Wholesale Flowers Qatar' },
+        { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
+      ],
+      cta: 'Make a wholesale enquiry',
+    },
     notFound: {
       eyebrow: 'Page not found',
       title: 'We could not find that page',
@@ -299,6 +478,10 @@ const arabic = {
     homeDecoration: 'تنسيق زهور المنازل',
     wholesaleFlowers: 'الزهور بالجملة في قطر',
     freshFruits: 'الفواكه الطازجة في قطر',
+    hotelDecoration: 'تنسيق الزهور للفنادق والشركات',
+    weddingEventDecoration: 'تنسيق زهور الأعراس والفعاليات',
+    institutionalDecoration: 'تنسيق الزهور للمؤسسات في قطر',
+    wholesaleFruits: 'الفواكه بالجملة في قطر',
   },
   pages: {
     about: {
@@ -464,6 +647,181 @@ const arabic = {
         { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
       ],
       cta: 'استفسروا عن الفواكه الطازجة',
+    },
+    hotelCorporateDecoration: {
+      eyebrow: 'استفسارات الضيافة وأماكن العمل',
+      title: 'تنسيق الزهور للفنادق في قطر',
+      description: 'استفسروا من ليلى للزهور والفواكه كايامبي عن تنسيق الزهور للفنادق في قطر. شاركوا تفاصيل الموقع والمتطلبات لمناقشة إمكانية تنفيذ التنسيقات المطلوبة.',
+      points: [],
+      image: {
+        src: '/images/home-decoration-living-room.webp',
+        alt: 'تنسيقات زهور معروضة في غرفة معيشة أنيقة.',
+      },
+      sections: [
+        {
+          title: 'تنسيقات الزهور للفنادق في قطر',
+          paragraphs: ['يمكن للفنادق المهتمة بتنسيق الزهور مشاركة المساحات والتفضيلات والتفاصيل العملية. استفسروا عن موردي زهور الفنادق في قطر، وأكدوا النطاق والتوقيت وإمكانية الوصول والتوفر والشروط مباشرة.'],
+          subsections: [
+            { title: 'تنسيق زهور الاستقبال والردهة', text: 'يمكن مناقشة تنسيق زهور الاستقبال لمدخل أو ردهة أو مساحة للضيوف. اشرحوا المكان والنمط المطلوب؛ ولا تمثل الصورة مشروعاً فندقياً منجزاً.' },
+          ],
+        },
+        {
+          title: 'تنسيق الزهور للشركات والمكاتب في الدوحة',
+          paragraphs: ['لاستفسارات تنسيق الزهور للشركات أو المكاتب في الدوحة، اشرحوا الغرف والاستخدام والجدول المفضل. لا تُعرض باقات ثابتة للخدمات التجارية؛ يرجى تأكيد ملاءمة النطاق المطلوب مباشرة.'],
+        },
+        {
+          title: 'تنسيق الزهور للمطاعم والضيافة',
+          paragraphs: ['يمكن الاستفسار عن تنسيق زهور المطاعم في قطر للمداخل أو مناطق الطعام أو المساحات المشتركة. اذكروا القيود التشغيلية وأكدوا الترتيبات العملية مع ليلى قبل التخطيط.'],
+        },
+        {
+          title: 'استفسارات التنسيقات الدورية والصيانة',
+          paragraphs: ['اسألوا عما إذا كان من الممكن مناقشة التنسيقات الدورية أو الصيانة. لا يحدد الموقع جدولاً دورياً أو خطة صيانة أو شروطاً لذلك؛ يرجى تأكيد التوفر والمسؤوليات مباشرة.'],
+        },
+      ],
+      faqTitle: 'الأسئلة الشائعة حول تنسيق زهور الفنادق',
+      faqs: [
+        { question: 'هل تنشر ليلى باقات أو أسعاراً لتنسيق الفنادق؟', answer: 'لا تُنشر هنا باقات أو أسعار لتنسيق الفنادق. شاركوا الموقع والمتطلبات والتوقيت للاستفسار عن النطاق والتوفر والشروط الحالية.' },
+        { question: 'هل يمكن الاستفسار عن التنسيقات الدورية أو الصيانة؟', answer: 'يمكنكم ذكر هذه المتطلبات في الاستفسار. لا يؤكد الموقع جدولاً دورياً أو خدمة صيانة؛ لذا يرجى سؤال ليلى عما قد يكون متاحاً.' },
+        { question: 'هل الصور أمثلة لمشاريع فندقية منجزة؟', answer: 'لا توثق الصورة في هذه الصفحة مشروعاً فندقياً منجزاً. إنها تعرض تنسيقات زهور في مساحة داخلية ولا تمثل تركيباً فندقياً.' },
+      ],
+      relatedLinksTitle: 'خدمات ليلى ذات الصلة',
+      relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
+      relatedLinks: [
+        { href: '/home-flower-decoration', label: 'تنسيق زهور المنازل في قطر' },
+        { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
+        { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
+      ],
+      cta: 'أرسلوا استفساراً تجارياً',
+    },
+    weddingEventDecoration: {
+      eyebrow: 'استفسارات الأعراس والفعاليات',
+      title: 'تنسيق زهور الأعراس في قطر',
+      description: 'ناقشوا استفسارات تنسيق زهور الأعراس في قطر مع ليلى للزهور والفواكه كايامبي. شاركوا الموقع والتاريخ والمتطلبات للسؤال عن الملاءمة والتوفر.',
+      points: [],
+      image: {
+        src: '/images/Luxurious Floral Living Room.png',
+        alt: 'قوس من الزهور وتنسيقات زهرية في مكان داخلي أنيق.',
+      },
+      sections: [
+        {
+          title: 'تنسيق زهور الأعراس في قطر',
+          paragraphs: ['يمكن مناقشة زهور الأعراس في الدوحة ضمن استفسار عن المشروع. شاركوا الموقع والتاريخ والنمط المفضل والمساحات المطلوبة، ثم أكدوا النطاق والتوفر والشروط مباشرة قبل التخطيط.'],
+        },
+        {
+          title: 'باقات العرائس',
+          paragraphs: ['لباقة عروس في قطر، اشرحوا الشكل والألوان والزهور المفضلة إن كانت معروفة. لا تُنشر في هذه الصفحة قائمة باقات أو أنواع زهور أو أسعار أو معلومات عن التوفر.'],
+        },
+        {
+          title: 'تنسيق زهور المنصة والمداخل',
+          paragraphs: ['يمكن إضافة تنسيق زهور المنصة والمدخل إلى متطلبات الفعالية. شاركوا أبعاد الموقع وتفاصيل الوصول ووقت التجهيز المطلوب لمراجعة المتطلبات.'],
+        },
+        {
+          title: 'الفعاليات الخاصة والشركات',
+          paragraphs: ['يمكن الاستفسار عن تنسيق زهور الفعاليات في قطر للمناسبات الخاصة أو التجارية. اذكروا نوع الفعالية وموقعها والجدول المتوقع، وأكدوا إمكانية تلبية النطاق المطلوب.'],
+        },
+        {
+          title: 'التنسيقات الزهرية حسب الطلب',
+          paragraphs: ['للتنسيقات الفاخرة أو التصاميم الخاصة، شاركوا الصور المرجعية والمتطلبات العملية. الاستفسار ليس حجزاً مؤكداً؛ اتفقوا مباشرة مع ليلى على التوفر والنطاق والشروط.'],
+        },
+      ],
+      faqTitle: 'الأسئلة الشائعة حول زهور الأعراس والفعاليات',
+      faqs: [
+        { question: 'هل تُنشر باقات الأعراس أو أسعارها؟', answer: 'لا تُنشر هنا باقات أو أسعار للأعراس. أرسلوا التاريخ والموقع ومتطلبات التصميم للاستفسار عن النطاق والشروط.' },
+        { question: 'هل يمكن الاستفسار عن باقات العرائس والمنصات والمداخل؟', answer: 'يمكنكم تضمين هذه العناصر في الاستفسار. لا تؤكد هذه الصفحة توفر تصميم أو زهرة أو تاريخ فعالية معين.' },
+        { question: 'هل تعرض الصورة حفل زفاف نفذته ليلى؟', answer: 'لا توثق الصورة في هذه الصفحة حفل زفاف منجزاً. إنها تعرض تنسيقات زهور في مكان داخلي.' },
+      ],
+      relatedLinksTitle: 'خدمات زهور ذات صلة',
+      relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
+      relatedLinks: [
+        { href: '/flower-bouquets-qatar', label: 'باقات الزهور في قطر' },
+        { href: '/home-flower-decoration', label: 'تنسيق زهور المنازل في قطر' },
+        { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
+      ],
+      cta: 'أرسلوا استفساراً عن الفعالية',
+    },
+    institutionalDecoration: {
+      eyebrow: 'استفسارات المشاريع المؤسسية',
+      title: 'تنسيق الزهور للمؤسسات في قطر',
+      description: 'استكشفوا استفسارات تنسيق الزهور للمؤسسات في قطر مع ليلى للزهور والفواكه كايامبي. شاركوا موجز المشروع للسؤال عن إمكانية دراسة النطاق المطلوب.',
+      points: [],
+      image: {
+        src: '/images/Ornate Archway Overlooking Doha Skyline.png',
+        alt: 'رسم توضيحي للزهور والفواكه بجوار أفق الدوحة تحت قوس مزخرف.',
+      },
+      sections: [
+        {
+          title: 'تنسيقات المكاتب والمؤسسات',
+          paragraphs: ['يمكن الاستفسار عن تنسيق زهور المكاتب في قطر لمساحة عمل أو مؤسسة. ولا تُعرض تنسيقات المكاتب الحكومية كعقد قائم أو خدمة معتمدة؛ يرجى مشاركة الموقع والمتطلبات للتأكيد المباشر.'],
+        },
+        {
+          title: 'تنسيق الزهور للمساحات العامة',
+          paragraphs: ['لتنسيق الزهور للمساحات العامة في قطر، اشرحوا الموقع وظروف الوصول والاستخدام المقصود. يجب على الأطراف المعنية تأكيد التصاريح ومتطلبات السلامة ونطاق المشروع قبل التخطيط لأي عمل.'],
+        },
+        {
+          title: 'تنسيقات الاستقبال والمساحات المشتركة',
+          paragraphs: ['يمكن وصف تنسيقات الاستقبال والمساحات المشتركة في الاستفسار، بما في ذلك المكان والنمط والتوقيت. ولا تمثل هذه الصفحة مشروعاً مؤسسياً منجزاً.'],
+        },
+        {
+          title: 'استفسارات المشاريع واسعة النطاق',
+          paragraphs: ['للاستفسار عن خدمات الزهور التجارية أو التنسيق واسع النطاق أو توريد الزهور للمؤسسات في قطر، أرسلوا موجزاً مكتوباً يوضح النطاق والموقع والتواريخ المطلوبة. لا ندعي هنا قدرة على تنفيذ مشروع أو اعتماداً حكومياً أو شهادة أو عقداً.'],
+        },
+      ],
+      faqTitle: 'الأسئلة الشائعة حول تنسيق الزهور للمؤسسات',
+      faqs: [
+        { question: 'هل تدعي ليلى وجود عقود أو موافقات أو شهادات حكومية؟', answer: 'لا. لا تدعي هذه الصفحة وجود عقود أو موافقات أو شهادات حكومية أو مشاريع مؤسسية منجزة.' },
+        { question: 'هل تؤكد ليلى قدرتها على تنفيذ مشروع واسع النطاق؟', answer: 'لا تُنشر هنا معلومات عن القدرة على تنفيذ المشاريع. شاركوا النطاق وتفاصيل الموقع والتوقيت لتلقي رد على الاستفسار المحدد.' },
+        { question: 'ما المعلومات التي ينبغي تضمينها في استفسار المؤسسة؟', answer: 'اذكروا الجهة وموقع العمل والمساحات أو الكميات التقريبية ومتطلبات الوصول والتواريخ وموجز المشروع. أكدوا التصاريح والشروط مع الجهات المسؤولة.' },
+      ],
+      relatedLinksTitle: 'استفسارات أعمال ذات صلة',
+      relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
+      relatedLinks: [
+        { href: '/hotel-corporate-flower-decoration', label: 'تنسيق الزهور للفنادق والشركات' },
+        { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
+        { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
+      ],
+      cta: 'أرسلوا استفساراً عن المشروع',
+    },
+    wholesaleFruits: {
+      eyebrow: 'استفسارات الفاكهة للأعمال',
+      title: 'الفواكه بالجملة في قطر',
+      description: 'استفسروا عن الفواكه بالجملة في قطر للاستخدام التجاري. شاركوا متطلباتكم مع ليلى للزهور والفواكه كايامبي وأكدوا الأصناف والتوفر والشروط مباشرة.',
+      points: [],
+      image: {
+        src: '/images/bulk-wholesale-doha-sunset.webp',
+        alt: 'مركبة تحمل علامة ليلى بجوار الزهور وصناديق الفاكهة في الدوحة عند الغروب.',
+      },
+      sections: [
+        {
+          title: 'توريد الفواكه بالجملة في قطر',
+          paragraphs: ['يمكن للشركات الراغبة في الفواكه الطازجة بالجملة في قطر إرسال استفسار يوضح الاستخدام والمتطلبات التقريبية. لا تُنشر هنا أنواع الفاكهة أو الحد الأدنى للكميات أو الأسعار أو ضمانات التوصيل.'],
+        },
+        {
+          title: 'اختيار الفاكهة الطازجة',
+          paragraphs: ['لا تُعرض قائمة الأصناف الحالية في هذه الصفحة. اسألوا مورد فواكه بالجملة في الدوحة عن الأصناف المتاحة وقت الاستفسار وأكدوا تفاصيل المنتجات قبل المتابعة.'],
+        },
+        {
+          title: 'استفسارات الفنادق والضيافة',
+          paragraphs: ['يمكن للفنادق وأعمال الضيافة مشاركة احتياجات الشراء عند الاستفسار عن موردي الفاكهة للفنادق في قطر. يرجى تأكيد الأصناف والكميات والجدول والتوفر وشروط التوريد مباشرة.'],
+        },
+        {
+          title: 'توريد الفاكهة للشركات والطلبات الكبيرة',
+          paragraphs: ['لتوريد الفاكهة للشركات في الدوحة أو لطلبية كبيرة، اذكروا الاستخدام التجاري والكمية التقريبية والتوقيت المطلوب. لا يُذكر حد أدنى للطلب أو نطاق للتوصيل؛ يرجى طلب تأكيد المتطلبات والموقع المحددين.'],
+        },
+      ],
+      faqTitle: 'الأسئلة الشائعة حول استفسارات الفواكه بالجملة',
+      faqs: [
+        { question: 'ما أنواع الفاكهة والأسعار المتاحة؟', answer: 'لا تُنشر هنا قائمة حالية بالفاكهة أو الأسعار. تواصلوا مع ليلى للاستفسار عن الأصناف وأكدوا تفاصيل المنتجات والأسعار قبل المتابعة.' },
+        { question: 'هل يوجد حد أدنى لكمية الطلب بالجملة؟', answer: 'لا يُنشر حد أدنى لكمية الطلب. اذكروا الكمية التي تفكرون بها واطلبوا من الفريق تأكيد أي شروط مطبقة.' },
+        { question: 'هل التوصيل مضمون في جميع أنحاء قطر؟', answer: 'لا يُنشر نطاق أو ضمان للتوصيل. اذكروا الوجهة واطلبوا تأكيد التوفر والتوقيت والشروط.' },
+      ],
+      relatedLinksTitle: 'استفسارات أعمال ذات صلة',
+      relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
+      relatedLinks: [
+        { href: '/fresh-fruits-qatar', label: 'الفواكه الطازجة في قطر' },
+        { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
+        { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
+      ],
+      cta: 'أرسلوا استفساراً عن الجملة',
     },
     notFound: {
       eyebrow: 'الصفحة غير موجودة',

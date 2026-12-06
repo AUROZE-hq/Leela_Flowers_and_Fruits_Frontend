@@ -40,6 +40,19 @@
   line-height: 1.85;
 }
 
+.content-page-image {
+  overflow: hidden;
+  margin: 30px 0 0;
+  border: 1px solid rgba(0, 60, 53, 0.18);
+  box-shadow: 0 18px 42px rgba(23, 60, 45, 0.12);
+}
+
+.content-page-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 .content-page-points {
   display: grid;
   max-width: 760px;

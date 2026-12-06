@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
 import { normalizeSiteUrl } from '../src/seo/seoMetadata.js'
+import { messages } from '../src/i18n/messages.js'
 
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const publicDirectory = resolve(projectRoot, 'public')
@@ -24,7 +25,10 @@ function pageData(route) {
     }
   }
 
-  return business.seoPages[route]
+  const page = business.seoPages[route]
+  if (!page?.faqKey) return page
+
+  return { ...page, faqs: messages.en.pages[page.faqKey]?.faqs }
 }
 
 function htmlAttributes(tag) {
@@ -76,6 +80,7 @@ for (const route of business.publishedRoutes) {
 
   const title = textContent(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '')
   assert.equal(title, page.title, `${route} has the wrong title`)
+  assert.ok(title.includes(page.h1), `${route} title must include its primary H1 target`)
 
   const description = findMeta(html, 'name', 'description')
   assert.equal(decodeHtml(description?.content || ''), page.description, `${route} has the wrong description`)
@@ -115,10 +120,33 @@ for (const route of business.publishedRoutes) {
   assert.ok(schemaTypes.includes('Florist'), `${route} is missing Florist structured data`)
   assert.ok(schemaTypes.includes('WebSite'), `${route} is missing WebSite structured data`)
   const pageSchema = jsonLd['@graph'].find(node => node['@id'] === `${expectedCanonical}#webpage`)
-  assert.equal(pageSchema?.['@type'], page.schemaType, `${route} has the wrong page structured data type`)
+  const pageSchemaTypes = Array.isArray(pageSchema?.['@type']) ? pageSchema['@type'] : [pageSchema?.['@type']]
+  assert.ok(pageSchemaTypes.includes(page.schemaType), `${route} has the wrong page structured data type`)
 
   const imageTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => htmlAttributes(match[0]))
   assert.ok(imageTags.every(attributes => attributes.alt !== undefined), `${route} has an image without an alt attribute`)
+  if (page.faqKey) {
+    assert.ok(imageTags.some(attributes => attributes.src === page.imagePath && attributes.alt === page.imageAlt), `${route} is missing its configured content image`)
+    assert.ok(Array.isArray(page.faqs) && page.faqs.length > 0, `${route} must have visible FAQ content`)
+    assert.ok(pageSchemaTypes.includes('FAQPage'), `${route} is missing FAQPage structured data`)
+    assert.deepEqual(
+      pageSchema.mainEntity?.map(item => ({
+        question: item.name,
+        answer: item.acceptedAnswer?.text,
+      })),
+      page.faqs.map(faq => ({
+        question: faq.question,
+        answer: faq.answer,
+      })),
+      `${route} FAQ structured data must match visible FAQ content`,
+    )
+    for (const faq of page.faqs) {
+      assert.ok(decodeHtml(html).includes(faq.question), `${route} is missing visible FAQ question "${faq.question}"`)
+      assert.ok(decodeHtml(html).includes(faq.answer), `${route} is missing visible FAQ answer for "${faq.question}"`)
+    }
+  } else {
+    assert.ok(!pageSchemaTypes.includes('FAQPage'), `${route} must not include FAQPage structured data without FAQs`)
+  }
   if (route !== '/') {
     assert.ok(html.includes('aria-label="Related Leela Flowers and Fruits pages"'), `${route} is missing contextual internal links`)
   }

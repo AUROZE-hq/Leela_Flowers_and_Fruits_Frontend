@@ -1,4 +1,5 @@
 import business from '../config/businessConfig.json' with { type: 'json' }
+import { messages } from '../i18n/messages.js'
 
 function absoluteUrl(siteUrl, path) {
   return new URL(path, `${siteUrl}/`).toString()
@@ -39,7 +40,14 @@ function getPageData(path) {
 
   const page = business.seoPages[path]
   if (!page) throw new Error(`SEO metadata is missing for published route: ${path}`)
-  return page
+  if (!page.faqKey) return page
+
+  const faqs = messages.en.pages[page.faqKey]?.faqs
+  if (!Array.isArray(faqs) || faqs.length === 0) {
+    throw new Error(`FAQ content is missing for SEO page: ${path}`)
+  }
+
+  return { ...page, faqs }
 }
 
 function canonicalRouteUrl(siteUrl, route) {
@@ -59,6 +67,31 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
   const organizationId = `${homepageUrl}#organization`
   const floristId = `${homepageUrl}#florist`
   const websiteId = `${homepageUrl}#website`
+  const pageSchema = {
+    '@type': page.faqs?.length ? [page.schemaType, 'FAQPage'] : page.schemaType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: page.title,
+    description: page.description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': floristId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: imageUrl,
+    },
+    inLanguage: 'en',
+  }
+
+  if (page.faqs?.length) {
+    pageSchema.mainEntity = page.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    }))
+  }
 
   return {
     '@context': 'https://schema.org',
@@ -100,20 +133,7 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
         publisher: { '@id': organizationId },
         inLanguage: 'en',
       },
-      {
-        '@type': page.schemaType,
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: page.title,
-        description: page.description,
-        isPartOf: { '@id': websiteId },
-        about: { '@id': floristId },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: imageUrl,
-        },
-        inLanguage: 'en',
-      },
+      pageSchema,
     ],
   }
 }

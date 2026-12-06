@@ -24,7 +24,11 @@
     "/flower-bouquets-qatar",
     "/home-flower-decoration",
     "/wholesale-flowers-qatar",
-    "/fresh-fruits-qatar"
+    "/fresh-fruits-qatar",
+    "/hotel-corporate-flower-decoration",
+    "/wedding-event-flower-decoration",
+    "/institutional-flower-decoration-qatar",
+    "/wholesale-fruits-qatar"
   ],
   "seoPages": {
     "/about": {
@@ -82,6 +86,42 @@
       "schemaType": "WebPage",
       "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
       "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
+    },
+    "/hotel-corporate-flower-decoration": {
+      "title": "Hotel Flower Decoration Qatar | Leela Flowers and Fruits",
+      "description": "Enquire about hotel flower decoration in Qatar for hospitality and office spaces. Share your brief and confirm scope, availability and terms directly.",
+      "h1": "Hotel Flower Decoration Qatar",
+      "schemaType": "WebPage",
+      "faqKey": "hotelCorporateDecoration",
+      "imagePath": "/images/home-decoration-living-room.webp",
+      "imageAlt": "Floral arrangements displayed in an elegant living-room interior."
+    },
+    "/wedding-event-flower-decoration": {
+      "title": "Wedding Flower Decoration Qatar | Leela Flowers and Fruits",
+      "description": "Discuss wedding flower decoration in Qatar, including bouquets and event styling. Share your venue and brief to confirm scope, availability and terms.",
+      "h1": "Wedding Flower Decoration Qatar",
+      "schemaType": "WebPage",
+      "faqKey": "weddingEventDecoration",
+      "imagePath": "/images/Luxurious Floral Living Room.png",
+      "imageAlt": "Flower arch and floral arrangements in an elegant indoor setting."
+    },
+    "/institutional-flower-decoration-qatar": {
+      "title": "Institutional Flower Decoration Qatar | Leela",
+      "description": "Institutional flower decoration enquiries in Qatar for offices and public spaces. Share a project brief; confirm scope, permissions and terms directly.",
+      "h1": "Institutional Flower Decoration Qatar",
+      "schemaType": "WebPage",
+      "faqKey": "institutionalDecoration",
+      "imagePath": "/images/Ornate Archway Overlooking Doha Skyline.png",
+      "imageAlt": "Illustration of flowers and fruit beside the Doha skyline under an ornate archway."
+    },
+    "/wholesale-fruits-qatar": {
+      "title": "Wholesale Fruits Qatar | Leela Flowers and Fruits",
+      "description": "Wholesale fruit enquiries in Qatar for hotels and businesses. Ask about selection and terms; prices, minimums and delivery coverage are not listed.",
+      "h1": "Wholesale Fruits Qatar",
+      "schemaType": "WebPage",
+      "faqKey": "wholesaleFruits",
+      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imageAlt": "Leela-branded vehicle beside flowers and crates of fruit in Doha at sunset."
     }
   }
 }

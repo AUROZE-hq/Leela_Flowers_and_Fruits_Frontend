@@ -61,6 +61,10 @@ function Header() {
               <Link to="/home-flower-decoration">{copy.navigation.homeDecoration}</Link>
               <Link to="/wholesale-flowers-qatar">{copy.navigation.wholesaleFlowers}</Link>
               <Link to="/fresh-fruits-qatar">{copy.navigation.freshFruits}</Link>
+              <Link to="/hotel-corporate-flower-decoration">{copy.navigation.hotelDecoration}</Link>
+              <Link to="/wedding-event-flower-decoration">{copy.navigation.weddingEventDecoration}</Link>
+              <Link to="/institutional-flower-decoration-qatar">{copy.navigation.institutionalDecoration}</Link>
+              <Link to="/wholesale-fruits-qatar">{copy.navigation.wholesaleFruits}</Link>
             </div>
           </details>
         </nav>
