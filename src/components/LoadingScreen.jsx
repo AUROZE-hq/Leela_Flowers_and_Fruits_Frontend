@@ -7,6 +7,8 @@ import {
   useReducedMotion,
   useTransform,
 } from 'framer-motion'
+import { siteConfig } from '../config/siteConfig'
+import useLanguage from '../i18n/useLanguage'
 import IllustratedLoadingScene from './loading/IllustratedLoadingScene'
 import './LoadingScreen.css'
 
@@ -15,6 +17,7 @@ const ARTWORK_PATH = '/images/loading-pencil-background.webp'
 const LOADING_ASSETS = [LOGO_PATH, ARTWORK_PATH]
 
 function LoadingScreen({ onComplete }) {
+  const { copy } = useLanguage()
   const [logoMissing, setLogoMissing] = useState(false)
   const [artworkMissing, setArtworkMissing] = useState(false)
   const [assetsReady, setAssetsReady] = useState(false)
@@ -108,7 +111,7 @@ function LoadingScreen({ onComplete }) {
       className="loading-screen"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: shouldReduceMotion ? 0.1 : 0.2, ease: 'easeInOut' } }}
-      aria-label="Loading Leela Flowers and Fruits Cayambe"
+      aria-label={copy.loading.ariaLabel}
     >
       <IllustratedLoadingScene
         progress={progress}
@@ -128,6 +131,8 @@ function LoadingScreen({ onComplete }) {
                 className="loading-logo"
                 src={LOGO_PATH}
                 alt="Leela Flowers and Fruits Cayambe"
+                width={siteConfig.imageDimensions[LOGO_PATH].width}
+                height={siteConfig.imageDimensions[LOGO_PATH].height}
                 onError={() => setLogoMissing(true)}
               />
             ) : (
@@ -141,7 +146,7 @@ function LoadingScreen({ onComplete }) {
         <motion.div className="loading-brand-copy" style={{ opacity: brandOpacity, y: brandY }}>
           <p className="loading-brand-heading">LEELA</p>
           <p className="loading-business-name">FLOWERS AND FRUITS CAYAMBE</p>
-          <p className="loading-tagline">Bringing Nature’s Beauty to Qatar Homes</p>
+          <p className="loading-tagline">{copy.hero.subtitle}</p>
         </motion.div>
 
         <svg className="loading-ornament" viewBox="0 0 180 22" aria-hidden="true">
@@ -162,13 +167,13 @@ function LoadingScreen({ onComplete }) {
 
         <div className="loading-progress">
           <p className="loading-progress-label" aria-live="polite">
-            {percent >= 100 ? 'Your Floral Experience Is Ready' : 'Preparing Your Floral Experience...'}
+            {percent >= 100 ? copy.loading.ready : copy.loading.preparing}
           </p>
           <div className="loading-progress-row">
             <div
               className="loading-progress-track"
               role="progressbar"
-              aria-label="Floral experience loading progress"
+              aria-label={copy.loading.progressLabel}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percent}
@@ -181,7 +186,7 @@ function LoadingScreen({ onComplete }) {
       </div>
 
       <button className="loading-skip" type="button" onClick={onComplete}>
-        Skip intro
+        {copy.loading.skip}
       </button>
     </motion.div>
   )

@@ -7,6 +7,9 @@ const business = JSON.parse(
 
 export default {
   ssr: true,
-  prerender: business.publishedRoutes,
+  prerender: [
+    ...business.publishedRoutes,
+    ...business.publishedRoutes.map(route => route === '/' ? '/ar' : `/ar${route}`),
+  ],
   presets: [vercelPreset()],
 }

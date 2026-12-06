@@ -1,6 +1,7 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useState } from 'react'
 import ConciergeSection from '../components/ConciergeSection'
+import { getLocaleRoute, getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
 import { createPageMeta } from '../seo/seoMetadata'
 import PageLayout from './PageLayout'
@@ -11,6 +12,8 @@ export function meta() {
 }
 
 function Contact() {
+  const { pathname } = useLocation()
+  const { language } = getLocaleRoute(pathname)
   const { copy } = useLanguage()
   const [selectedService, setSelectedService] = useState('')
   const content = copy.pages.contact
@@ -33,7 +36,7 @@ function Contact() {
           <h2>{content.relatedLinksTitle}</h2>
           <ul>
             {content.relatedLinks.map(link => (
-              <li key={link.href}><Link to={link.href}>{link.label}</Link></li>
+              <li key={link.href}><Link to={getLocalizedPath(link.href, language)}>{link.label}</Link></li>
             ))}
           </ul>
         </nav>

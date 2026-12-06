@@ -21,6 +21,7 @@ const english = {
       eyebrow: 'About Leela',
       title: 'Leela Flowers and Fruits Cayambe',
       description: 'Leela Flowers and Fruits Cayambe presents floral styling and flower and fresh-fruit supply enquiries for homes and business customers in Doha, Qatar.',
+      imageAlt: 'Floral arrangement in a living room',
       points: [
         'The existing service range includes residential and villa floral styling, including majlis spaces and special occasions.',
         'The website also describes flower and fresh-fruit supply for hotels, companies, event organisers and other business customers.',
@@ -47,6 +48,7 @@ const english = {
       eyebrow: 'Get in touch',
       title: 'Contact Leela Flowers and Fruits',
       description: 'Contact Leela in Doha, Qatar by email or WhatsApp to discuss floral styling and business supply enquiries.',
+      imageAlt: 'Leela flowers and fresh fruit beside a delivery truck in Doha at sunset',
       relatedLinksTitle: 'Explore services',
       relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
       relatedLinks: [
@@ -59,6 +61,7 @@ const english = {
       eyebrow: 'Flowers in Doha',
       title: 'Flower Delivery Doha',
       description: 'Ask Leela about flower arrangements and whether delivery can be arranged for your location in Doha.',
+      imageAlt: 'Floral arrangement in a living room',
       points: [
         'Tell us the type of arrangement and occasion you have in mind.',
         'Please contact us to confirm current availability, delivery coverage, timing and terms.',
@@ -83,6 +86,7 @@ const english = {
       eyebrow: 'Flower arrangements',
       title: 'Flower Bouquets Qatar',
       description: 'For bouquet enquiries in Qatar, contact Leela to discuss natural flowers, arrangement preferences and current availability.',
+      imageAlt: 'Floral arrangement in a living room',
       points: [
         'Share the occasion and the style of arrangement you are looking for.',
         'The team can discuss available flowers and requirements directly.',
@@ -99,6 +103,7 @@ const english = {
       relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
       relatedLinks: [
         { href: '/flower-delivery-doha', label: 'Flower Delivery Doha' },
+        { href: '/home-flower-decoration', label: 'Home Flower Decoration Qatar' },
         { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
       ],
       cta: 'Enquire about flowers',
@@ -107,6 +112,7 @@ const english = {
       eyebrow: 'Residential floral styling',
       title: 'Home Flower Decoration Qatar',
       description: 'Bring the warmth of Cayambe blooms into your home with considered arrangements for private villas, welcoming majlis spaces and meaningful occasions.',
+      imageAlt: 'Floral arrangement in a living room',
       points: [
         'Private villas',
         'Majlis styling',
@@ -134,6 +140,7 @@ const english = {
       eyebrow: 'Business enquiries',
       title: 'Wholesale Flowers Qatar',
       description: 'Leela describes a supply of carefully selected flowers and fresh fruits for hotels, companies, event organisers and business customers.',
+      imageAlt: 'Leela flowers and fresh fruit beside a delivery truck in Doha at sunset',
       points: [
         'Cayambe roses and fresh flower supply',
         'Hotel and corporate supply enquiries',
@@ -152,6 +159,7 @@ const english = {
       relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
       relatedLinks: [
         { href: '/fresh-fruits-qatar', label: 'Fresh Fruits Qatar' },
+        { href: '/hotel-corporate-flower-decoration', label: 'Hotel and Corporate Flower Decoration' },
         { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
       ],
       cta: 'Enquire about wholesale',
@@ -160,6 +168,7 @@ const english = {
       eyebrow: 'Fresh-fruit supply',
       title: 'Fresh Fruits Qatar',
       description: 'Fresh-fruit supply is part of Leela’s stated business enquiry offering for hotels, companies, event organisers and other business customers.',
+      imageAlt: 'Leela flowers and fresh fruit beside a delivery truck in Doha at sunset',
       points: [
         'Share the type and quantity of fruit you are enquiring about.',
         'Product selection, availability and supply terms need to be confirmed directly.',
@@ -177,6 +186,7 @@ const english = {
       relatedLinksLabel: 'Related Leela Flowers and Fruits pages',
       relatedLinks: [
         { href: '/wholesale-flowers-qatar', label: 'Wholesale Flowers Qatar' },
+        { href: '/wholesale-fruits-qatar', label: 'Wholesale Fruits Qatar' },
         { href: '/contact', label: 'Contact Leela Flowers and Fruits' },
       ],
       cta: 'Enquire about fresh fruits',
@@ -232,7 +242,8 @@ const english = {
       description: 'Discuss wedding flower decoration in Qatar with Leela Flowers and Fruits Cayambe. Share your venue, date and floral brief to ask about suitability and availability.',
       points: [],
       image: {
-        src: '/images/Luxurious Floral Living Room.png',
+        src: '/images/luxurious-floral-living-room.webp',
+        fallbackSrc: '/images/luxurious-floral-living-room.png',
         alt: 'Flower arch and floral arrangements in an elegant indoor setting.',
       },
       sections: [
@@ -278,7 +289,8 @@ const english = {
       description: 'Explore institutional flower decoration enquiries in Qatar with Leela Flowers and Fruits Cayambe. Share a project brief to ask whether the requested scope can be considered.',
       points: [],
       image: {
-        src: '/images/Ornate Archway Overlooking Doha Skyline.png',
+        src: '/images/ornate-archway-overlooking-doha-skyline.webp',
+        fallbackSrc: '/images/ornate-archway-overlooking-doha-skyline.png',
         alt: 'Illustration of flowers and fruit beside the Doha skyline under an ornate archway.',
       },
       sections: [
@@ -380,13 +392,23 @@ const english = {
     title: 'Coming Soon',
     seoTitle: 'Leela Flowers and Fruits Qatar',
     subtitle: "Bringing Nature's Beauty to Qatar Homes",
+    introduction: 'Leela Flowers and Fruits Cayambe introduction',
+    videoControls: 'Video controls',
     videoDescription: 'A short introduction to Leela Flowers and Fruits Cayambe and its floral experience in Qatar.',
+    seoDescription: 'Leela Flowers and Fruits Cayambe offers home floral styling and business enquiries about flowers and fresh-fruit supply in Doha, Qatar.',
     play: 'Play video',
     pause: 'Pause video',
     mute: 'Unmute video',
     unmute: 'Mute video',
     posterAlt: 'Illustration of flowers, fresh fruit and Doha architecture',
     playbackError: 'Video playback could not start. Use the play button to try again.',
+  },
+  loading: {
+    ariaLabel: 'Loading Leela Flowers and Fruits Cayambe',
+    progressLabel: 'Floral experience loading progress',
+    preparing: 'Preparing Your Floral Experience...',
+    ready: 'Your Floral Experience Is Ready',
+    skip: 'Skip intro',
   },
   services: {
     eyebrow: 'Thoughtfully arranged for Qatar',
@@ -449,6 +471,7 @@ const english = {
     brandLabel: 'Natural floral beauty',
     tagline: "Bringing Nature's Beauty to Qatar Homes.",
     location: 'Location',
+    locationValue: 'Doha, Qatar',
     hours: 'Working Hours',
     hoursPending: 'To Be Announced',
     connect: 'Connect with us',
@@ -486,8 +509,9 @@ const arabic = {
   pages: {
     about: {
       eyebrow: 'عن ليلى',
-        title: 'ليلى للزهور والفواكه كايامبي',
+      title: 'ليلى للزهور والفواكه كايامبي',
       description: 'تقدم ليلى للزهور والفواكه كايامبي استفسارات حول تنسيق الزهور وتوريد الزهور والفواكه الطازجة للمنازل والعملاء التجاريين في الدوحة، قطر.',
+      imageAlt: 'تنسيق زهور في غرفة معيشة',
       points: [
         'تشمل الخدمات المذكورة تنسيق الزهور للمنازل والفلل، بما في ذلك المجالس والمناسبات الخاصة.',
         'ويصف الموقع أيضاً توريد الزهور والفواكه الطازجة للفنادق والشركات ومنظمي الفعاليات والعملاء التجاريين.',
@@ -513,19 +537,21 @@ const arabic = {
     contact: {
       eyebrow: 'تواصلوا معنا',
       title: 'اتصلوا بليلى للزهور والفواكه',
-        description: 'تواصلوا مع ليلى في الدوحة، قطر عبر واتساب أو البريد الإلكتروني لمناقشة تنسيق الزهور واستفسارات توريد الأعمال.',
-        relatedLinksTitle: 'اكتشفوا الخدمات',
-        relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
-        relatedLinks: [
-          { href: '/flower-delivery-doha', label: 'توصيل الزهور في الدوحة' },
-          { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
-          { href: '/fresh-fruits-qatar', label: 'الفواكه الطازجة في قطر' },
-        ],
+      description: 'تواصلوا مع ليلى في الدوحة، قطر عبر واتساب أو البريد الإلكتروني لمناقشة تنسيق الزهور واستفسارات توريد الأعمال.',
+      imageAlt: 'زهور وفواكه بجوار مركبة في الدوحة عند الغروب',
+      relatedLinksTitle: 'اكتشفوا الخدمات',
+      relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
+      relatedLinks: [
+        { href: '/flower-delivery-doha', label: 'توصيل الزهور في الدوحة' },
+        { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
+        { href: '/fresh-fruits-qatar', label: 'الفواكه الطازجة في قطر' },
+      ],
     },
     flowerDelivery: {
       eyebrow: 'زهور في الدوحة',
-        title: 'توصيل الزهور في الدوحة',
+      title: 'توصيل الزهور في الدوحة',
       description: 'استفسروا من ليلى عن تنسيقات الزهور وإمكانية ترتيب التوصيل إلى موقعكم في الدوحة.',
+      imageAlt: 'تنسيق زهور في غرفة معيشة',
       points: [
         'أخبرونا بنوع التنسيق والمناسبة التي تفكرون بها.',
         'يرجى التواصل لتأكيد التوفر الحالي ونطاق التوصيل والتوقيت والشروط.',
@@ -550,6 +576,7 @@ const arabic = {
       eyebrow: 'تنسيقات الزهور',
       title: 'باقات الزهور في قطر',
       description: 'لاستفسارات باقات الزهور في قطر، تواصلوا مع ليلى لمناقشة الزهور الطبيعية والتنسيقات والتوفر الحالي.',
+      imageAlt: 'تنسيق زهور في غرفة معيشة',
       points: [
         'شاركوا المناسبة ونمط التنسيق الذي تبحثون عنه.',
         'يمكن للفريق مناقشة الزهور المتاحة والمتطلبات مباشرة.',
@@ -566,6 +593,7 @@ const arabic = {
       relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
       relatedLinks: [
         { href: '/flower-delivery-doha', label: 'توصيل الزهور في الدوحة' },
+        { href: '/home-flower-decoration', label: 'تنسيق زهور المنازل في قطر' },
         { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
       ],
       cta: 'استفسروا عن الزهور',
@@ -574,6 +602,7 @@ const arabic = {
       eyebrow: 'تنسيق الزهور للمنازل',
       title: 'تنسيق زهور المنازل في قطر',
       description: 'أضيفوا دفء زهور كايامبي إلى منازلكم بتنسيقات مدروسة للفلل الخاصة والمجالس والمناسبات المميزة.',
+      imageAlt: 'تنسيق زهور في غرفة معيشة',
       points: [
         'الفلل الخاصة',
         'تنسيق المجالس',
@@ -601,6 +630,7 @@ const arabic = {
       eyebrow: 'استفسارات الأعمال',
       title: 'الزهور بالجملة في قطر',
       description: 'تذكر ليلى توريد زهور وفواكه طازجة مختارة للفنادق والشركات ومنظمي الفعاليات والعملاء التجاريين.',
+      imageAlt: 'زهور وفواكه بجوار مركبة في الدوحة عند الغروب',
       points: [
         'ورود كايامبي وتوريد الزهور الطازجة',
         'استفسارات توريد الفنادق والشركات',
@@ -619,6 +649,7 @@ const arabic = {
       relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
       relatedLinks: [
         { href: '/fresh-fruits-qatar', label: 'الفواكه الطازجة في قطر' },
+        { href: '/hotel-corporate-flower-decoration', label: 'تنسيق الزهور للفنادق والشركات' },
         { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
       ],
       cta: 'استفسروا عن التوريد بالجملة',
@@ -627,6 +658,7 @@ const arabic = {
       eyebrow: 'توريد الفواكه الطازجة',
       title: 'الفواكه الطازجة في قطر',
       description: 'يُذكر توريد الفواكه الطازجة ضمن استفسارات أعمال ليلى للفنادق والشركات ومنظمي الفعاليات والعملاء التجاريين.',
+      imageAlt: 'زهور وفواكه بجوار مركبة في الدوحة عند الغروب',
       points: [
         'أخبرونا بنوع وكمية الفاكهة التي تستفسرون عنها.',
         'يرجى تأكيد الأصناف والتوفر وشروط التوريد مباشرة.',
@@ -644,6 +676,7 @@ const arabic = {
       relatedLinksLabel: 'صفحات ذات صلة بليلى للزهور والفواكه',
       relatedLinks: [
         { href: '/wholesale-flowers-qatar', label: 'الزهور بالجملة في قطر' },
+        { href: '/wholesale-fruits-qatar', label: 'الفواكه بالجملة في قطر' },
         { href: '/contact', label: 'اتصلوا بليلى للزهور والفواكه' },
       ],
       cta: 'استفسروا عن الفواكه الطازجة',
@@ -699,7 +732,8 @@ const arabic = {
       description: 'ناقشوا استفسارات تنسيق زهور الأعراس في قطر مع ليلى للزهور والفواكه كايامبي. شاركوا الموقع والتاريخ والمتطلبات للسؤال عن الملاءمة والتوفر.',
       points: [],
       image: {
-        src: '/images/Luxurious Floral Living Room.png',
+        src: '/images/luxurious-floral-living-room.webp',
+        fallbackSrc: '/images/luxurious-floral-living-room.png',
         alt: 'قوس من الزهور وتنسيقات زهرية في مكان داخلي أنيق.',
       },
       sections: [
@@ -745,7 +779,8 @@ const arabic = {
       description: 'استكشفوا استفسارات تنسيق الزهور للمؤسسات في قطر مع ليلى للزهور والفواكه كايامبي. شاركوا موجز المشروع للسؤال عن إمكانية دراسة النطاق المطلوب.',
       points: [],
       image: {
-        src: '/images/Ornate Archway Overlooking Doha Skyline.png',
+        src: '/images/ornate-archway-overlooking-doha-skyline.webp',
+        fallbackSrc: '/images/ornate-archway-overlooking-doha-skyline.png',
         alt: 'رسم توضيحي للزهور والفواكه بجوار أفق الدوحة تحت قوس مزخرف.',
       },
       sections: [
@@ -847,13 +882,23 @@ const arabic = {
     title: 'قريباً',
     seoTitle: 'ليلى للزهور والفواكه في قطر',
     subtitle: 'نضفي جمال الطبيعة على منازل قطر',
+    introduction: 'مقدمة عن ليلى للزهور والفواكه كايامبي',
+    videoControls: 'عناصر التحكم بالفيديو',
     videoDescription: 'مقدمة قصيرة عن ليلى للزهور والفواكه كايامبي وتجربة تنسيق الزهور في قطر.',
+    seoDescription: 'تقدم ليلى للزهور والفواكه كايامبي تنسيق الزهور للمنازل واستفسارات الأعمال حول توريد الزهور والفواكه الطازجة في الدوحة، قطر.',
     play: 'تشغيل الفيديو',
     pause: 'إيقاف الفيديو مؤقتاً',
     mute: 'إلغاء كتم الصوت',
     unmute: 'كتم الصوت',
     posterAlt: 'رسم توضيحي للزهور والفواكه الطازجة ومعالم الدوحة',
     playbackError: 'تعذر بدء تشغيل الفيديو. استخدم زر التشغيل للمحاولة مجدداً.',
+  },
+  loading: {
+    ariaLabel: 'جارٍ تحميل ليلى للزهور والفواكه كايامبي',
+    progressLabel: 'تقدم تحميل تجربة الزهور',
+    preparing: 'جارٍ تجهيز تجربة الزهور...',
+    ready: 'تجربة الزهور جاهزة',
+    skip: 'تخطي المقدمة',
   },
   services: {
     eyebrow: 'تنسيقات بعناية في قطر',
@@ -916,6 +961,7 @@ const arabic = {
     brandLabel: 'جمال الزهور الطبيعية',
     tagline: 'نضفي جمال الطبيعة على منازل قطر.',
     location: 'الموقع',
+    locationValue: 'الدوحة، قطر',
     hours: 'ساعات العمل',
     hoursPending: 'سيتم الإعلان عنها',
     connect: 'تواصلوا معنا',

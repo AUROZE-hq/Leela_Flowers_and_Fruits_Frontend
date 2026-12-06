@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
 import { normalizeSiteUrl } from '../src/seo/seoMetadata.js'
+import { getArabicRoutePath } from '../src/i18n/localeRouting.js'
+import { messages } from '../src/i18n/messages.js'
 
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const businessPath = resolve(projectRoot, 'src/config/businessConfig.json')
@@ -41,21 +43,38 @@ const pages = routes.map(route => route === '/'
       description: business.homepageDescription,
     }
   : business.seoPages[route])
-const titles = pages.map(page => page.title)
-const descriptions = pages.map(page => page.description)
+const arabicPages = routes.map(route => {
+  if (route === '/') {
+    return {
+      title: messages.ar.hero.seoTitle,
+      description: messages.ar.hero.seoDescription,
+    }
+  }
+
+  const page = business.seoPages[route]
+  const translation = messages.ar.pages[page.messageKey]
+  if (!translation) throw new Error(`Arabic page content is missing for published route: ${route}`)
+
+  return {
+    title: translation.title,
+    description: translation.description,
+  }
+})
+const titles = [...pages, ...arabicPages].map(page => page.title)
+const descriptions = [...pages, ...arabicPages].map(page => page.description)
 
 if (new Set(titles).size !== titles.length || new Set(descriptions).size !== descriptions.length) {
   throw new Error('Published pages must have unique SEO titles and descriptions.')
 }
 
-function canonicalRouteUrl(route) {
+function canonicalRouteUrl(route, language = 'en') {
   if (typeof route !== 'string' || !route.startsWith('/') || route.startsWith('//') || route.includes('?') || route.includes('#')) {
     throw new Error(`Invalid published sitemap route: ${route}`)
   }
 
-  if (route === '/') return `${siteUrl}/`
-
-  const normalizedPath = route.split('/').filter(Boolean).join('/')
+  const localizedRoute = language === 'ar' ? getArabicRoutePath(route) : route
+  if (localizedRoute === '/') return `${siteUrl}/`
+  const normalizedPath = localizedRoute.split('/').filter(Boolean).join('/')
   return `${siteUrl}/${normalizedPath}/`
 }
 
@@ -69,10 +88,24 @@ function escapeXml(value) {
   })[character])
 }
 
+function sitemapRow(route, language) {
+  const routeUrl = canonicalRouteUrl(route, language)
+  const englishUrl = canonicalRouteUrl(route)
+  const arabicUrl = canonicalRouteUrl(route, 'ar')
+  const alternates = [
+    `<xhtml:link rel="alternate" hreflang="en-QA" href="${escapeXml(englishUrl)}"/>`,
+    `<xhtml:link rel="alternate" hreflang="ar-QA" href="${escapeXml(arabicUrl)}"/>`,
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(englishUrl)}"/>`,
+  ].join('')
+
+  return `  <url><loc>${escapeXml(routeUrl)}</loc>${alternates}</url>`
+}
+
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.map(route => `  <url><loc>${escapeXml(canonicalRouteUrl(route))}</loc></url>`),
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...routes.map(route => sitemapRow(route, 'en')),
+  ...routes.map(route => sitemapRow(route, 'ar')),
   '</urlset>',
   '',
 ].join('\n')

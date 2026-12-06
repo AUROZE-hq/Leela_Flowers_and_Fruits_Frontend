@@ -1,6 +1,7 @@
 import { Camera, Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
+import { getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
 import { analyticsConfigured, openAnalyticsSettings, trackEvent } from '../services/analytics'
 import './Footer.css'
@@ -27,13 +28,20 @@ function FooterContact({ Icon, label, value, href, eventName }) {
 }
 
 function Footer() {
-  const { copy } = useLanguage()
+  const { language, copy } = useLanguage()
+  const localizedPath = path => getLocalizedPath(path, language)
 
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img src={siteConfig.logoPath} alt="" width="58" height="58" loading="lazy" />
+          <img
+            src={siteConfig.logoPath}
+            alt=""
+            width={siteConfig.imageDimensions[siteConfig.logoPath].width}
+            height={siteConfig.imageDimensions[siteConfig.logoPath].height}
+            loading="lazy"
+          />
           <span className="footer-name">{siteConfig.businessName}</span>
           <span className="footer-tagline">{copy.footer.brandLabel}</span>
           <p>{copy.footer.tagline}</p>
@@ -43,7 +51,7 @@ function Footer() {
           <h2>{copy.footer.location}</h2>
           <div>
             <MapPin aria-hidden="true" />
-            <span><small>{copy.footer.location}</small>{siteConfig.location}</span>
+            <span><small>{copy.footer.location}</small>{copy.footer.locationValue}</span>
           </div>
           <div>
             <Clock aria-hidden="true" />
@@ -64,18 +72,18 @@ function Footer() {
         </nav>
         <nav className="footer-page-links" aria-label={copy.navigation.primary}>
           <h2>{copy.navigation.pages}</h2>
-          <Link to="/">{copy.navigation.home}</Link>
-          <Link to="/about">{copy.navigation.about}</Link>
-          <Link to="/contact">{copy.navigation.contact}</Link>
-          <Link to="/flower-delivery-doha">{copy.navigation.flowerDelivery}</Link>
-          <Link to="/flower-bouquets-qatar">{copy.navigation.flowerBouquets}</Link>
-          <Link to="/home-flower-decoration">{copy.navigation.homeDecoration}</Link>
-          <Link to="/wholesale-flowers-qatar">{copy.navigation.wholesaleFlowers}</Link>
-          <Link to="/fresh-fruits-qatar">{copy.navigation.freshFruits}</Link>
-          <Link to="/hotel-corporate-flower-decoration">{copy.navigation.hotelDecoration}</Link>
-          <Link to="/wedding-event-flower-decoration">{copy.navigation.weddingEventDecoration}</Link>
-          <Link to="/institutional-flower-decoration-qatar">{copy.navigation.institutionalDecoration}</Link>
-          <Link to="/wholesale-fruits-qatar">{copy.navigation.wholesaleFruits}</Link>
+          <Link to={localizedPath('/')}>{copy.navigation.home}</Link>
+          <Link to={localizedPath('/about')}>{copy.navigation.about}</Link>
+          <Link to={localizedPath('/contact')}>{copy.navigation.contact}</Link>
+          <Link to={localizedPath('/flower-delivery-doha')}>{copy.navigation.flowerDelivery}</Link>
+          <Link to={localizedPath('/flower-bouquets-qatar')}>{copy.navigation.flowerBouquets}</Link>
+          <Link to={localizedPath('/home-flower-decoration')}>{copy.navigation.homeDecoration}</Link>
+          <Link to={localizedPath('/wholesale-flowers-qatar')}>{copy.navigation.wholesaleFlowers}</Link>
+          <Link to={localizedPath('/fresh-fruits-qatar')}>{copy.navigation.freshFruits}</Link>
+          <Link to={localizedPath('/hotel-corporate-flower-decoration')}>{copy.navigation.hotelDecoration}</Link>
+          <Link to={localizedPath('/wedding-event-flower-decoration')}>{copy.navigation.weddingEventDecoration}</Link>
+          <Link to={localizedPath('/institutional-flower-decoration-qatar')}>{copy.navigation.institutionalDecoration}</Link>
+          <Link to={localizedPath('/wholesale-fruits-qatar')}>{copy.navigation.wholesaleFruits}</Link>
         </nav>
       </div>
       <div className="footer-copyright">

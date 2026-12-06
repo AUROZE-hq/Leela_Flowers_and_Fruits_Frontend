@@ -7,9 +7,11 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteError,
 } from 'react-router'
 import LanguageProvider from '../src/i18n/LanguageProvider'
+import { getLocaleRoute } from '../src/i18n/localeRouting'
 import LoadingScreen from '../src/components/LoadingScreen'
 import stylesheetUrl from '../src/index.css?url'
 
@@ -19,7 +21,7 @@ export function links() {
   return [
     { rel: 'icon', type: 'image/jpeg', href: '/images/leela-logo.jpeg' },
     { rel: 'preload', as: 'image', href: '/images/leela-logo.jpeg' },
-    { rel: 'preload', as: 'image', href: '/images/loading-pencil-background.webp' },
+    { rel: 'preload', as: 'image', href: '/images/loading-pencil-background.webp', fetchPriority: 'high' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
     { rel: 'preload', as: 'style', href: fontStylesheet },
@@ -29,8 +31,11 @@ export function links() {
 }
 
 export function Layout({ children }) {
+  const { pathname } = useLocation()
+  const { language } = getLocaleRoute(pathname)
+
   return (
-    <html lang="en">
+    <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

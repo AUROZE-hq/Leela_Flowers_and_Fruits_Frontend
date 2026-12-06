@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
+import { useLocation } from 'react-router'
 import { LanguageContext } from './languageContext'
+import { getLocaleRoute } from './localeRouting'
 import { messages } from './messages'
 
 function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('en')
+  const { pathname } = useLocation()
+  const { language } = getLocaleRoute(pathname)
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -12,7 +15,6 @@ function LanguageProvider({ children }) {
 
   const value = useMemo(() => ({
     language,
-    setLanguage,
     copy: messages[language],
   }), [language])
 

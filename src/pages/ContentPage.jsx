@@ -1,8 +1,14 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
+import { getLocaleRoute, getLocalizedPath } from '../i18n/localeRouting'
+import { siteConfig } from '../config/siteConfig'
 import PageLayout from './PageLayout'
 import './Pages.css'
 
 function ContentPage({ content }) {
+  const { pathname } = useLocation()
+  const { language } = getLocaleRoute(pathname)
+  const localizedPath = path => getLocalizedPath(path, language)
+
   return (
     <PageLayout>
       <article className="content-page">
@@ -11,7 +17,17 @@ function ContentPage({ content }) {
         <p className="content-page-description">{content.description}</p>
         {content.image && (
           <figure className="content-page-image">
-            <img src={content.image.src} alt={content.image.alt} loading="lazy" />
+            <picture>
+              {content.image.fallbackSrc && <source type="image/webp" srcSet={content.image.src} />}
+              <img
+                src={content.image.fallbackSrc || content.image.src}
+                alt={content.image.alt}
+                width={siteConfig.imageDimensions[content.image.src].width}
+                height={siteConfig.imageDimensions[content.image.src].height}
+                loading="eager"
+                fetchPriority="high"
+              />
+            </picture>
           </figure>
         )}
         {content.points.length > 0 && (
@@ -47,12 +63,12 @@ function ContentPage({ content }) {
             <h2>{content.relatedLinksTitle}</h2>
             <ul>
               {content.relatedLinks.map(link => (
-                <li key={link.href}><Link to={link.href}>{link.label}</Link></li>
+                <li key={link.href}><Link to={localizedPath(link.href)}>{link.label}</Link></li>
               ))}
             </ul>
           </nav>
         )}
-        <Link className="button-primary content-page-cta" to={content.ctaHref || '/contact'}>
+        <Link className="button-primary content-page-cta" to={localizedPath(content.ctaHref || '/contact')}>
           {content.cta}
         </Link>
       </article>

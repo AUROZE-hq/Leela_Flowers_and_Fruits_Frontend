@@ -13,5 +13,6 @@ export default [
   route('wedding-event-flower-decoration', '../src/pages/WeddingEventFlowerDecoration.jsx'),
   route('institutional-flower-decoration-qatar', '../src/pages/InstitutionalFlowerDecorationQatar.jsx'),
   route('wholesale-fruits-qatar', '../src/pages/WholesaleFruitsQatar.jsx'),
+  route('ar/*', '../src/pages/ArabicPage.jsx'),
   route('*', '../src/pages/NotFound.jsx'),
 ]

@@ -6,6 +6,7 @@ import { trackEvent } from '../services/analytics'
 import './VideoSection.css'
 
 function VideoSection() {
+  const posterDimensions = siteConfig.imageDimensions[siteConfig.posterPath]
   const videoRef = useRef(null)
   const [videoAvailable, setVideoAvailable] = useState(true)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -48,6 +49,8 @@ function VideoSection() {
             <video
               ref={videoRef}
               className="promotional-video"
+              width={posterDimensions.width}
+              height={posterDimensions.height}
               autoPlay
               muted
               loop
@@ -58,13 +61,19 @@ function VideoSection() {
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               onError={() => setVideoAvailable(false)}
-              aria-label={`${siteConfig.businessName} introduction`}
+              aria-label={copy.hero.introduction}
             >
               <source src={siteConfig.videoPath} type="video/mp4" />
             </video>
           ) : (
             <div className="video-fallback">
-              <img src={siteConfig.posterPath} alt={copy.hero.posterAlt} />
+              <img
+                src={siteConfig.posterPath}
+                alt={copy.hero.posterAlt}
+                width={posterDimensions.width}
+                height={posterDimensions.height}
+                fetchPriority="high"
+              />
             </div>
           )}
 
@@ -80,7 +89,7 @@ function VideoSection() {
           <p className="sr-only" id="hero-video-description">{copy.hero.videoDescription}</p>
 
           {videoAvailable && (
-            <div className="hero-video-controls" role="group" aria-label="Video controls">
+            <div className="hero-video-controls" role="group" aria-label={copy.hero.videoControls}>
               <button type="button" onClick={togglePlayback} aria-label={isPlaying ? copy.hero.pause : copy.hero.play} aria-pressed={isPlaying}>
                 {isPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
               </button>

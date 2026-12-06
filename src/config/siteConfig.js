@@ -10,6 +10,7 @@ export const siteConfig = {
   location: `${business.primaryCity}, ${business.country}`,
   siteUrl: normalizeSiteUrl(configuredSiteUrl),
   socialImagePath: business.socialImagePath,
+  imageDimensions: business.imageDimensions,
   logoPath: business.logoPath,
   videoPath: '/videos/Deco1.mp4',
   posterPath: '/images/loading-pencil-background.webp',

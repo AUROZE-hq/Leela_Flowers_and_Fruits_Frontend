@@ -1,4 +1,5 @@
 import business from '../config/businessConfig.json' with { type: 'json' }
+import { getArabicRoutePath } from '../i18n/localeRouting.js'
 import { messages } from '../i18n/messages.js'
 
 function absoluteUrl(siteUrl, path) {
@@ -26,8 +27,19 @@ function getSiteUrl() {
   return normalizeSiteUrl(configuredUrl)
 }
 
-function getPageData(path) {
+function getPageData(path, language) {
   if (path === '/') {
+    if (language === 'ar') {
+      return {
+        title: messages.ar.hero.seoTitle,
+        description: messages.ar.hero.seoDescription,
+        h1: messages.ar.hero.seoTitle,
+        schemaType: 'WebPage',
+        imagePath: business.socialImagePath,
+        imageAlt: messages.ar.hero.posterAlt,
+      }
+    }
+
     return {
       title: business.homepageTitle,
       description: business.homepageDescription,
@@ -40,6 +52,33 @@ function getPageData(path) {
 
   const page = business.seoPages[path]
   if (!page) throw new Error(`SEO metadata is missing for published route: ${path}`)
+
+  if (language === 'ar') {
+    const translation = messages.ar.pages[page.messageKey]
+    if (!translation) throw new Error(`Arabic page content is missing for published route: ${path}`)
+
+    const localizedPage = {
+      ...page,
+      title: translation.title,
+      description: translation.description,
+      h1: translation.title,
+      imageAlt: translation.image?.alt || translation.imageAlt,
+    }
+
+    if (!localizedPage.imageAlt) {
+      throw new Error(`Arabic image alt text is missing for published route: ${path}`)
+    }
+
+    if (page.faqKey) {
+      if (!Array.isArray(translation.faqs) || translation.faqs.length === 0) {
+        throw new Error(`Arabic FAQ content is missing for SEO page: ${path}`)
+      }
+      localizedPage.faqs = translation.faqs
+    }
+
+    return localizedPage
+  }
+
   if (!page.faqKey) return page
 
   const faqs = messages.en.pages[page.faqKey]?.faqs
@@ -50,23 +89,27 @@ function getPageData(path) {
   return { ...page, faqs }
 }
 
-function canonicalRouteUrl(siteUrl, route) {
+function canonicalRouteUrl(siteUrl, route, language = 'en') {
   if (typeof route !== 'string' || !route.startsWith('/') || route.startsWith('//') || route.includes('?') || route.includes('#')) {
     throw new Error(`Invalid canonical route: ${route}`)
   }
 
-  const canonicalPath = route === '/'
+  const localizedRoute = language === 'ar' ? getArabicRoutePath(route) : route
+  const canonicalPath = localizedRoute === '/'
     ? '/'
-    : `/${route.split('/').filter(Boolean).join('/')}/`
+    : `/${localizedRoute.split('/').filter(Boolean).join('/')}/`
 
   return absoluteUrl(siteUrl, canonicalPath)
 }
 
-function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
+function createStructuredData(siteUrl, page, canonicalUrl, imageUrl, language) {
   const homepageUrl = `${siteUrl}/`
   const organizationId = `${homepageUrl}#organization`
   const floristId = `${homepageUrl}#florist`
   const websiteId = `${homepageUrl}#website`
+  const imageDimensions = business.imageDimensions[page.imagePath]
+  if (!imageDimensions) throw new Error(`Image dimensions are missing for SEO image: ${page.imagePath}`)
+  const inLanguage = language === 'ar' ? 'ar-QA' : 'en-QA'
   const pageSchema = {
     '@type': page.faqs?.length ? [page.schemaType, 'FAQPage'] : page.schemaType,
     '@id': `${canonicalUrl}#webpage`,
@@ -78,8 +121,10 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: imageUrl,
+      width: imageDimensions.width,
+      height: imageDimensions.height,
     },
-    inLanguage: 'en',
+    inLanguage,
   }
 
   if (page.faqs?.length) {
@@ -131,34 +176,42 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl) {
         url: homepageUrl,
         name: business.businessName,
         publisher: { '@id': organizationId },
-        inLanguage: 'en',
+        inLanguage: ['en-QA', 'ar-QA'],
       },
       pageSchema,
     ],
   }
 }
 
-export function createPageMeta(route) {
-  const page = getPageData(route)
+export function createPageMeta(route, language = 'en') {
+  const page = getPageData(route, language)
   const siteUrl = getSiteUrl()
-  const canonicalUrl = canonicalRouteUrl(siteUrl, route)
+  const canonicalUrl = canonicalRouteUrl(siteUrl, route, language)
+  const englishCanonicalUrl = canonicalRouteUrl(siteUrl, route)
+  const arabicCanonicalUrl = canonicalRouteUrl(siteUrl, route, 'ar')
   const imageUrl = absoluteUrl(siteUrl, page.imagePath)
-  const structuredData = createStructuredData(siteUrl, page, canonicalUrl, imageUrl)
+  const imageDimensions = business.imageDimensions[page.imagePath]
+  if (!imageDimensions) throw new Error(`Image dimensions are missing for SEO image: ${page.imagePath}`)
+  const structuredData = createStructuredData(siteUrl, page, canonicalUrl, imageUrl, language)
   const tags = [
     { title: page.title },
     { name: 'description', content: page.description },
     { tagName: 'link', rel: 'canonical', href: canonicalUrl },
+    { tagName: 'link', rel: 'alternate', hrefLang: 'en-QA', href: englishCanonicalUrl },
+    { tagName: 'link', rel: 'alternate', hrefLang: 'ar-QA', href: arabicCanonicalUrl },
+    { tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: englishCanonicalUrl },
     { name: 'robots', content: 'index, follow' },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: business.businessName },
     { property: 'og:title', content: page.title },
     { property: 'og:description', content: page.description },
     { property: 'og:url', content: canonicalUrl },
-    { property: 'og:locale', content: 'en_QA' },
+    { property: 'og:locale', content: language === 'ar' ? 'ar_QA' : 'en_QA' },
+    { property: 'og:locale:alternate', content: language === 'ar' ? 'en_QA' : 'ar_QA' },
     { property: 'og:image', content: imageUrl },
     { property: 'og:image:alt', content: page.imageAlt },
-    { property: 'og:image:width', content: '1365' },
-    { property: 'og:image:height', content: '768' },
+    { property: 'og:image:width', content: String(imageDimensions.width) },
+    { property: 'og:image:height', content: String(imageDimensions.height) },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: page.title },
     { name: 'twitter:description', content: page.description },
@@ -183,9 +236,11 @@ export function createPageMeta(route) {
   return tags
 }
 
-export function createNotFoundMeta() {
+export function createNotFoundMeta(language = 'en') {
+  const translatedTitle = messages[language].pages.notFound.title
+
   return [
-    { title: `Page Not Found | ${business.businessName}` },
+    { title: `${translatedTitle} | ${business.businessName}` },
     { name: 'robots', content: 'noindex, nofollow' },
   ]
 }

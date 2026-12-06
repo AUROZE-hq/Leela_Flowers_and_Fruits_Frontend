@@ -102,7 +102,7 @@ function ConciergeSection({ selectedService, onServiceChange, highlightService, 
   ]
 
   const contactItems = [
-    { Icon: MapPin, label: contact.location, value: siteConfig.location },
+    { Icon: MapPin, label: contact.location, value: copy.footer.locationValue },
     { Icon: MessageCircle, label: contact.whatsapp, value: siteConfig.whatsappNumber || contact.pending, href: siteConfig.whatsappUrl, eventName: 'whatsapp_click' },
     { Icon: Mail, label: contact.email, value: siteConfig.emailAddress || contact.pending, href: siteConfig.emailAddress ? `mailto:${siteConfig.emailAddress}` : '', eventName: 'email_click' },
   ]

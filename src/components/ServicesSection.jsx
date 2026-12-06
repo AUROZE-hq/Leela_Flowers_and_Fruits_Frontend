@@ -65,11 +65,11 @@ function ServicesSection({ onEnquire }) {
                 <img
                   src={service.imagePath}
                   alt={service.imageAlt}
-                  width="1365"
-                  height="768"
+                  width={siteConfig.imageDimensions[service.imagePath].width}
+                  height={siteConfig.imageDimensions[service.imagePath].height}
                   loading="lazy"
                 />
-                <span className="service-visual-caption">{siteConfig.location}</span>
+                <span className="service-visual-caption">{copy.footer.locationValue}</span>
               </div>
 
               <div className="service-copy">

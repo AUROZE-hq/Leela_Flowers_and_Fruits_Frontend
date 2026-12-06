@@ -1,7 +1,8 @@
 import { Camera, Mail, MessageCircle } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
+import { getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
 import { trackEvent } from '../services/analytics'
 import './Header.css'
@@ -29,17 +30,22 @@ function SocialLink({ href, Icon, label, pending, detail, eventName }) {
 
 function Header() {
   const [logoMissing, setLogoMissing] = useState(false)
-  const { language, setLanguage, copy } = useLanguage()
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { language, copy } = useLanguage()
+  const localizedPath = path => getLocalizedPath(path, language)
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand-link" to="/" aria-label={copy.header.homeLabel}>
+        <Link className="brand-link" to={localizedPath('/')} aria-label={copy.header.homeLabel}>
           {!logoMissing && (
             <img
               className="brand-logo"
               src={siteConfig.logoPath}
               alt=""
+              width={siteConfig.imageDimensions[siteConfig.logoPath].width}
+              height={siteConfig.imageDimensions[siteConfig.logoPath].height}
               onError={() => setLogoMissing(true)}
             />
           )}
@@ -50,21 +56,21 @@ function Header() {
         </Link>
 
         <nav className="primary-nav" aria-label={copy.navigation.primary}>
-          <Link to="/">{copy.navigation.home}</Link>
-          <Link to="/about">{copy.navigation.about}</Link>
-          <Link to="/contact">{copy.navigation.contact}</Link>
+          <Link to={localizedPath('/')}>{copy.navigation.home}</Link>
+          <Link to={localizedPath('/about')}>{copy.navigation.about}</Link>
+          <Link to={localizedPath('/contact')}>{copy.navigation.contact}</Link>
           <details className="primary-nav-services">
             <summary>{copy.navigation.services}</summary>
             <div className="primary-nav-dropdown">
-              <Link to="/flower-delivery-doha">{copy.navigation.flowerDelivery}</Link>
-              <Link to="/flower-bouquets-qatar">{copy.navigation.flowerBouquets}</Link>
-              <Link to="/home-flower-decoration">{copy.navigation.homeDecoration}</Link>
-              <Link to="/wholesale-flowers-qatar">{copy.navigation.wholesaleFlowers}</Link>
-              <Link to="/fresh-fruits-qatar">{copy.navigation.freshFruits}</Link>
-              <Link to="/hotel-corporate-flower-decoration">{copy.navigation.hotelDecoration}</Link>
-              <Link to="/wedding-event-flower-decoration">{copy.navigation.weddingEventDecoration}</Link>
-              <Link to="/institutional-flower-decoration-qatar">{copy.navigation.institutionalDecoration}</Link>
-              <Link to="/wholesale-fruits-qatar">{copy.navigation.wholesaleFruits}</Link>
+              <Link to={localizedPath('/flower-delivery-doha')}>{copy.navigation.flowerDelivery}</Link>
+              <Link to={localizedPath('/flower-bouquets-qatar')}>{copy.navigation.flowerBouquets}</Link>
+              <Link to={localizedPath('/home-flower-decoration')}>{copy.navigation.homeDecoration}</Link>
+              <Link to={localizedPath('/wholesale-flowers-qatar')}>{copy.navigation.wholesaleFlowers}</Link>
+              <Link to={localizedPath('/fresh-fruits-qatar')}>{copy.navigation.freshFruits}</Link>
+              <Link to={localizedPath('/hotel-corporate-flower-decoration')}>{copy.navigation.hotelDecoration}</Link>
+              <Link to={localizedPath('/wedding-event-flower-decoration')}>{copy.navigation.weddingEventDecoration}</Link>
+              <Link to={localizedPath('/institutional-flower-decoration-qatar')}>{copy.navigation.institutionalDecoration}</Link>
+              <Link to={localizedPath('/wholesale-fruits-qatar')}>{copy.navigation.wholesaleFruits}</Link>
             </div>
           </details>
         </nav>
@@ -86,9 +92,9 @@ function Header() {
           </div>
 
           <div className="language-switcher" role="group" aria-label={copy.header.language}>
-            <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+            <button type="button" aria-pressed={language === 'en'} onClick={() => navigate(getLocalizedPath(pathname, 'en'))}>EN</button>
             <span aria-hidden="true">|</span>
-            <button type="button" lang="ar" aria-pressed={language === 'ar'} onClick={() => setLanguage('ar')}>العربية</button>
+            <button type="button" lang="ar" aria-pressed={language === 'ar'} onClick={() => navigate(getLocalizedPath(pathname, 'ar'))}>العربية</button>
           </div>
 
           <nav className="social-links" aria-label={copy.header.socialLabel}>
