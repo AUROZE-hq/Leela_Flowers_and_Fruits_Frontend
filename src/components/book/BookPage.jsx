@@ -18,6 +18,7 @@ function RoseTitle({ index }) {
     <article className="book-page book-rose-page book-rose-copy">
       <p className="book-page-eyebrow">Rose variety {String(index + 1).padStart(2, '0')}</p>
       <h2>{rose.title}</h2>
+      <img className="book-rose-mobile-image" src={rose.image} alt={`${rose.title} rose`} loading="lazy" />
       <p>{DUMMY_DESCRIPTION}</p>
     </article>
   )
