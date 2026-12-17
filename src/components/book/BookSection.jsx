@@ -6,9 +6,10 @@ import './BookSection.css'
 
 function positionLabel(position) {
   if (position <= -2) return 0
-  if (position >= 3) return 6
-  if (position === 2) return 5
-  return (position + 2) * 1
+  if (position >= 15) return 16
+  if (position === -1) return 1
+  if (position >= 0 && position <= 13) return position + 2
+  return 16
 }
 
 function BookSection() {
@@ -35,7 +36,7 @@ function BookSection() {
           <ChevronLeft aria-hidden="true" />
         </button>
         <span className="book-page-indicator" aria-live="polite">
-          {String(pageNumber).padStart(2, '0')} / 06
+          {String(pageNumber).padStart(2, '0')} / 16
         </span>
         <button type="button" onClick={() => bookRef.current?.next()} aria-label={isArabic ? 'الصفحة التالية' : 'Next page'}>
           <ChevronRight aria-hidden="true" />

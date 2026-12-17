@@ -24,7 +24,7 @@ function InteractiveBook({ position, setPosition, bookRef }) {
     <Suspense fallback={<div className="book-loading" aria-hidden="true"><span>Leela</span></div>}>
       <GrabfoldBook
         ref={bookRef}
-        sheets={3}
+        sheets={15}
         covers="hard"
         position={position}
         onPositionChange={setPosition}
