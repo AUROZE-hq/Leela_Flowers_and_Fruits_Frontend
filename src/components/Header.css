@@ -203,6 +203,25 @@ a.social-link:hover {
   stroke-width: 1.7;
 }
 
+@media (max-width: 1180px) {
+  .header-contact-details {
+    display: none;
+  }
+}
+
+@media (max-width: 1050px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .primary-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+}
+
 @media (max-width: 680px) {
   .header-contact-details {
     display: none;
@@ -262,23 +281,6 @@ a.social-link:hover {
   .social-link svg {
     width: 16px;
     height: 16px;
-  }
-}
-
-@media (min-width: 681px) and (max-width: 930px) {
-  .header-contact-details {
-    display: none;
-  }
-
-  .header-inner {
-    flex-wrap: wrap;
-  }
-
-  .primary-nav {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: center;
-    padding-bottom: 12px;
   }
 }
 

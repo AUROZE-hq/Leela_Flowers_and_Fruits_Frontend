@@ -1,0 +1,339 @@
+.book-section {
+  overflow: hidden;
+  padding: 28px 24px 24px;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(213, 170, 85, 0.13), transparent 32%),
+    #eee8dc;
+  color: var(--emerald);
+}
+
+.book-section-heading {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  text-align: center;
+}
+
+.book-section-eyebrow {
+  margin: 0 0 12px;
+  color: #9a7028;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.book-section-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.book-section-heading > p:last-child {
+  max-width: 610px;
+  margin: 10px auto 0;
+  color: #53655d;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.book-stage {
+  width: min(640px, 100%);
+  margin: 0 auto;
+  filter: drop-shadow(0 32px 28px rgba(27, 48, 39, 0.22));
+}
+
+.interactive-book,
+.book-loading {
+  width: 100%;
+}
+
+.book-loading {
+  display: grid;
+  aspect-ratio: 1.44;
+  place-items: center;
+  border: 12px solid var(--emerald);
+  background: #fbf8f1;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  box-shadow: 0 28px 38px rgba(23, 60, 45, 0.18);
+}
+
+.book-stage .grabfold-frame {
+  --grabfold-paper: #fbf8f1;
+  --grabfold-edge: #d8cdb8;
+  --grabfold-lift: #fffdf7;
+  background: transparent;
+}
+
+.book-stage .grabfold-root,
+.book-stage .grabfold-page,
+.book-stage .grabfold-slot,
+.book-stage .grabfold-content {
+  background: transparent;
+}
+
+.book-stage .grabfold-page {
+  overflow: hidden;
+  border: 1px solid rgba(103, 82, 48, 0.18);
+  background: #fbf8f1;
+  box-shadow:
+    inset 0 0 28px rgba(108, 87, 53, 0.08),
+    0 4px 12px rgba(23, 60, 45, 0.08);
+}
+
+.book-page,
+.book-cover,
+.book-endpaper {
+  height: 100%;
+  color: var(--emerald);
+  background:
+    repeating-linear-gradient(90deg, rgba(80, 62, 35, 0.018) 0 1px, transparent 1px 5px),
+    #fbf8f1;
+  font-family: var(--font-body);
+}
+
+.book-page {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 3.2%, 28px);
+  overflow: hidden;
+}
+
+.book-page-eyebrow {
+  margin: 0 0 7px;
+  color: #9a7028;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.book-page h2,
+.book-cover h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.book-page h2 {
+  font-size: clamp(1.15rem, 3vw, 1.72rem);
+}
+
+.book-page p:not(.book-page-eyebrow) {
+  margin: 0 0 9px;
+  color: #53655d;
+  font-size: clamp(0.64rem, 1.1vw, 0.78rem);
+  line-height: 1.38;
+}
+
+.book-page-feature .book-page-lead {
+  color: var(--emerald) !important;
+  font-family: var(--font-heading);
+  font-size: clamp(0.78rem, 1.35vw, 1rem) !important;
+}
+
+.book-page img {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: 3px 0 8px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 60, 53, 0.12);
+}
+
+.book-page-list {
+  margin: 6px 0 8px;
+  padding-inline-start: 16px;
+  color: #53655d;
+  font-size: clamp(0.58rem, 0.95vw, 0.72rem);
+  line-height: 1.32;
+}
+
+.book-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 6px 9px;
+  border: 1px solid var(--emerald);
+  color: var(--emerald);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.book-link:hover {
+  color: var(--white);
+  background: var(--emerald);
+}
+
+.book-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.book-page-actions .book-link {
+  margin-top: 0;
+}
+
+.book-contact-details {
+  display: grid;
+  margin: 18px 0;
+  gap: 5px;
+  color: #53655d;
+  font-size: clamp(0.62rem, 0.95vw, 0.84rem);
+}
+
+.book-cover {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  border: 8px solid #002f29;
+  outline: 1px solid rgba(213, 170, 85, 0.6);
+  outline-offset: -15px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.04), transparent 36%),
+    var(--emerald);
+  color: var(--gold);
+  text-align: center;
+  box-shadow: inset 14px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+.book-cover-back {
+  box-shadow: inset -14px 0 18px rgba(0, 0, 0, 0.18);
+}
+
+.book-cover p,
+.book-cover small {
+  margin: 0;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.book-cover h2 {
+  margin: 10px 0;
+  color: var(--white);
+  font-size: clamp(1.35rem, 5vw, 2.15rem);
+  letter-spacing: 0.03em;
+}
+
+.book-cover-ornament {
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.book-endpaper {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(213, 170, 85, 0.05) 0 2px, transparent 2px 8px),
+    #003b34;
+  color: var(--gold);
+}
+
+.book-endpaper-mark {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+}
+
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 14px;
+}
+
+.book-controls button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(0, 60, 53, 0.32);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--emerald);
+  cursor: pointer;
+}
+
+.book-page-indicator {
+  min-width: 62px;
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.book-instruction {
+  margin: 5px 0 0;
+  color: #69766f;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .book-section {
+    padding: 22px 12px 18px;
+  }
+
+  .book-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .book-section-heading h2 {
+    font-size: 1.65rem;
+  }
+
+  .book-section-heading > p:last-child {
+    font-size: 0.78rem;
+  }
+
+  .book-stage {
+    width: min(300px, 100%);
+  }
+
+  .book-page {
+    padding: clamp(14px, 5vw, 22px);
+  }
+
+  .book-page h2 {
+    font-size: clamp(1.12rem, 6vw, 1.55rem);
+  }
+
+  .book-page p:not(.book-page-eyebrow) {
+    font-size: clamp(0.62rem, 2.7vw, 0.76rem);
+  }
+
+  .book-page-list {
+    font-size: 0.62rem;
+  }
+
+  .book-link {
+    font-size: 0.54rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-stage {
+    filter: drop-shadow(0 20px 18px rgba(27, 48, 39, 0.18));
+  }
+}

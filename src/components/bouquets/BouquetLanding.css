@@ -1,0 +1,175 @@
+.bouquet-page {
+  --bouquet-forest: #073b2b;
+  --bouquet-gold: #c6ad78;
+  --bouquet-ivory: #f7f6f0;
+  background: var(--bouquet-ivory);
+  color: var(--bouquet-forest);
+}
+
+.bouquet-page section { scroll-margin-top: 110px; }
+.bouquet-eyebrow {
+  margin: 0 0 12px;
+  color: #9b7a3d;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.bouquet-page h1, .bouquet-page h2, .bouquet-page h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+}
+.bouquet-page h2 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.08; }
+.bouquet-page h3 { line-height: 1.15; }
+
+.bouquet-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  min-height: 680px;
+  background: var(--bouquet-ivory);
+}
+.bouquet-hero-copy { padding: 72px clamp(32px, 7vw, 112px); }
+.bouquet-hero-copy h1 { max-width: 650px; margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.55rem); letter-spacing: .12em; text-transform: uppercase; }
+.bouquet-hero-copy .bouquet-hero-title { max-width: 650px; margin: 18px 0 0; font-size: clamp(3.2rem, 6vw, 6.5rem); line-height: .94; }
+.bouquet-hero-copy > p:not(.bouquet-eyebrow) { max-width: 590px; margin: 28px 0 0; color: #53655d; font-size: 1.08rem; line-height: 1.8; }
+.bouquet-hero-image { height: 680px; margin: 0; overflow: hidden; }
+.bouquet-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.bouquet-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.bouquet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid var(--bouquet-forest);
+  border-radius: 2px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s, color .2s, transform .2s;
+  cursor: pointer;
+}
+.bouquet-button svg { width: 18px; margin-left: 8px; }
+.bouquet-button:hover { transform: translateY(-2px); }
+.bouquet-button-primary { background: var(--bouquet-forest); color: white; }
+.bouquet-button-primary:hover { background: #0d4d39; }
+.bouquet-button-secondary { background: transparent; color: var(--bouquet-forest); }
+.bouquet-button-secondary:hover { background: white; }
+
+.bouquet-section { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 100px 0; }
+.bouquet-section-heading { max-width: 760px; margin-bottom: 44px; }
+.bouquet-section-heading > p:not(.bouquet-eyebrow) { color: #53655d; line-height: 1.7; }
+
+.bouquet-introduction {
+  display: grid;
+  grid-template-columns: .8fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+.bouquet-introduction-content { color: #53655d; line-height: 1.8; }
+.bouquet-introduction-content p { margin: 0 0 18px; }
+.bouquet-introduction figure { grid-column: 1 / -1; height: 520px; margin: 10px 0 0; overflow: hidden; }
+.bouquet-introduction figure img { width: 100%; height: 100%; object-fit: cover; }
+
+.bouquet-card-grid { display: grid; gap: 22px; }
+.bouquet-collection-grid { grid-template-columns: repeat(4, 1fr); }
+.bouquet-image-card { overflow: hidden; background: white; box-shadow: 0 16px 38px rgba(7,59,43,.09); }
+.bouquet-image-card > img { width: 100%; height: 330px; object-fit: cover; }
+.bouquet-image-card > div { padding: 24px; }
+.bouquet-image-card h3 { margin: 0 0 10px; font-size: 1.55rem; }
+.bouquet-image-card p { min-height: 66px; margin: 0 0 18px; color: #53655d; line-height: 1.55; }
+.bouquet-image-card a, .bouquet-occasion-card span { display: inline-flex; align-items: center; color: var(--bouquet-forest); font-weight: 700; text-decoration: none; }
+.bouquet-image-card a svg, .bouquet-occasion-card span svg { width: 16px; margin-left: 7px; }
+
+.bouquet-occasions { width: 100%; max-width: none; padding-left: max(24px, calc((100% - 1180px) / 2)); padding-right: max(24px, calc((100% - 1180px) / 2)); background: white; }
+.bouquet-occasion-grid { grid-template-columns: repeat(3, 1fr); }
+.bouquet-occasion-card { position: relative; display: block; min-height: 440px; overflow: hidden; color: white; text-decoration: none; background: #173c2d; }
+.bouquet-occasion-card img { width: 100%; height: 440px; object-fit: cover; transition: transform .45s; }
+.bouquet-occasion-card::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(7,59,43,.92)); }
+.bouquet-occasion-card > div { position: absolute; z-index: 1; right: 22px; bottom: 20px; left: 22px; }
+.bouquet-occasion-card > div svg { width: 20px; margin-bottom: 8px; }
+.bouquet-occasion-card h3 { margin: 0 0 7px; font-size: 1.65rem; }
+.bouquet-occasion-card p { margin: 0 0 12px; line-height: 1.45; }
+.bouquet-occasion-card span { color: white; }
+.bouquet-occasion-card:hover img { transform: scale(1.035); }
+
+.bouquet-benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.bouquet-benefit-grid article { min-height: 260px; padding: 32px 26px; border: 1px solid rgba(7,59,43,.14); background: var(--bouquet-ivory); }
+.bouquet-benefit-grid article > svg { width: 34px; height: 34px; color: var(--bouquet-forest); stroke-width: 1.5; }
+.bouquet-benefit-grid h3 { margin: 36px 0 12px; font-size: 1.45rem; }
+.bouquet-benefit-grid p { color: #53655d; line-height: 1.65; }
+
+.bouquet-process ol { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.bouquet-process li { min-height: 260px; padding: 36px; border-top: 1px solid rgba(7,59,43,.22); }
+.bouquet-process li + li { border-left: 1px solid rgba(7,59,43,.22); }
+.bouquet-process li span { color: var(--bouquet-gold); font-family: "Playfair Display", serif; font-size: 2.2rem; }
+.bouquet-process h3 { margin: 24px 0 12px; font-size: 1.5rem; }
+.bouquet-process p { color: #53655d; line-height: 1.65; }
+
+.bouquet-enquiry { display: grid; grid-template-columns: .7fr 1.3fr; width: 100%; max-width: none; padding-left: max(24px, calc((100% - 1180px) / 2)); padding-right: max(24px, calc((100% - 1180px) / 2)); background: #ece9dc; gap: 64px; }
+.bouquet-enquiry-copy { padding-top: 18px; }
+.bouquet-enquiry-copy h2 { font-size: clamp(2.4rem, 4vw, 4.2rem); }
+.bouquet-enquiry-copy > p:not(.bouquet-eyebrow), .bouquet-enquiry-copy li { color: #53655d; line-height: 1.7; }
+.bouquet-enquiry-copy ul { margin: 28px 0 0; padding: 0; list-style: none; }
+.bouquet-enquiry-copy li { display: flex; gap: 8px; margin-top: 12px; }
+.bouquet-enquiry-copy li svg { width: 18px; flex: 0 0 auto; }
+.bouquet-enquiry-form { padding: 38px; background: white; box-shadow: 0 20px 50px rgba(7,59,43,.11); }
+.bouquet-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bouquet-form-grid label { display: flex; flex-direction: column; color: var(--bouquet-forest); font-size: .82rem; font-weight: 700; }
+.bouquet-form-grid label > span { margin-bottom: 7px; }
+.bouquet-form-grid input, .bouquet-form-grid select, .bouquet-form-grid textarea { width: 100%; border: 1px solid #cbd1cc; border-radius: 0; padding: 12px; background: white; color: #20392f; }
+.bouquet-form-grid input, .bouquet-form-grid select { height: 46px; }
+.bouquet-form-grid textarea { resize: vertical; }
+.bouquet-form-grid small { color: #a52a35; margin-top: 5px; font-weight: 500; }
+.bouquet-form-full { grid-column: 1 / -1; }
+.bouquet-enquiry-form > button { margin-top: 22px; border: 0; }
+
+.bouquet-related-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.bouquet-related-grid a { color: var(--bouquet-forest); text-decoration: none; }
+.bouquet-related-grid img { width: 100%; height: 180px; object-fit: cover; }
+.bouquet-related-grid h3 { min-height: 60px; margin: 14px 0 8px; font-size: 1.25rem; }
+.bouquet-related-grid span { display: inline-flex; align-items: center; font-weight: 700; }
+.bouquet-related-grid span svg { width: 16px; margin-left: 6px; }
+
+.bouquet-final-cta { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 84px max(24px, calc((100% - 1180px) / 2)); background: var(--bouquet-forest); color: white; }
+.bouquet-final-cta .bouquet-eyebrow { color: var(--bouquet-gold); }
+.bouquet-final-cta h2 { max-width: 760px; }
+.bouquet-final-cta > div > p:not(.bouquet-eyebrow) { color: rgba(255,255,255,.78); }
+.bouquet-final-cta .bouquet-button-primary { background: var(--bouquet-gold); border-color: var(--bouquet-gold); color: var(--bouquet-forest); }
+.bouquet-final-cta .bouquet-button-secondary { border-color: white; color: white; }
+
+@media (max-width: 980px) {
+  .bouquet-hero { grid-template-columns: 1fr 1fr; min-height: 580px; }
+  .bouquet-hero-copy { padding: 56px 32px; }
+  .bouquet-hero-image { height: 580px; }
+  .bouquet-collection-grid { grid-template-columns: repeat(2, 1fr); }
+  .bouquet-benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .bouquet-related-grid { grid-template-columns: repeat(3, 1fr); }
+  .bouquet-enquiry { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 700px) {
+  .bouquet-section { width: calc(100% - 36px); padding: 72px 0; }
+  .bouquet-hero { display: flex; flex-direction: column; }
+  .bouquet-hero-copy { order: 1; width: 100%; padding: 52px 18px 38px; }
+  .bouquet-hero-copy .bouquet-hero-title { font-size: clamp(2.8rem, 14vw, 4.5rem); }
+  .bouquet-hero-image { order: 2; width: 100%; height: auto; min-height: 330px; }
+  .bouquet-hero-actions { flex-direction: column; }
+  .bouquet-hero-actions .bouquet-button { width: 100%; }
+  .bouquet-introduction { grid-template-columns: 1fr; gap: 24px; }
+  .bouquet-introduction figure { height: 330px; }
+  .bouquet-collection-grid, .bouquet-benefit-grid, .bouquet-occasion-grid { grid-template-columns: 1fr; }
+  .bouquet-image-card > img { height: 390px; }
+  .bouquet-image-card p { min-height: 0; }
+  .bouquet-occasions { width: 100%; padding-left: 18px; padding-right: 18px; }
+  .bouquet-occasion-card, .bouquet-occasion-card img { min-height: 400px; height: 400px; }
+  .bouquet-process ol { grid-template-columns: 1fr; }
+  .bouquet-process li + li { border-left: 0; border-top: 1px solid rgba(7,59,43,.22); }
+  .bouquet-enquiry { width: 100%; padding: 72px 18px; }
+  .bouquet-enquiry-form { padding: 22px 18px; }
+  .bouquet-form-grid { grid-template-columns: 1fr; }
+  .bouquet-form-full { grid-column: auto; }
+  .bouquet-related-grid { grid-template-columns: 1fr 1fr; }
+  .bouquet-related-grid h3 { min-height: 0; }
+  .bouquet-final-cta { flex-direction: column; align-items: stretch; padding: 72px 18px; }
+}

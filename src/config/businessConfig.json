@@ -7,7 +7,9 @@
     "/images/home-decoration-living-room.webp": { "width": 1364, "height": 768 },
     "/images/loading-pencil-background.webp": { "width": 1363, "height": 768 },
     "/images/luxurious-floral-living-room.webp": { "width": 1671, "height": 941 },
-    "/images/ornate-archway-overlooking-doha-skyline.webp": { "width": 1670, "height": 941 }
+    "/images/ornate-archway-overlooking-doha-skyline.webp": { "width": 1670, "height": 941 },
+    "/images/flower-delivery-doha-hero.png": { "width": 1152, "height": 768 },
+    "/images/flower-bouquets-qatar-hero.png": { "width": 1672, "height": 941 }
   },
   "primaryCity": "Doha",
   "country": "Qatar",
@@ -41,9 +43,9 @@
   "seoPages": {
     "/about": {
       "messageKey": "about",
-      "title": "Leela Flowers and Fruits Cayambe | About Leela",
-      "description": "Leela Flowers and Fruits Cayambe describes home floral styling and business enquiries for flowers and fresh-fruit supply in Doha, Qatar.",
-      "h1": "Leela Flowers and Fruits Cayambe",
+      "title": "About Leela Flowers and Fruits | Bringing Nature's Beauty and Freshness Closer to You.",
+      "description": "Discover Leela Flowers and Fruits, an Ecuador-based flower and fruit growing, sourcing and export business established in Cayambe in 2026, expanding into Qatar in 2027.",
+      "h1": "Bringing Nature's Beauty and Freshness Closer to You.",
       "schemaType": "AboutPage",
       "imagePath": "/images/home-decoration-living-room.webp",
       "imageAlt": "Floral arrangement in a living room"
@@ -59,21 +61,21 @@
     },
     "/flower-delivery-doha": {
       "messageKey": "flowerDelivery",
-      "title": "Flower Delivery Doha | Leela Flowers and Fruits",
+      "title": "Beautiful Flowers, Delivered with Care. | Flower Delivery Doha",
       "description": "Ask Leela about flower delivery in Doha. Confirm availability, delivery coverage, timing, and terms directly before arranging an order.",
-      "h1": "Flower Delivery Doha",
+      "h1": "Beautiful Flowers, Delivered with Care.",
       "schemaType": "WebPage",
-      "imagePath": "/images/home-decoration-living-room.webp",
-      "imageAlt": "Floral arrangement in a living room"
+      "imagePath": "/images/flower-delivery-doha-hero.png",
+      "imageAlt": "Luxury bouquet of red and ivory roses arranged for delivery in Doha"
     },
     "/flower-bouquets-qatar": {
       "messageKey": "flowerBouquets",
       "title": "Flower Bouquets Qatar | Leela Flowers and Fruits",
-      "description": "Enquire about flower bouquets in Qatar. Discuss natural flower styles, then confirm varieties, pricing, availability, and fulfilment directly.",
+      "description": "Explore beautiful flower bouquets in Qatar with Leela Flowers and Fruits Cayambe. Discover elegant rose and mixed flower arrangements and enquire with our team.",
       "h1": "Flower Bouquets Qatar",
       "schemaType": "WebPage",
-      "imagePath": "/images/home-decoration-living-room.webp",
-      "imageAlt": "Floral arrangement in a living room"
+      "imagePath": "/images/flower-bouquets-qatar-hero.png",
+      "imageAlt": "Premium selection of red, pink and white flower bouquets in Qatar"
     },
     "/home-flower-decoration": {
       "messageKey": "homeDecoration",

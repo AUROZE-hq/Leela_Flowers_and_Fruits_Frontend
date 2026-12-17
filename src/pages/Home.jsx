@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AnalyticsConsent from '../components/AnalyticsConsent'
 import ConciergeSection from '../components/ConciergeSection'
+import BookSection from '../components/book/BookSection'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import ServicesSection from '../components/ServicesSection'
@@ -39,6 +40,7 @@ function Home() {
       <AnalyticsConsent />
       <main>
         <VideoSection />
+        <BookSection />
         <ServicesSection onEnquire={handleEnquire} />
         <ConciergeSection
           sectionRef={enquiryRef}
