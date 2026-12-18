@@ -385,6 +385,8 @@ const english = {
     email: 'Email',
     pending: 'Contact details to be updated',
     language: 'Choose language',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
   },
   hero: {
     eyebrow: 'A new floral experience in Qatar',
@@ -875,6 +877,8 @@ const arabic = {
     email: 'البريد الإلكتروني',
     pending: 'سيتم تحديث بيانات التواصل',
     language: 'اختر اللغة',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
   },
   hero: {
     eyebrow: 'تجربة زهور جديدة في قطر',

@@ -1,5 +1,5 @@
-import { Camera, Mail, MessageCircle } from 'lucide-react'
-import { useState } from 'react'
+import { Camera, Mail, Menu, MessageCircle, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import { getLocalizedPath } from '../i18n/localeRouting'
@@ -30,13 +30,35 @@ function SocialLink({ href, Icon, label, pending, detail, eventName }) {
 
 function Header() {
   const [logoMissing, setLogoMissing] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+  const menuNavRef = useRef(null)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { language, copy } = useLanguage()
   const localizedPath = path => getLocalizedPath(path, language)
+  const changeLanguage = nextLanguage => {
+    setIsMenuOpen(false)
+    navigate(getLocalizedPath(pathname, nextLanguage))
+  }
+  const closeMenuOnLinkClick = event => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      setIsMenuOpen(false)
+    }
+  }
+  const closeMenuOnEscape = event => {
+    if (event.key === 'Escape' && isMenuOpen) {
+      setIsMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+  }
+
+  useEffect(() => {
+    if (isMenuOpen) menuNavRef.current?.querySelector('a')?.focus()
+  }, [isMenuOpen])
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={closeMenuOnEscape}>
       <div className="header-inner">
         <Link className="brand-link" to={localizedPath('/')} aria-label={copy.header.homeLabel}>
           {!logoMissing && (
@@ -55,7 +77,13 @@ function Header() {
           </span>
         </Link>
 
-        <nav className="primary-nav" aria-label={copy.navigation.primary}>
+        <nav
+          ref={menuNavRef}
+          id="primary-navigation"
+          className={`primary-nav${isMenuOpen ? ' is-open' : ''}`}
+          aria-label={copy.navigation.primary}
+          onClick={closeMenuOnLinkClick}
+        >
           <Link to={localizedPath('/')}>{copy.navigation.home}</Link>
           <Link to={localizedPath('/about')}>{copy.navigation.about}</Link>
           <Link to={localizedPath('/contact')}>{copy.navigation.contact}</Link>
@@ -92,9 +120,9 @@ function Header() {
           </div>
 
           <div className="language-switcher" role="group" aria-label={copy.header.language}>
-            <button type="button" aria-pressed={language === 'en'} onClick={() => navigate(getLocalizedPath(pathname, 'en'))}>EN</button>
+            <button type="button" aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>EN</button>
             <span aria-hidden="true">|</span>
-            <button type="button" lang="ar" aria-pressed={language === 'ar'} onClick={() => navigate(getLocalizedPath(pathname, 'ar'))}>العربية</button>
+            <button type="button" lang="ar" aria-pressed={language === 'ar'} onClick={() => changeLanguage('ar')}>العربية</button>
           </div>
 
           <nav className="social-links" aria-label={copy.header.socialLabel}>
@@ -102,6 +130,18 @@ function Header() {
             <SocialLink href={siteConfig.whatsappUrl} Icon={MessageCircle} label={copy.header.whatsapp} pending={copy.header.pending} detail={siteConfig.whatsappNumber} eventName="whatsapp_click" />
             <SocialLink href={siteConfig.emailAddress ? `mailto:${siteConfig.emailAddress}` : ''} Icon={Mail} label={copy.header.email} pending={copy.header.pending} detail={siteConfig.emailAddress} eventName="email_click" />
           </nav>
+
+          <button
+            ref={menuButtonRef}
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={isMenuOpen ? copy.header.closeMenu : copy.header.openMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setIsMenuOpen(open => !open)}
+          >
+            {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
       </div>
     </header>
