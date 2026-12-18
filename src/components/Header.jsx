@@ -101,6 +101,11 @@ function Header() {
               <Link to={localizedPath('/wholesale-fruits-qatar')}>{copy.navigation.wholesaleFruits}</Link>
             </div>
           </details>
+            <nav className="mobile-menu-socials" aria-label={copy.header.socialLabel}>
+              <SocialLink href={siteConfig.instagramUrl} Icon={Camera} label={copy.header.instagram} pending={copy.header.pending} detail={`@${siteConfig.instagramUsername}`} eventName="instagram_click" />
+              <SocialLink href={siteConfig.whatsappUrl} Icon={MessageCircle} label={copy.header.whatsapp} pending={copy.header.pending} detail={siteConfig.whatsappNumber} eventName="whatsapp_click" />
+              <SocialLink href={siteConfig.emailAddress ? `mailto:${siteConfig.emailAddress}` : ''} Icon={Mail} label={copy.header.email} pending={copy.header.pending} detail={siteConfig.emailAddress} eventName="email_click" />
+            </nav>
         </nav>
 
         <div className="header-actions">
