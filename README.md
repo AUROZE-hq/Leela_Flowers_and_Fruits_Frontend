@@ -56,4 +56,4 @@ The production build generates `public/sitemap.xml` and `public/robots.txt` from
 
 Copy `.env.example` to `.env` when configuring deployment. Set the real Google or Bing verification token to include its verification tag, or set `VITE_GA4_ID` to enable optional GA4 events. Analytics is not loaded until a visitor opts in. Do not add placeholder verification or tracking IDs.
 
-See `docs/SEO_IMPLEMENTATION_REPORT.md`, `docs/SEO_KEYWORD_STRATEGY.md`, and `docs/SEO_ARABIC_KEYWORDS.md` for the setup checklist, roadmap, and Arabic review requirements.
+See `docs/SEO_IMPLEMENTATION_REPORT.md`, `docs/SEO_KEYWORD_STRATEGY.md`, and `docs/SEO_ARABIC_KEYWORDS.md` for the setup checklist, roadmap, and Arabic review requirements

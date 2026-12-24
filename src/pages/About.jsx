@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router'
-import { useEffect, useRef } from 'react'
 import {
   ArrowRight,
   Globe2,
@@ -38,36 +37,19 @@ const aboutImageFallbacks = {
 
 function AboutImage({ src, fallback, alt, width, height, loading = 'lazy', fetchPriority }) {
   const fallbackSrc = fallback || aboutImageFallbacks[src]
-  const imageRef = useRef(null)
-
-  useEffect(() => {
-    const image = imageRef.current
-    if (!image || !fallbackSrc) return
-
-    let active = true
-    fetch(src, { method: 'HEAD' })
-      .then(response => {
-        if (active && response.ok) image.src = src
-      })
-      .catch(() => undefined)
-
-    return () => {
-      active = false
-    }
-  }, [fallbackSrc, src])
+  const optimizedSrc = fallbackSrc?.replace(/\.png$/, '.webp')
 
   function handleError(event) {
     if (!fallbackSrc) return
-    const fallbackUrl = new URL(fallbackSrc || '', window.location.origin).href
-    if (fallbackSrc && event.currentTarget.currentSrc !== fallbackUrl) {
+    const fallbackUrl = new URL(fallbackSrc, window.location.origin).href
+    if (event.currentTarget.currentSrc !== fallbackUrl) {
       event.currentTarget.src = fallbackSrc
     }
   }
 
   return (
     <img
-      ref={imageRef}
-      src={fallbackSrc || src}
+      src={optimizedSrc || fallbackSrc || src}
       alt={alt}
       width={width}
       height={height}

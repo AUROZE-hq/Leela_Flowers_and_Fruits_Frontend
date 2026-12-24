@@ -7,6 +7,7 @@ const business = JSON.parse(
 
 export default {
   ssr: true,
+  routeDiscovery: { mode: 'initial' },
   prerender: [
     ...business.publishedRoutes,
     ...business.publishedRoutes.map(route => route === '/' ? '/ar' : `/ar${route}`),
