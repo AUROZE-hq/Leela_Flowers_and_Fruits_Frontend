@@ -1,0 +1,219 @@
+.carousel-stack-section {
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 7rem) 0 clamp(3.5rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(213, 170, 85, 0.16) 0%, rgba(213, 170, 85, 0.07) 22%, transparent 52%),
+    radial-gradient(ellipse at 50% 53%, rgba(255, 255, 255, 0.82) 0%, transparent 58%),
+    #f7f3ea;
+}
+
+.carousel-stack-heading {
+  width: min(760px, calc(100% - 2.5rem));
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.carousel-stack-heading p {
+  margin: 0 0 0.65rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.carousel-stack-heading h2 {
+  margin: 0;
+  color: var(--emerald);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.carousel-stack-viewport {
+  position: relative;
+  height: clamp(360px, 38vw, 520px);
+  width: 100%;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.carousel-stack-card-position {
+  position: absolute;
+  top: 50%;
+  width: 27%;
+  height: 82%;
+  max-height: 460px;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: pan-y;
+  transform-style: preserve-3d;
+  will-change: left, transform, opacity;
+}
+
+.carousel-stack-card-position.is-active {
+  width: 34%;
+  cursor: grab;
+  z-index: 5;
+}
+
+.carousel-stack-card-position.offset--2,
+.carousel-stack-card-position.offset-2 {
+  width: 27%;
+}
+
+.carousel-stack-card-position:active {
+  cursor: grabbing;
+}
+
+.carousel-stack-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(213, 170, 85, 0.62);
+  border-radius: 14px;
+  background: #d8d2c5;
+  box-shadow: 0 24px 64px rgba(23, 60, 45, 0.22);
+}
+
+.carousel-stack-card-position:not(.is-active) .carousel-stack-card {
+  box-shadow: 0 18px 42px rgba(23, 60, 45, 0.16);
+  filter: saturate(0.88) brightness(0.86);
+  border-color: rgba(213, 170, 85, 0.38);
+}
+
+.carousel-stack-card-position.offset--2 .carousel-stack-card,
+.carousel-stack-card-position.offset-2 .carousel-stack-card {
+  filter: saturate(0.78) brightness(0.78) blur(0.35px);
+}
+
+.carousel-stack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.carousel-stack-card-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 44%, rgba(0, 60, 53, 0.14) 60%, rgba(0, 60, 53, 0.92) 100%);
+}
+
+.carousel-stack-card-position.is-active .carousel-stack-card-shade::after {
+  content: '';
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.82;
+}
+
+.carousel-stack-card-copy {
+  position: absolute;
+  right: 1.35rem;
+  bottom: 1.25rem;
+  left: 1.35rem;
+  color: white;
+  text-align: center;
+}
+
+.carousel-stack-card-copy h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2vw, 2.15rem);
+  font-weight: 500;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.carousel-stack-card-copy p {
+  margin: 0.4rem 0 0;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.carousel-stack-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-stack-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(0, 60, 53, 0.25);
+  border-radius: 50%;
+  color: var(--emerald);
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-stack-controls button:hover {
+  border-color: var(--gold);
+  background: rgba(213, 170, 85, 0.12);
+}
+
+.carousel-stack-dots {
+  display: flex;
+  gap: 0.42rem;
+}
+
+.carousel-stack-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(0, 60, 53, 0.28);
+}
+
+.carousel-stack-dots span.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .carousel-stack-card-position {
+    width: 39%;
+    height: 80%;
+  }
+
+  .carousel-stack-card-position.is-active {
+    width: 43%;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel-stack-section {
+    padding-top: 3.5rem;
+  }
+
+  .carousel-stack-viewport {
+    height: 390px;
+    perspective: none;
+  }
+
+  .carousel-stack-card-position {
+    width: 54%;
+    height: 82%;
+  }
+
+  .carousel-stack-card-position.is-active {
+    width: 76%;
+  }
+
+  .carousel-stack-card-copy {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+  }
+}

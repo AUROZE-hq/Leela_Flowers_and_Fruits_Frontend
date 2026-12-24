@@ -1,30 +1,30 @@
-import { ROSE_PAGES } from './bookData'
-
 const DUMMY_DESCRIPTION =
   'A distinctive rose selected for its colour, character and beautiful floral presence. Explore this variety and discuss availability, styling and suitability with the Leela team.'
 
-function RoseImage({ index }) {
-  const rose = ROSE_PAGES[index]
+function CollectionImage({ index, items }) {
+  const item = items[index]
+  if (!item) return <article className="book-page book-endpaper"><span className="book-endpaper-mark">L</span></article>
   return (
     <article className="book-page book-rose-page book-rose-image">
-      <img src={rose.image} alt={`${rose.title} rose`} loading="lazy" />
+      <img src={item.image} alt={item.title} loading="lazy" />
     </article>
   )
 }
 
-function RoseTitle({ index }) {
-  const rose = ROSE_PAGES[index]
+function CollectionTitle({ index, items }) {
+  const item = items[index]
+  if (!item) return <article className="book-page book-endpaper"><span className="book-endpaper-mark">L</span></article>
   return (
     <article className="book-page book-rose-page book-rose-copy">
-      <p className="book-page-eyebrow">Rose variety {String(index + 1).padStart(2, '0')}</p>
-      <h2>{rose.title}</h2>
-      <img className="book-rose-mobile-image" src={rose.image} alt={`${rose.title} rose`} loading="lazy" />
-      <p>{DUMMY_DESCRIPTION}</p>
+      <p className="book-page-eyebrow">{item.category || 'Collection'} {String(index + 1).padStart(2, '0')}</p>
+      <h2>{item.title}</h2>
+      <img className="book-rose-mobile-image" src={item.image} alt={item.title} loading="lazy" />
+      <p>{item.details || DUMMY_DESCRIPTION}</p>
     </article>
   )
 }
 
-function BookPage({ pageType, language }) {
+function BookPage({ pageType, language, items }) {
   const key = pageType
   const isArabic = language === 'ar'
 
@@ -48,18 +48,18 @@ function BookPage({ pageType, language }) {
     )
   }
 
-  if (key === 'cover:front:inside') return <RoseImage index={0} />
-  if (key === 'front:0') return <RoseTitle index={0} />
+  if (key === 'cover:front:inside') return <CollectionImage index={0} items={items} />
+  if (key === 'front:0') return <CollectionTitle index={0} items={items} />
 
   const frontMatch = key.match(/^front:(\d+)$/)
   const backMatch = key.match(/^back:(\d+)$/)
   if (frontMatch) {
     const sheet = Number(frontMatch[1])
-    if (sheet >= 1 && sheet <= 14) return <RoseTitle index={sheet} />
+    if (sheet >= 1 && sheet < items.length) return <CollectionTitle index={sheet} items={items} />
   }
   if (backMatch) {
     const sheet = Number(backMatch[1])
-    if (sheet >= 0 && sheet <= 13) return <RoseImage index={sheet + 1} />
+    if (sheet >= 0 && sheet + 1 < items.length) return <CollectionImage index={sheet + 1} items={items} />
   }
 
   return (

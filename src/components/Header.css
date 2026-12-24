@@ -259,6 +259,7 @@ a.social-link:hover {
   .primary-nav {
     order: 3;
     flex-basis: 100%;
+    flex-wrap: wrap;
     justify-content: center;
     gap: clamp(12px, 4vw, 24px);
     padding-bottom: 12px;

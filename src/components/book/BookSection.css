@@ -2,8 +2,8 @@
   overflow: hidden;
   padding: 28px 24px 24px;
   background:
-    radial-gradient(circle at 50% 44%, rgba(213, 170, 85, 0.13), transparent 32%),
-    #eee8dc;
+    linear-gradient(rgba(247, 243, 234, 0.72), rgba(247, 243, 234, 0.72)),
+    url('/Luxurious Fruit and Rose Still Life.png') center / cover no-repeat;
   color: var(--emerald);
 }
 
@@ -36,6 +36,40 @@
   color: #53655d;
   font-size: 0.88rem;
   line-height: 1.45;
+}
+
+.book-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 auto 16px;
+  gap: 8px;
+}
+
+.book-category-filters button {
+  min-height: 34px;
+  padding: 7px 16px;
+  border: 1px solid rgba(0, 60, 53, 0.22);
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.82);
+  color: var(--emerald);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.book-category-filters button:hover {
+  border-color: rgba(213, 170, 85, 0.78);
+  transform: translateY(-1px);
+}
+
+.book-category-filters button.is-active {
+  border-color: var(--emerald);
+  background: var(--emerald);
+  color: var(--white);
+  box-shadow: 0 3px 12px rgba(0, 60, 53, 0.18);
 }
 
 .book-stage {
@@ -313,7 +347,7 @@
 }
 
 .book-page-indicator {
-  min-width: 62px;
+  min-width: 150px;
   color: var(--emerald);
   font-size: 0.78rem;
   font-weight: 700;
@@ -345,6 +379,16 @@
 
   .book-section-heading > p:last-child {
     font-size: 0.78rem;
+  }
+
+  .book-category-filters {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .book-category-filters button {
+    flex: 1 1 calc(50% - 6px);
+    padding-inline: 8px;
   }
 
   .book-stage {

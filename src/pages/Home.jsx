@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import ServicesSection from '../components/ServicesSection'
 import VideoSection from '../components/VideoSection'
+import CarouselCardStack from '../components/CarouselCardStack'
 import { createPageMeta } from '../seo/seoMetadata'
 
 export function meta() {
@@ -40,6 +41,7 @@ function Home() {
       <AnalyticsConsent />
       <main>
         <VideoSection />
+        <CarouselCardStack />
         <BookSection />
         <ServicesSection onEnquire={handleEnquire} />
         <ConciergeSection

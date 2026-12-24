@@ -32,6 +32,20 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+}
+
+main,
+section,
+article,
+aside {
+  min-width: 0;
+}
+
+.page-main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 button,

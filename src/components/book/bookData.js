@@ -20,6 +20,38 @@ export const ROSE_PAGES = [
 
 export const BOOK_PAGES = ROSE_PAGES.map((page, index) => ({ ...page, id: `rose-${index + 1}` }))
 
+export const FRUIT_PAGES = [
+  { title: 'Apple', image: '/about/Vibrant Fresh Fruit Market Display.png', details: 'Crisp, refreshing seasonal apples selected for colour and flavour.' },
+  { title: 'Orange', image: '/about/Vibrant Fresh Fruit Market Display.png', details: 'Bright citrus with a naturally sweet and refreshing character.' },
+  { title: 'Mango', image: '/about/Luxury Florist and Fruit Boutique.png', details: 'Fragrant, golden mangoes chosen for their rich, tropical sweetness.' },
+  { title: 'Pineapple', image: '/about/Luxury Florist and Fruit Boutique.png', details: 'A sunny tropical favourite with lively sweetness and aroma.' },
+  { title: 'Grapes', image: '/about/Vibrant Fresh Fruit Market Display.png', details: 'Juicy, carefully selected grapes for gifting and sharing.' },
+  { title: 'Strawberry', image: '/about/Luxury Florist and Fruit Boutique.png', details: 'Fresh berries with vibrant colour and delicate sweetness.' },
+  { title: 'Watermelon', image: '/about/Vibrant Fresh Fruit Market Display.png', details: 'Refreshing watermelon selected for clean sweetness and crisp texture.' },
+  { title: 'Kiwi', image: '/about/Luxury Florist and Fruit Boutique.png', details: 'Vibrant kiwi with a bright balance of sweet and tangy flavour.' },
+].map((page, index) => ({ ...page, id: `fruit-${index + 1}`, category: 'Fruits' }))
+
+export const BOUQUET_PAGES = [
+  { title: 'Rose Bouquet', image: '/about/Dew-Kissed Red Rose Bouquet.png', details: 'A romantic rose composition designed for heartfelt gifting.' },
+  { title: 'Mixed Flower Bouquet', image: '/Flower Bouquets Qatar.png', details: 'A fresh, balanced arrangement of elegant seasonal blooms.' },
+  { title: 'Premium Gift Bouquet', image: '/Flower Bouquets Qatar3.png', details: 'A considered luxury bouquet for memorable occasions.' },
+  { title: 'Wedding Bouquet', image: '/Flower Bouquets Qatar4.png', details: 'Graceful bridal florals crafted around colour, silhouette and ceremony.' },
+  { title: 'Celebration Bouquet', image: '/Flower Bouquets Qatar5.png', details: 'A joyful statement arrangement for celebrations and special moments.' },
+].map((page, index) => ({ ...page, id: `bouquet-${index + 1}`, category: 'Bouquets' }))
+
+export const FLOWER_PAGES = ROSE_PAGES.map((page, index) => ({
+  ...page,
+  id: `rose-${index + 1}`,
+  category: 'Flowers',
+  details: 'A distinctive variety selected for its colour, character and beautiful floral presence.',
+}))
+
+export const COLLECTIONS = [
+  ...FLOWER_PAGES,
+  ...FRUIT_PAGES,
+  ...BOUQUET_PAGES,
+]
+
 export function pageKey(page) {
   if (page.kind === 'cover') {
     return `cover:${page.side}:${page.face}`

@@ -84,12 +84,42 @@
 }
 
 .hero-location {
-  margin: 0 0 10px;
-  color: #f0d99f;
-  font-size: clamp(0.62rem, 1.2vw, 0.78rem);
+  position: relative;
+  display: block;
+  width: fit-content;
+  min-width: clamp(210px, 24vw, 300px);
+  margin: 0 auto 16px;
+  border: 0;
+  border-top: 1px solid rgba(240, 217, 159, 0.92);
+  border-bottom: 1px solid rgba(240, 217, 159, 0.92);
+  padding: 8px 28px;
+  color: #fff7da;
+  background: linear-gradient(90deg, transparent, rgba(0, 43, 37, 0.78) 18%, rgba(0, 43, 37, 0.78) 82%, transparent);
+  box-shadow: 0 7px 24px rgba(0, 0, 0, 0.24);
+  font-size: clamp(0.68rem, 1.2vw, 0.84rem);
   font-weight: 700;
   letter-spacing: 0.26em;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.78);
   text-transform: uppercase;
+}
+
+.hero-location::before,
+.hero-location::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 1px;
+  background: #f0d99f;
+  transform: translateY(-50%);
+}
+
+.hero-location::before {
+  left: -9px;
+}
+
+.hero-location::after {
+  right: -9px;
 }
 
 .hero-video-copy h1,
@@ -124,21 +154,28 @@
 .hero-video-controls {
   position: absolute;
   z-index: 3;
-  right: 16px;
-  bottom: 14px;
+  right: 18px;
+  bottom: 16px;
   display: flex;
-  gap: 8px;
+  gap: 9px;
+  padding: 5px;
+  border: 1px solid rgba(240, 217, 159, 0.38);
+  border-radius: 999px;
+  background: rgba(0, 24, 21, 0.38);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 }
 
 .hero-video-controls button {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(240, 217, 159, 0.78);
   border-radius: 50%;
-  color: var(--white);
-  background: rgba(0, 43, 37, 0.62);
+  color: #fff8df;
+  background: rgba(0, 43, 37, 0.82);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.06);
   cursor: pointer;
   transition: color 180ms ease, background 180ms ease, transform 180ms ease;
 }
@@ -146,12 +183,13 @@
 .hero-video-controls button:hover {
   transform: translateY(-2px);
   color: var(--emerald);
-  background: var(--white);
+  background: #fff5cf;
 }
 
 .hero-video-controls svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
 }
 
 .video-playback-error {
@@ -193,8 +231,11 @@
   }
 
   .hero-location {
-    margin-bottom: 7px;
-    font-size: 0.56rem;
+    min-width: 178px;
+    margin-bottom: 9px;
+    padding: 6px 18px;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
   }
 
   .hero-gold-line {
@@ -206,15 +247,20 @@
   }
 
   .hero-video-controls {
-    right: 10px;
-    top: 10px;
-    bottom: auto;
+    right: 12px;
+    bottom: 12px;
+    top: auto;
     gap: 6px;
   }
 
   .hero-video-controls button {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-video-controls svg {
+    width: 17px;
+    height: 17px;
   }
 }
 

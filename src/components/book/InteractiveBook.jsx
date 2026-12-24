@@ -7,7 +7,7 @@ const GrabfoldBook = lazy(() =>
   import('grabfold/react').then(module => ({ default: module.GrabfoldBook }))
 )
 
-function InteractiveBook({ position, setPosition, bookRef }) {
+function InteractiveBook({ position, setPosition, bookRef, items, category }) {
   const [mounted, setMounted] = useState(false)
   const { language, copy } = useLanguage()
 
@@ -23,8 +23,9 @@ function InteractiveBook({ position, setPosition, bookRef }) {
   return (
     <Suspense fallback={<div className="book-loading" aria-hidden="true"><span>Leela</span></div>}>
       <GrabfoldBook
+        key={`${category}-${items.length}`}
         ref={bookRef}
-        sheets={15}
+        sheets={items.length}
         covers="hard"
         position={position}
         onPositionChange={setPosition}
@@ -34,6 +35,7 @@ function InteractiveBook({ position, setPosition, bookRef }) {
             pageType={pageKey(page)}
             language={language}
             copy={copy}
+            items={items}
           />
         )}
         pageRatio={0.72}
