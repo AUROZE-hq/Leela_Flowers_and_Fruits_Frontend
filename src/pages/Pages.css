@@ -40,11 +40,88 @@
   line-height: 1.85;
 }
 
+.content-page-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  align-items: start;
+  gap: clamp(28px, 5vw, 52px);
+}
+
+.content-page--image-split .content-page-lead {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  align-items: center;
+}
+
+.content-page--image-split .content-page-lead-copy .content-page-description,
+.content-page--image-split .content-page-lead-copy h1 {
+  max-width: none;
+}
+
+.content-page--image-split .content-page-lead-copy .content-page-points {
+  max-width: none;
+}
+
+.content-page-lead-copy .content-page-description {
+  margin-top: 22px;
+}
+
+.content-page-lead-copy .content-page-points {
+  margin-top: 26px;
+}
+
 .content-page-image {
   overflow: hidden;
   margin: 30px 0 0;
   border: 1px solid rgba(0, 60, 53, 0.18);
   box-shadow: 0 18px 42px rgba(23, 60, 45, 0.12);
+}
+
+.content-page-image--banner {
+  width: 100%;
+}
+
+.content-page-image--banner img {
+  width: 100%;
+  height: auto;
+  max-height: min(52vw, 480px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.content-page-image--aside {
+  margin: 0;
+}
+
+.content-page-image--aside img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content-page-image--split {
+  margin: 0;
+  align-self: center;
+}
+
+.content-page-image--split img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content-page--image-aside .content-page-section,
+.content-page--image-aside .content-page-related,
+.content-page--image-aside .content-page-cta,
+.content-page--image-split .content-page-section,
+.content-page--image-split .content-page-related,
+.content-page--image-split .content-page-cta {
+  max-width: 760px;
 }
 
 .content-page-image img {
@@ -147,6 +224,26 @@
   padding-bottom: 48px;
 }
 
+@media (max-width: 768px) {
+  .content-page-lead {
+    grid-template-columns: 1fr;
+  }
+
+  .content-page--image-split .content-page-lead {
+    align-items: start;
+  }
+
+  .content-page-image--aside,
+  .content-page-image--split {
+    margin-top: 8px;
+    max-width: 420px;
+  }
+
+  .content-page-image--banner img {
+    max-height: min(62vw, 360px);
+  }
+}
+
 @media (max-width: 560px) {
   .content-page,
   .contact-page-heading {
@@ -155,5 +252,9 @@
 
   .contact-page-related {
     width: calc(100% - 36px);
+  }
+
+  .content-page-image--aside {
+    max-width: none;
   }
 }

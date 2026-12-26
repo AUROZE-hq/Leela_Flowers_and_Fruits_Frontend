@@ -135,10 +135,10 @@ function FlowerDeliveryLanding() {
           </div>
           <figure className="fd-hero-image">
             <img
-              src="/images/flower-delivery-doha-hero.png"
+              src="/service/flowerDeliveryDoha.jpeg"
               alt={t('Luxury bouquet of red and ivory roses arranged for delivery in Doha')}
-              width="1152"
-              height="768"
+              width="1248"
+              height="832"
               loading="eager"
               fetchPriority="high"
             />

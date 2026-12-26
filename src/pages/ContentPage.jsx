@@ -4,36 +4,75 @@ import { siteConfig } from '../config/siteConfig'
 import PageLayout from './PageLayout'
 import './Pages.css'
 
+function imageDimensionsFor(image) {
+  const key = image.fallbackSrc || image.src
+  return siteConfig.imageDimensions[key] ?? siteConfig.imageDimensions[image.src]
+}
+
 function ContentPage({ content }) {
   const { pathname } = useLocation()
   const { language } = getLocaleRoute(pathname)
   const localizedPath = path => getLocalizedPath(path, language)
+  const imageLayout = content.imageLayout ?? 'banner'
+  const useLeadLayout = imageLayout === 'aside' || imageLayout === 'split'
+  const dimensions = content.image ? imageDimensionsFor(content.image) : null
+
+  const imageFigure = content.image && (
+    <figure className={`content-page-image content-page-image--${imageLayout}`}>
+      {content.image.fallbackSrc ? (
+        <picture>
+          <source type="image/webp" srcSet={content.image.src} />
+          <img
+            src={content.image.fallbackSrc}
+            alt={content.image.alt}
+            width={dimensions?.width}
+            height={dimensions?.height}
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
+      ) : (
+        <img
+          src={content.image.src}
+          alt={content.image.alt}
+          width={dimensions?.width}
+          height={dimensions?.height}
+          loading="eager"
+          fetchPriority="high"
+        />
+      )}
+    </figure>
+  )
 
   return (
     <PageLayout>
-      <article className="content-page">
-        <p className="content-page-eyebrow">{content.eyebrow}</p>
-        <h1>{content.title}</h1>
-        <p className="content-page-description">{content.description}</p>
-        {content.image && (
-          <figure className="content-page-image">
-            <picture>
-              {content.image.fallbackSrc && <source type="image/webp" srcSet={content.image.src} />}
-              <img
-                src={content.image.fallbackSrc || content.image.src}
-                alt={content.image.alt}
-                width={siteConfig.imageDimensions[content.image.src].width}
-                height={siteConfig.imageDimensions[content.image.src].height}
-                loading="eager"
-                fetchPriority="high"
-              />
-            </picture>
-          </figure>
-        )}
-        {content.points.length > 0 && (
-          <ul className="content-page-points">
-            {content.points.map(point => <li key={point}>{point}</li>)}
-          </ul>
+      <article className={`content-page${useLeadLayout ? ` content-page--image-${imageLayout}` : ''}`}>
+        {useLeadLayout && content.image ? (
+          <div className="content-page-lead">
+            <div className="content-page-lead-copy">
+              <p className="content-page-eyebrow">{content.eyebrow}</p>
+              <h1>{content.title}</h1>
+              <p className="content-page-description">{content.description}</p>
+              {content.points.length > 0 && (
+                <ul className="content-page-points">
+                  {content.points.map(point => <li key={point}>{point}</li>)}
+                </ul>
+              )}
+            </div>
+            {imageFigure}
+          </div>
+        ) : (
+          <>
+            <p className="content-page-eyebrow">{content.eyebrow}</p>
+            <h1>{content.title}</h1>
+            <p className="content-page-description">{content.description}</p>
+            {imageFigure}
+            {content.points.length > 0 && (
+              <ul className="content-page-points">
+                {content.points.map(point => <li key={point}>{point}</li>)}
+              </ul>
+            )}
+          </>
         )}
         {content.sections?.map(section => (
           <section className="content-page-section" key={section.title}>

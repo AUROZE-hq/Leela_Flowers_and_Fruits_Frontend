@@ -13,7 +13,7 @@ const cards = [
   {
     title: 'Fresh Fruits',
     description: 'A vibrant selection of premium seasonal fruits.',
-    image: '/about/Vibrant Fresh Fruit Market Display.webp',
+    image: '/floatingCard/freshFruits.jpeg',
   },
   {
     title: 'Fruit Hampers',

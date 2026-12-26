@@ -139,10 +139,10 @@ function BouquetLanding() {
           </div>
           <figure className="bouquet-hero-image">
             <img
-              src="/images/flower-bouquets-qatar-hero.png"
+              src="/service/flowerBouquetsQatar1.jpeg"
               alt={t('Premium selection of red, pink and white flower bouquets in Qatar')}
-              width="1672"
-              height="941"
+              width="1024"
+              height="1024"
               loading="eager"
               fetchPriority="high"
             />
@@ -165,8 +165,8 @@ function BouquetLanding() {
               {t('Explore our flower collections and contact our team to discuss your preferred bouquet, arrangement style and availability.')}
             </p>
           </div>
-          <figure>
-            <img src="/Flower Bouquets Qatar4.png" alt={t('Elegant mixed bouquets arranged for Qatar customers')} width="1672" height="941" loading="lazy" />
+          <figure className="bouquet-introduction-image">
+            <img src="/service/flowerBouquetsQatar2.jpeg" alt={t('Elegant mixed bouquets arranged for Qatar customers')} width="1024" height="1024" loading="lazy" />
           </figure>
         </section>
 

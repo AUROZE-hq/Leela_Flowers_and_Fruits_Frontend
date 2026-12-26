@@ -9,7 +9,18 @@
     "/images/luxurious-floral-living-room.webp": { "width": 1671, "height": 941 },
     "/images/ornate-archway-overlooking-doha-skyline.webp": { "width": 1670, "height": 941 },
     "/images/flower-delivery-doha-hero.png": { "width": 1152, "height": 768 },
-    "/images/flower-bouquets-qatar-hero.png": { "width": 1672, "height": 941 }
+    "/images/flower-bouquets-qatar-hero.png": { "width": 1672, "height": 941 },
+    "/service/flowerBouquetsQatar1.jpeg": { "width": 1024, "height": 1024 },
+    "/service/flowerBouquetsQatar2.jpeg": { "width": 1024, "height": 1024 },
+    "/service/flowerDeliveryDoha.jpeg": { "width": 1248, "height": 832 },
+    "/service/homeFlowerDecoration.jpeg": { "width": 1120, "height": 892 },
+    "/service/hotelCorporateFlowerDecoration.jpeg": { "width": 864, "height": 1152 },
+    "/service/weddingEventFlowerDecoration.jpeg": { "width": 864, "height": 1152 },
+    "/service/institutionalFlowerDecorationQatar.jpeg": { "width": 1216, "height": 825 },
+    "/service/wholesaleFlowersQatar.png": { "width": 1672, "height": 941 },
+    "/service/wholesaleFruitsQatar.jpeg": { "width": 1344, "height": 756 },
+    "/service/freshFruitsQatar.jpeg": { "width": 1152, "height": 864 },
+    "/service/freshFruits.jpeg": { "width": 1152, "height": 864 }
   },
   "primaryCity": "Doha",
   "country": "Qatar",
@@ -65,7 +76,7 @@
       "description": "Ask Leela about flower delivery in Doha. Confirm availability, delivery coverage, timing, and terms directly before arranging an order.",
       "h1": "Beautiful Flowers, Delivered with Care.",
       "schemaType": "WebPage",
-      "imagePath": "/images/flower-delivery-doha-hero.png",
+      "imagePath": "/service/flowerDeliveryDoha.jpeg",
       "imageAlt": "Luxury bouquet of red and ivory roses arranged for delivery in Doha"
     },
     "/flower-bouquets-qatar": {
@@ -74,7 +85,7 @@
       "description": "Explore beautiful flower bouquets in Qatar with Leela Flowers and Fruits Cayambe. Discover elegant rose and mixed flower arrangements and enquire with our team.",
       "h1": "Flower Bouquets Qatar",
       "schemaType": "WebPage",
-      "imagePath": "/images/flower-bouquets-qatar-hero.png",
+      "imagePath": "/service/flowerBouquetsQatar1.jpeg",
       "imageAlt": "Premium selection of red, pink and white flower bouquets in Qatar"
     },
     "/home-flower-decoration": {
@@ -83,7 +94,7 @@
       "description": "Ask about home flower decoration in Qatar, including stated floral styling for villas and majlis spaces in Doha. Confirm current details directly.",
       "h1": "Home Flower Decoration Qatar",
       "schemaType": "WebPage",
-      "imagePath": "/images/home-decoration-living-room.webp",
+      "imagePath": "/service/homeFlowerDecoration.jpeg",
       "imageAlt": "Floral arrangement in a living room"
     },
     "/wholesale-flowers-qatar": {
@@ -92,7 +103,7 @@
       "description": "Wholesale flower enquiries in Qatar for hotels, companies, and event organisers. Ask about current selections and confirm availability and terms directly.",
       "h1": "Wholesale Flowers Qatar",
       "schemaType": "WebPage",
-      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imagePath": "/service/wholesaleFlowersQatar.png",
       "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
     },
     "/fresh-fruits-qatar": {
@@ -101,7 +112,7 @@
       "description": "Fresh-fruit enquiries in Qatar for hotels, companies, and event organisers. Ask about current selections and confirm availability and terms directly.",
       "h1": "Fresh Fruits Qatar",
       "schemaType": "WebPage",
-      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imagePath": "/service/freshFruitsQatar.jpeg",
       "imageAlt": "Leela flowers and fresh fruit beside a delivery truck in Doha at sunset"
     },
     "/hotel-corporate-flower-decoration": {
@@ -111,7 +122,7 @@
       "h1": "Hotel Flower Decoration Qatar",
       "schemaType": "WebPage",
       "faqKey": "hotelCorporateDecoration",
-      "imagePath": "/images/home-decoration-living-room.webp",
+      "imagePath": "/service/hotelCorporateFlowerDecoration.jpeg",
       "imageAlt": "Floral arrangements displayed in an elegant living-room interior."
     },
     "/wedding-event-flower-decoration": {
@@ -121,7 +132,7 @@
       "h1": "Wedding Flower Decoration Qatar",
       "schemaType": "WebPage",
       "faqKey": "weddingEventDecoration",
-      "imagePath": "/images/luxurious-floral-living-room.webp",
+      "imagePath": "/service/weddingEventFlowerDecoration.jpeg",
       "imageAlt": "Flower arch and floral arrangements in an elegant indoor setting."
     },
     "/institutional-flower-decoration-qatar": {
@@ -131,7 +142,7 @@
       "h1": "Institutional Flower Decoration Qatar",
       "schemaType": "WebPage",
       "faqKey": "institutionalDecoration",
-      "imagePath": "/images/ornate-archway-overlooking-doha-skyline.webp",
+      "imagePath": "/service/institutionalFlowerDecorationQatar.jpeg",
       "imageAlt": "Illustration of flowers and fruit beside the Doha skyline under an ornate archway."
     },
     "/wholesale-fruits-qatar": {
@@ -141,7 +152,7 @@
       "h1": "Wholesale Fruits Qatar",
       "schemaType": "WebPage",
       "faqKey": "wholesaleFruits",
-      "imagePath": "/images/bulk-wholesale-doha-sunset.webp",
+      "imagePath": "/service/wholesaleFruitsQatar.jpeg",
       "imageAlt": "Leela-branded vehicle beside flowers and crates of fruit in Doha at sunset."
     }
   }

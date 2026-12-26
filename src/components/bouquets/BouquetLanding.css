@@ -33,8 +33,23 @@
 .bouquet-hero-copy h1 { max-width: 650px; margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.55rem); letter-spacing: .12em; text-transform: uppercase; }
 .bouquet-hero-copy .bouquet-hero-title { max-width: 650px; margin: 18px 0 0; font-size: clamp(3.2rem, 6vw, 6.5rem); line-height: .94; }
 .bouquet-hero-copy > p:not(.bouquet-eyebrow) { max-width: 590px; margin: 28px 0 0; color: #53655d; font-size: 1.08rem; line-height: 1.8; }
-.bouquet-hero-image { height: 680px; margin: 0; overflow: hidden; }
-.bouquet-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.bouquet-hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(40px, 5vw, 72px) clamp(32px, 6vw, 88px) clamp(40px, 5vw, 72px) 0;
+  overflow: hidden;
+}
+.bouquet-hero-image img {
+  width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-shadow: 0 20px 50px rgba(7, 59, 43, 0.12);
+}
 .bouquet-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .bouquet-button {
   display: inline-flex;
@@ -68,8 +83,20 @@
 }
 .bouquet-introduction-content { color: #53655d; line-height: 1.8; }
 .bouquet-introduction-content p { margin: 0 0 18px; }
-.bouquet-introduction figure { grid-column: 1 / -1; height: 520px; margin: 10px 0 0; overflow: hidden; }
-.bouquet-introduction figure img { width: 100%; height: 100%; object-fit: cover; }
+.bouquet-introduction-image {
+  grid-column: 1 / -1;
+  width: min(100%, 720px);
+  margin: 18px auto 0;
+  overflow: hidden;
+}
+.bouquet-introduction-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-shadow: 0 18px 42px rgba(7, 59, 43, 0.1);
+}
 
 .bouquet-card-grid { display: grid; gap: 22px; }
 .bouquet-collection-grid { grid-template-columns: repeat(4, 1fr); }
@@ -139,9 +166,8 @@
 .bouquet-final-cta .bouquet-button-secondary { border-color: white; color: white; }
 
 @media (max-width: 980px) {
-  .bouquet-hero { grid-template-columns: 1fr 1fr; min-height: 580px; }
+  .bouquet-hero { grid-template-columns: 1fr 1fr; min-height: 580px; align-items: center; }
   .bouquet-hero-copy { padding: 56px 32px; }
-  .bouquet-hero-image { height: 580px; }
   .bouquet-collection-grid { grid-template-columns: repeat(2, 1fr); }
   .bouquet-benefit-grid { grid-template-columns: repeat(2, 1fr); }
   .bouquet-related-grid { grid-template-columns: repeat(3, 1fr); }
@@ -153,11 +179,11 @@
   .bouquet-hero { display: flex; flex-direction: column; }
   .bouquet-hero-copy { order: 1; width: 100%; padding: 52px 18px 38px; }
   .bouquet-hero-copy .bouquet-hero-title { font-size: clamp(2.8rem, 14vw, 4.5rem); }
-  .bouquet-hero-image { order: 2; width: 100%; height: auto; min-height: 330px; }
+  .bouquet-hero-image { order: 2; width: 100%; padding: 0 18px 36px; }
+  .bouquet-hero-image img { width: min(100%, 420px); margin: 0 auto; }
   .bouquet-hero-actions { flex-direction: column; }
   .bouquet-hero-actions .bouquet-button { width: 100%; }
   .bouquet-introduction { grid-template-columns: 1fr; gap: 24px; }
-  .bouquet-introduction figure { height: 330px; }
   .bouquet-collection-grid, .bouquet-benefit-grid, .bouquet-occasion-grid { grid-template-columns: 1fr; }
   .bouquet-image-card > img { height: 390px; }
   .bouquet-image-card p { min-height: 0; }
