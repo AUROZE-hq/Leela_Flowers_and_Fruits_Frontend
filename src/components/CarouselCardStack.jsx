@@ -8,7 +8,7 @@ const cards = [
   {
     title: 'Flower Bouquets',
     description: 'Artfully composed bouquets for every celebration.',
-    image: '/Flower Bouquets Qatar.webp',
+    image: '/floatingCard/flowerBouquets.jpeg',
   },
   {
     title: 'Fresh Fruits',
@@ -18,22 +18,22 @@ const cards = [
   {
     title: 'Fruit Hampers',
     description: 'Elegant, generous hampers made to delight.',
-    image: '/about/Luxury Florist and Fruit Boutique.webp',
+    image: '/floatingCard/fruitHampers.jpeg',
   },
   {
     title: 'Wedding Decorations',
     description: 'Refined florals designed for unforgettable moments.',
-    image: '/images/ornate-archway-overlooking-doha-skyline.webp',
+    image: '/floatingCard/weddingDecorations.jpeg',
   },
   {
     title: 'Home Floral Styling',
     description: 'Beautiful botanical touches for inspired interiors.',
-    image: '/images/luxurious-floral-living-room.webp',
+    image: '/floatingCard/homeFlowerDecoration.jpeg',
   },
   {
     title: 'Corporate Decorations',
     description: 'Distinctive floral statements for remarkable spaces.',
-    image: '/images/bulk-wholesale-doha-sunset.webp',
+    image: '/floatingCard/corporateDecorations.jpeg',
   },
 ]
 
