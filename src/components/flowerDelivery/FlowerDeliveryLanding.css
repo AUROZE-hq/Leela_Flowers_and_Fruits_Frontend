@@ -244,7 +244,7 @@
   content: '';
   position: absolute;
   top: -5px;
-  right: 30px;
+  inset-inline-end: 30px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -305,7 +305,7 @@
   position: absolute;
   z-index: 1;
   bottom: 22px;
-  left: 22px;
+  inset-inline-start: 22px;
   font-family: var(--font-heading);
   font-size: 1.55rem;
 }
@@ -531,7 +531,7 @@
   .fd-step-list li {
     padding: 28px 0 28px 24px;
     border-top: 0;
-    border-left: 1px solid rgba(198, 173, 120, 0.8);
+    border-inline-start: 1px solid rgba(198, 173, 120, 0.8);
   }
 }
 

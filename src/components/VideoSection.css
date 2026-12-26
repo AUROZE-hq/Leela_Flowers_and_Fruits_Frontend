@@ -161,8 +161,7 @@
   padding: 5px;
   border: 1px solid rgba(240, 217, 159, 0.38);
   border-radius: 999px;
-  background: rgba(0, 24, 21, 0.38);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 24, 21, 0.55);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 }
 
@@ -261,6 +260,17 @@
   .hero-video-controls svg {
     width: 17px;
     height: 17px;
+  }
+}
+
+/* The Arabic line is wider, so on a phone it stands clear of the buttons. */
+@media (max-width: 600px) {
+  .hero-video-copy:lang(ar) {
+    bottom: 62px;
+  }
+
+  .hero-location:lang(ar) {
+    margin-bottom: 4px;
   }
 }
 

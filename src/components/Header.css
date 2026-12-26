@@ -3,8 +3,8 @@
   z-index: 20;
   top: 0;
   border-bottom: 1px solid rgba(213, 170, 85, 0.28);
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(14px);
+  /* Solid: a blur here is worked out again on every frame of a scroll. */
+  background: #fff;
 }
 
 .header-inner {

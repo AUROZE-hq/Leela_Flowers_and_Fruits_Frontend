@@ -7,8 +7,8 @@
   --white: #ffffff;
   --rose: #c90025;
   --ivory: #f8f6f0;
-  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: Raleway, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Playfair Display", "El Messiri", Georgia, "Times New Roman", serif;
+  --font-body: Raleway, Tajawal, "Segoe UI", Arial, sans-serif;
   color: var(--emerald);
   background: var(--ivory);
   font-family: var(--font-body);
@@ -88,6 +88,40 @@ video {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
+}
+
+/* Arabic letters join: any space added between them breaks the word. */
+:lang(ar),
+:lang(ar)::before,
+:lang(ar)::after {
+  letter-spacing: 0 !important;
+}
+
+/* Arabic script looks smaller than Latin at the same size. */
+html[lang="ar"] {
+  font-size: 110%;
+  font-variant-numeric: lining-nums;
+}
+
+/* Arabic letters rise and fall further than Latin capitals. */
+:is(h1, h2, h3, h4, blockquote):lang(ar) {
+  line-height: 1.4 !important;
+  text-wrap: balance;
+}
+
+/* Arrows that mean "onwards" point the way the text reads. */
+[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-send, .fd-link-arrow) {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .fd-link-arrow {
+  display: inline-block;
+  margin-inline-start: 6px;
+}
+
+[dir="rtl"] :is(input[type="tel"], input[type="email"]) {
+  direction: ltr;
+  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

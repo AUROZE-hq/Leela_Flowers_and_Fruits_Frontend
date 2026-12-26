@@ -16,6 +16,7 @@ import { getLocaleRoute, getLocalizedPath } from '../i18n/localeRouting'
 import { submitEnquiry } from '../services/enquiryService'
 import { createPageMeta } from '../seo/seoMetadata'
 import useLanguage from '../i18n/useLanguage'
+import Ltr from '../components/Ltr'
 import PageLayout from './PageLayout'
 import './ContactLuxury.css'
 
@@ -66,20 +67,20 @@ const emptyValues = {
   message: '',
 }
 
-function validate(values) {
+function validate(values, t) {
   const errors = {}
-  if (!values.fullName.trim()) errors.fullName = 'Please enter your full name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'Enter a valid email address.'
+  if (!values.fullName.trim()) errors.fullName = t('Please enter your full name.')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = t('Enter a valid email address.')
   const digits = values.whatsapp.replace(/\D/g, '')
-  if (!digits || digits.length < 7 || digits.length > 15) errors.whatsapp = 'Enter a valid WhatsApp number.'
-  if (!values.service) errors.service = 'Please choose a service.'
-  if (!values.message.trim()) errors.message = 'Please share a few details about your enquiry.'
+  if (!digits || digits.length < 7 || digits.length > 15) errors.whatsapp = t('Enter a valid WhatsApp number.')
+  if (!values.service) errors.service = t('Please choose a service.')
+  if (!values.message.trim()) errors.message = t('Please share a few details about your enquiry.')
   return errors
 }
 
 function Contact() {
   const reduceMotion = useReducedMotion()
-  const { copy } = useLanguage()
+  const { copy, t } = useLanguage()
   const { pathname } = useLocation()
   const { language } = getLocaleRoute(pathname)
   const formRef = useRef(null)
@@ -89,7 +90,15 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState(null)
 
-  const whatsappMessage = `Hello Leela, I would like to enquire about ${values.service || 'your services'}.\n\nName: ${values.fullName}\nEmail: ${values.email}\nWhatsApp: ${values.whatsapp}\nPreferred date: ${values.preferredDate || 'Not specified'}\nMessage: ${values.message}`
+  const whatsappMessage = [
+    t('Hello Leela, I would like to enquire about {item}.', { item: t(values.service || 'your services') }),
+    '',
+    `${t('Name')}: ${values.fullName}`,
+    `${t('Email')}: ${values.email}`,
+    `${t('WhatsApp')}: ${values.whatsapp}`,
+    `${t('Preferred date')}: ${values.preferredDate || t('Not specified')}`,
+    `${t('Message')}: ${values.message}`,
+  ].join('\n')
   const whatsappFallback = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(whatsappMessage)}`
 
   function updateField(event) {
@@ -102,7 +111,7 @@ function Contact() {
   async function handleSubmit(event) {
     event.preventDefault()
     if (isSubmitting) return
-    const nextErrors = validate(values)
+    const nextErrors = validate(values, t)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
       document.getElementById(`luxury-${Object.keys(nextErrors)[0]}`)?.focus()
@@ -123,14 +132,14 @@ function Contact() {
       if (result.status === 'unconfigured') {
         setStatus({
           kind: 'fallback',
-          message: 'This website form is not connected to a submission backend yet. Continue securely through WhatsApp and your details will not be represented as submitted.',
+          message: t('This website form is not connected to a submission backend yet. Continue securely through WhatsApp and your details will not be represented as submitted.'),
         })
       } else {
         setValues(emptyValues)
-        setStatus({ kind: 'success', message: 'Thank you. Your enquiry has been sent.' })
+        setStatus({ kind: 'success', message: t('Thank you. Your enquiry has been sent.') })
       }
     } catch {
-      setStatus({ kind: 'error', message: 'We could not submit your enquiry. Please try again or contact us directly on WhatsApp.' })
+      setStatus({ kind: 'error', message: t('We could not submit your enquiry. Please try again or contact us directly on WhatsApp.') })
     } finally {
       setIsSubmitting(false)
     }
@@ -151,15 +160,15 @@ function Contact() {
             transition={{ duration: reduceMotion ? 0 : 0.7 }}
           >
             <h1 className="sr-only">{copy.pages.contact.title}</h1>
-            <p className="luxury-eyebrow">Get in touch</p>
-            <h2 className="luxury-contact-hero-title">Let&apos;s Create Something Beautiful</h2>
+            <p className="luxury-eyebrow">{t('Get in touch')}</p>
+            <h2 className="luxury-contact-hero-title">{t('Let\'s Create Something Beautiful')}</h2>
             <p className="luxury-hero-description">
-              Whether you need elegant flowers for your home, fresh fruits for your business or beautiful arrangements for a special occasion, our team is here to help.
+              {t('Whether you need elegant flowers for your home, fresh fruits for your business or beautiful arrangements for a special occasion, our team is here to help.')}
             </p>
             <div className="luxury-hero-actions">
-              <button type="button" className="luxury-button luxury-button-primary" onClick={scrollToForm}>Contact Our Team</button>
+              <button type="button" className="luxury-button luxury-button-primary" onClick={scrollToForm}>{t('Contact Our Team')}</button>
               <a className="luxury-button luxury-button-outline" href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" /> WhatsApp Us
+                <MessageCircle aria-hidden="true" /> {t('WhatsApp Us')}
               </a>
             </div>
           </motion.div>
@@ -169,16 +178,16 @@ function Contact() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            <img src="/Flower Bouquets Qatar.png" alt="Premium pink and white floral bouquet" width="1200" height="1500" fetchPriority="high" />
+            <img src="/Flower Bouquets Qatar.png" alt={t('Premium pink and white floral bouquet')} width="1200" height="1500" fetchPriority="high" />
           </motion.div>
         </section>
 
-        <section className="luxury-contact-cards" aria-label="Contact options">
+        <section className="luxury-contact-cards" aria-label={t('Contact options')}>
           {[
             { Icon: MessageCircle, title: 'WhatsApp', text: 'Quick enquiries and instant assistance.', value: siteConfig.whatsappNumber, href: siteConfig.whatsappUrl, external: true },
             { Icon: Mail, title: 'Email', text: 'Business and wholesale enquiries.', value: siteConfig.emailAddress, href: `mailto:${siteConfig.emailAddress}` },
-            { Icon: MapPin, title: 'Location', text: 'Doha, Qatar', value: 'View on Map', href: 'https://www.google.com/maps/search/?api=1&query=Doha%2C%20Qatar', external: true },
-          ].map(({ Icon, title, text, value, href, external }, index) => (
+            { Icon: MapPin, title: 'Location', text: 'Doha, Qatar', value: 'View on Map', translated: true, href: 'https://www.google.com/maps/search/?api=1&query=Doha%2C%20Qatar', external: true },
+          ].map(({ Icon, title, text, value, translated, href, external }, index) => (
             <motion.a
               className="luxury-contact-card"
               href={href}
@@ -192,9 +201,9 @@ function Contact() {
             >
               <span className="luxury-contact-card-icon"><Icon aria-hidden="true" /></span>
               <span>
-                <strong>{title}</strong>
-                <small>{text}</small>
-                <b>{value}</b>
+                <strong>{t(title)}</strong>
+                <small>{t(text)}</small>
+                <b>{translated ? t(value) : <Ltr>{value}</Ltr>}</b>
               </span>
             </motion.a>
           ))}
@@ -210,65 +219,65 @@ function Contact() {
         >
           <aside className="luxury-concierge-panel">
             <div className="luxury-botanical luxury-botanical-left" aria-hidden="true"><Sprout /></div>
-            <p className="luxury-eyebrow">Your personal</p>
-            <h2>Floral Concierge</h2>
+            <p className="luxury-eyebrow">{t('Your personal')}</p>
+            <h2>{t('Floral Concierge')}</h2>
             <div className="luxury-gold-divider" />
-            <p>Looking for elegant floral arrangements for your home, hotel, event or business? Our team is ready to assist you.</p>
+            <p>{t('Looking for elegant floral arrangements for your home, hotel, event or business? Our team is ready to assist you.')}</p>
             <dl>
-              <div><MapPin aria-hidden="true" /><dt>Location</dt><dd>Doha, Qatar</dd></div>
-              <div><MessageCircle aria-hidden="true" /><dt>WhatsApp</dt><dd>{siteConfig.whatsappNumber}</dd></div>
-              <div><Mail aria-hidden="true" /><dt>Email</dt><dd>{siteConfig.emailAddress}</dd></div>
+              <div><MapPin aria-hidden="true" /><dt>{t('Location')}</dt><dd>{t('Doha, Qatar')}</dd></div>
+              <div><MessageCircle aria-hidden="true" /><dt>{t('WhatsApp')}</dt><dd><Ltr>{siteConfig.whatsappNumber}</Ltr></dd></div>
+              <div><Mail aria-hidden="true" /><dt>{t('Email')}</dt><dd><Ltr>{siteConfig.emailAddress}</Ltr></dd></div>
             </dl>
             <div className="luxury-botanical luxury-botanical-right" aria-hidden="true"><Sprout /></div>
           </aside>
 
           <div className="luxury-enquiry-panel">
-            <h2>Tell Us What You Need</h2>
-            <h3 className="luxury-enquiry-kicker">Personal enquiry</h3>
-            <p>Share a few details about your requirement and our team will get back to you soon.</p>
+            <h2>{t('Tell Us What You Need')}</h2>
+            <h3 className="luxury-enquiry-kicker">{t('Personal enquiry')}</h3>
+            <p>{t('Share a few details about your requirement and our team will get back to you soon.')}</p>
             <form className="luxury-enquiry-form" onSubmit={handleSubmit} noValidate>
               <div className="luxury-form-field luxury-form-full">
-                <label htmlFor="luxury-fullName">Full Name <span>*</span></label>
+                <label htmlFor="luxury-fullName">{t('Full Name')} <span>*</span></label>
                 <input id="luxury-fullName" name="fullName" autoComplete="name" value={values.fullName} onChange={updateField} required aria-invalid={Boolean(errors.fullName)} />
                 {errors.fullName && <small className="luxury-field-error">{errors.fullName}</small>}
               </div>
               <div className="luxury-form-field">
-                <label htmlFor="luxury-email">Email Address <span>*</span></label>
+                <label htmlFor="luxury-email">{t('Email Address')} <span>*</span></label>
                 <input id="luxury-email" name="email" type="email" autoComplete="email" value={values.email} onChange={updateField} required aria-invalid={Boolean(errors.email)} />
                 {errors.email && <small className="luxury-field-error">{errors.email}</small>}
               </div>
               <div className="luxury-form-field">
-                <label htmlFor="luxury-whatsapp">WhatsApp Number <span>*</span></label>
+                <label htmlFor="luxury-whatsapp">{t('WhatsApp Number')} <span>*</span></label>
                 <input id="luxury-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={values.whatsapp} onChange={updateField} required aria-invalid={Boolean(errors.whatsapp)} />
                 {errors.whatsapp && <small className="luxury-field-error">{errors.whatsapp}</small>}
               </div>
               <div className="luxury-form-field">
-                <label htmlFor="luxury-service">Service Selection <span>*</span></label>
+                <label htmlFor="luxury-service">{t('Service Selection')} <span>*</span></label>
                 <select id="luxury-service" name="service" value={values.service} onChange={updateField} required aria-invalid={Boolean(errors.service)}>
-                  <option value="">Choose a service</option>
-                  {serviceOptions.map(option => <option value={option} key={option}>{option}</option>)}
+                  <option value="">{t('Choose a service')}</option>
+                  {serviceOptions.map(option => <option value={option} key={option}>{t(option)}</option>)}
                 </select>
                 {errors.service && <small className="luxury-field-error">{errors.service}</small>}
               </div>
               <div className="luxury-form-field">
-                <label htmlFor="luxury-preferredDate">Preferred Date</label>
+                <label htmlFor="luxury-preferredDate">{t('Preferred Date')}</label>
                 <div className="luxury-date-field">
                   <input id="luxury-preferredDate" name="preferredDate" type="date" value={values.preferredDate} onChange={updateField} />
                   <CalendarDays aria-hidden="true" />
                 </div>
               </div>
               <div className="luxury-form-field luxury-form-full">
-                <label htmlFor="luxury-message">Message <span>*</span></label>
+                <label htmlFor="luxury-message">{t('Message')} <span>*</span></label>
                 <textarea id="luxury-message" name="message" rows="5" value={values.message} onChange={updateField} required aria-invalid={Boolean(errors.message)} />
                 {errors.message && <small className="luxury-field-error">{errors.message}</small>}
               </div>
               <button className="luxury-submit luxury-form-full" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? 'Preparing enquiry…' : 'Send Enquiry'} <Send aria-hidden="true" />
+                {t(isSubmitting ? 'Preparing enquiry…' : 'Send Enquiry')} <Send aria-hidden="true" />
               </button>
               {status && (
                 <div className={`luxury-form-status luxury-form-status-${status.kind} luxury-form-full`} role={status.kind === 'error' ? 'alert' : 'status'}>
                   {status.message}
-                  {status.kind === 'fallback' && <a href={whatsappFallback} target="_blank" rel="noreferrer">Continue in WhatsApp <MessageCircle aria-hidden="true" /></a>}
+                  {status.kind === 'fallback' && <a href={whatsappFallback} target="_blank" rel="noreferrer">{t('Continue in WhatsApp')} <MessageCircle aria-hidden="true" /></a>}
                 </div>
               )}
             </form>
@@ -277,9 +286,9 @@ function Contact() {
 
         <section className="luxury-faq">
           <div className="luxury-faq-intro">
-            <p className="luxury-eyebrow">FAQ</p>
-            <h2>Frequently Asked Questions</h2>
-            <p>Find quick answers to common enquiries about our flowers, fruits and decoration services in Qatar.</p>
+            <p className="luxury-eyebrow">{t('FAQ')}</p>
+            <h2>{t('Frequently Asked Questions')}</h2>
+            <p>{t('Find quick answers to common enquiries about our flowers, fruits and decoration services in Qatar.')}</p>
             <Sprout className="luxury-faq-plant" aria-hidden="true" />
           </div>
           <div className="luxury-faq-list">
@@ -288,7 +297,7 @@ function Contact() {
               return (
                 <div className={`luxury-faq-item${isOpen ? ' is-open' : ''}`} key={faq.question}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? -1 : index)}>
-                    <span>{faq.question}</span>
+                    <span>{t(faq.question)}</span>
                     {isOpen ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
                   </button>
                   <AnimatePresence initial={false}>
@@ -299,7 +308,7 @@ function Contact() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: reduceMotion ? 0 : 0.32 }}
                       >
-                        <p>{faq.answer}</p>
+                        <p>{t(faq.answer)}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -319,9 +328,9 @@ function Contact() {
           <img className="luxury-banner-floral" src="/about/Dew-Kissed Red Rose Bouquet.png" alt="" width="800" height="1000" loading="lazy" />
           <img className="luxury-banner-fruit" src="/Luxurious Fruit and Rose Still Life.png" alt="" width="1600" height="900" loading="lazy" />
           <div>
-            <h2>Every Beautiful Arrangement Starts With a Conversation.</h2>
-            <p>Let&apos;s discuss your floral, fruit and decoration requirements.</p>
-            <button type="button" onClick={scrollToForm}>Contact Our Team</button>
+            <h2>{t('Every Beautiful Arrangement Starts With a Conversation.')}</h2>
+            <p>{t('Let\'s discuss your floral, fruit and decoration requirements.')}</p>
+            <button type="button" onClick={scrollToForm}>{t('Contact Our Team')}</button>
           </div>
         </motion.section>
 

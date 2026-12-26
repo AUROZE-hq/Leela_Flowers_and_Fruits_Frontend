@@ -42,6 +42,7 @@
 .carousel-stack-card-position {
   position: absolute;
   top: 50%;
+  left: 50%;
   width: 27%;
   height: 82%;
   max-height: 460px;
@@ -49,7 +50,7 @@
   cursor: grab;
   touch-action: pan-y;
   transform-style: preserve-3d;
-  will-change: left, transform, opacity;
+  will-change: transform, opacity;
 }
 
 .carousel-stack-card-position.is-active {
@@ -80,13 +81,28 @@
 
 .carousel-stack-card-position:not(.is-active) .carousel-stack-card {
   box-shadow: 0 18px 42px rgba(23, 60, 45, 0.16);
-  filter: saturate(0.88) brightness(0.86);
   border-color: rgba(213, 170, 85, 0.38);
 }
 
 .carousel-stack-card-position.offset--2 .carousel-stack-card,
 .carousel-stack-card-position.offset-2 .carousel-stack-card {
-  filter: saturate(0.78) brightness(0.78) blur(0.35px);
+  --card-dim: 0.24;
+}
+
+/* Cards at the back are dimmed by a plain layer; a filter has to be worked
+   out again for every frame the card moves. */
+.carousel-stack-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #10201b;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.carousel-stack-card-position:not(.is-active) .carousel-stack-card::after {
+  opacity: var(--card-dim, 0.15);
 }
 
 .carousel-stack-card img {
@@ -139,6 +155,8 @@
 }
 
 .carousel-stack-controls {
+  /* The cards move left and right the same way in both languages. */
+  direction: ltr;
   display: flex;
   align-items: center;
   justify-content: center;

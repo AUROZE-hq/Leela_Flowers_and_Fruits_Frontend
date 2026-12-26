@@ -15,7 +15,7 @@ import { getLocaleRoute } from '../src/i18n/localeRouting'
 import LoadingScreen from '../src/components/LoadingScreen'
 import stylesheetUrl from '../src/index.css?url'
 
-const fontStylesheet = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap'
+const fontStylesheet = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap'
 
 export function links() {
   return [

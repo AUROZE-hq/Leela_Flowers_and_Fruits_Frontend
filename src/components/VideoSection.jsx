@@ -1,5 +1,5 @@
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { siteConfig } from '../config/siteConfig'
 import useLanguage from '../i18n/useLanguage'
 import { trackEvent } from '../services/analytics'
@@ -8,11 +8,30 @@ import './VideoSection.css'
 function VideoSection() {
   const posterDimensions = siteConfig.imageDimensions[siteConfig.posterPath]
   const videoRef = useRef(null)
+  const pausedByScroll = useRef(false)
   const [videoAvailable, setVideoAvailable] = useState(true)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
   const [playbackError, setPlaybackError] = useState(false)
   const { copy } = useLanguage()
+
+  // Out of sight, the video rests, and leaves the whole machine to the scroll.
+  // It only starts again by itself if it was playing when it left.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !video.paused) {
+        pausedByScroll.current = true
+        video.pause()
+      } else if (entry.isIntersecting && pausedByScroll.current) {
+        pausedByScroll.current = false
+        video.play().catch(() => {})
+      }
+    })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [videoAvailable])
 
   function togglePlayback() {
     const video = videoRef.current

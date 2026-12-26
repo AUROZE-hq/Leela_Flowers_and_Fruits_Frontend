@@ -17,7 +17,7 @@ const ARTWORK_PATH = '/images/loading-pencil-background.webp'
 const LOADING_ASSETS = [LOGO_PATH, ARTWORK_PATH]
 
 function LoadingScreen({ onComplete }) {
-  const { copy } = useLanguage()
+  const { copy, t } = useLanguage()
   const [logoMissing, setLogoMissing] = useState(false)
   const [artworkMissing, setArtworkMissing] = useState(false)
   const [assetsReady, setAssetsReady] = useState(false)
@@ -130,13 +130,13 @@ function LoadingScreen({ onComplete }) {
               <img
                 className="loading-logo"
                 src={LOGO_PATH}
-                alt="Leela Flowers and Fruits Cayambe"
+                alt={t('Leela Flowers and Fruits Cayambe')}
                 width={siteConfig.imageDimensions[LOGO_PATH].width}
                 height={siteConfig.imageDimensions[LOGO_PATH].height}
                 onError={() => setLogoMissing(true)}
               />
             ) : (
-              <div className="loading-logo-fallback" aria-label="Leela">
+              <div className="loading-logo-fallback" aria-label={t('Leela')}>
                 L
               </div>
             )}
@@ -144,8 +144,8 @@ function LoadingScreen({ onComplete }) {
         </div>
 
         <motion.div className="loading-brand-copy" style={{ opacity: brandOpacity, y: brandY }}>
-          <p className="loading-brand-heading">LEELA</p>
-          <p className="loading-business-name">FLOWERS AND FRUITS CAYAMBE</p>
+          <p className="loading-brand-heading" lang="en">LEELA</p>
+          <p className="loading-business-name">{t('FLOWERS AND FRUITS CAYAMBE')}</p>
           <p className="loading-tagline">{copy.hero.subtitle}</p>
         </motion.div>
 

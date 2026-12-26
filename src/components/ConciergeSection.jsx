@@ -5,6 +5,7 @@ import { siteConfig } from '../config/siteConfig'
 import useLanguage from '../i18n/useLanguage'
 import { trackEvent } from '../services/analytics'
 import { submitEnquiry } from '../services/enquiryService'
+import Ltr from './Ltr'
 import './ConciergeSection.css'
 
 const emptyValues = {
@@ -108,17 +109,22 @@ function ConciergeSection({ selectedService, onServiceChange, highlightService, 
   ]
 
   return (
-    <motion.section
+    <section
       className="concierge-section"
       id="enquiries"
       aria-labelledby="concierge-title"
       ref={sectionRef}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: reduceMotion ? 0 : 0.5 }}
     >
-      <div className="concierge-grid">
+      {/* Slides without fading: the card is large, and blending all of it on
+          every frame made the scroll stutter as it came in. */}
+      <motion.div
+        className="concierge-grid"
+        style={{ willChange: 'transform' }}
+        initial={{ y: reduceMotion ? 0 : 24 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}
+      >
         <aside className="concierge-information">
           <p className="contact-eyebrow">{contact.eyebrow}</p>
           <h2 id="concierge-title">{contact.title}</h2>
@@ -131,7 +137,7 @@ function ConciergeSection({ selectedService, onServiceChange, highlightService, 
                 <span className="contact-icon"><Icon aria-hidden="true" /></span>
                 <span>
                   <small>{label}</small>
-                  {value}
+                  {href ? <Ltr>{value}</Ltr> : value}
                 </span>
                 </>
               )
@@ -260,8 +266,8 @@ function ConciergeSection({ selectedService, onServiceChange, highlightService, 
             )}
           </form>
         </div>
-      </div>
-    </motion.section>
+      </motion.div>
+    </section>
   )
 }
 

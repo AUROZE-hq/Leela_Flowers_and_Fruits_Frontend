@@ -3,7 +3,7 @@
   padding: 28px 24px 24px;
   background:
     linear-gradient(rgba(247, 243, 234, 0.72), rgba(247, 243, 234, 0.72)),
-    url('/Luxurious Fruit and Rose Still Life.png') center / cover no-repeat;
+    url('/Luxurious Fruit and Rose Still Life.webp') center / cover no-repeat;
   color: var(--emerald);
 }
 
@@ -27,7 +27,8 @@
   font-family: var(--font-heading);
   font-size: clamp(1.85rem, 3.8vw, 2.65rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .book-section-heading > p:last-child {
@@ -36,86 +37,638 @@
   color: #53655d;
   font-size: 0.88rem;
   line-height: 1.45;
+  text-wrap: balance;
 }
 
-.book-category-filters {
+/* The shelf and the open book share one cell, so neither pushes the other. */
+.journal-theatre {
+  --book-width: clamp(460px, calc((100svh - 220px) * 1.44 + 36px), 760px);
+  display: grid;
+  align-items: center;
+  /* Room for the open book, kept while it is closed so nothing below moves. */
+  min-height: calc((var(--book-width) - 36px) / 1.44 + 128px);
+}
+
+.journal-theatre > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.journal-display-layout {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+  align-items: center;
+  margin: 0 auto;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+/* Covers are sized from the room the shelf really has, so they grow and
+   shrink with the screen and never reach the card beside them. */
+.journal-carousel {
+  min-width: 0;
+  container-type: inline-size;
+  touch-action: pan-y;
+}
+
+.journal-carousel-stage {
+  --cover-w: min(38cqw, var(--cover-max, 270px), max(196px, calc((100svh - 330px) * .72)));
+  --cover-h: calc(var(--cover-w) / .72);
+  --cover-shift: calc(var(--cover-w) * .8);
+  position: relative;
+  height: calc(var(--cover-h) + 44px);
+  perspective: 1600px;
+}
+
+/* Whole pixels keep the lettering on the covers sharp. */
+@supports (width: round(1px, 2px)) {
+  .journal-carousel-stage {
+    --cover-h: round(calc(var(--cover-w) / .72), 2px);
+  }
+
+  .journal-cover {
+    --cover-width: round(var(--cover-w), 2px);
+  }
+}
+
+/* The books' shadow on the table. */
+.journal-carousel-stage::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--cover-w) * 2.3);
+  max-width: 100%;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(27,48,39,.38), rgba(27,48,39,.14) 60%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.journal-carousel-nav {
+  /* The books stand left to right in both languages. */
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  gap: clamp(8px, 2.5cqw, 16px);
+}
+
+.journal-tabs {
+  display: flex;
+  border: 1px solid rgba(0,60,53,.16);
+  border-radius: 999px;
+  padding: 4px;
+  background: rgba(251,248,241,.86);
+}
+
+.journal-tab {
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px clamp(11px, 3.2cqw, 18px);
+  background: transparent;
+  color: #53655d;
+  font-size: .76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 260ms ease, background-color 260ms ease;
+}
+
+.journal-tab[aria-pressed="true"] {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.journal-arrow {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(0,60,53,.3);
+  border-radius: 50%;
+  padding: 0;
+  background: rgba(251,248,241,.94);
+  color: var(--emerald);
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.journal-arrow svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.journal-arrow:active {
+  background: var(--emerald);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .journal-arrow:hover {
+    border-color: var(--emerald);
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  .journal-tab:not([aria-pressed="true"]):hover {
+    color: var(--emerald);
+    background: rgba(0,60,53,.08);
+  }
+}
+
+.journal-volume-panels {
+  display: grid;
+  min-width: 0;
+}
+
+.journal-volume-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms ease, transform 260ms ease, visibility 0s 260ms;
+  padding: clamp(22px, 2.4vw, 34px);
+  border: 1px solid rgba(154,112,40,.28);
+  border-radius: 14px;
+  background: rgba(251,248,241,.9);
+  box-shadow: 0 18px 45px rgba(27,48,39,.12);
+}
+
+.journal-volume-panel.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms ease 120ms, transform 560ms cubic-bezier(.22,.8,.24,1) 120ms, visibility 0s;
+}
+
+.journal-volume-eyebrow {
+  margin: 0 0 8px;
+  color: #8a6220;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.journal-volume-panel h3 {
+  margin: 0;
+  color: var(--emerald);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.journal-volume-summary {
+  margin: 10px 0 0;
+  color: #53655d;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.journal-volume-highlights {
+  /* Takes up the slack, so the buttons sit level in all three volumes. */
+  display: grid;
+  flex: 1;
+  align-content: space-around;
+  margin: 18px 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(0,60,53,.16);
+  border-bottom: 1px solid rgba(0,60,53,.16);
+  list-style: none;
+  gap: 12px;
+}
+
+.journal-volume-highlights li {
+  display: grid;
+  gap: 3px;
+  color: #53655d;
+  font-size: .8rem;
+  line-height: 1.42;
+}
+
+.journal-volume-highlights strong {
+  color: var(--emerald);
+  font-size: .84rem;
+}
+
+.journal-volume-actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journal-volume-actions button,
+.journal-volume-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   justify-content: center;
-  margin: 0 auto 16px;
-  gap: 8px;
-}
-
-.book-category-filters button {
-  min-height: 34px;
-  padding: 7px 16px;
-  border: 1px solid rgba(0, 60, 53, 0.22);
+  border: 1px solid var(--emerald);
   border-radius: 999px;
-  background: rgba(251, 248, 241, 0.82);
-  color: var(--emerald);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-
-.book-category-filters button:hover {
-  border-color: rgba(213, 170, 85, 0.78);
-  transform: translateY(-1px);
-}
-
-.book-category-filters button.is-active {
-  border-color: var(--emerald);
+  padding: 9px 20px;
   background: var(--emerald);
-  color: var(--white);
-  box-shadow: 0 3px 12px rgba(0, 60, 53, 0.18);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.journal-volume-actions a {
+  background: transparent;
+  color: var(--emerald);
+}
+
+/* The rest of the shelf steps back while a book is out. */
+.journal-cover:not(.is-active),
+.journal-carousel-nav,
+.journal-volume-panels,
+.journal-carousel-stage::after {
+  opacity: 1;
+}
+
+.journal-carousel-nav,
+.journal-volume-panels,
+.journal-carousel-stage::after {
+  transition: opacity 320ms ease;
+}
+
+:is(.is-opening, .is-open) :is(.journal-cover:not(.is-active), .journal-carousel-nav, .journal-volume-panels, .journal-carousel-stage::after),
+:is(.is-opening, .is-open) .journal-carousel-stage::after {
+  opacity: 0;
+}
+
+.is-closing :is(.journal-cover:not(.is-active), .journal-carousel-nav, .journal-volume-panels),
+.is-closing .journal-carousel-stage::after {
+  transition: opacity 480ms ease 480ms;
+}
+
+/* The book in flight stands in for this cover. */
+:is(.is-opening, .is-open, .is-closing) .journal-cover.is-active {
+  visibility: hidden;
+}
+
+.is-open .journal-display-layout {
+  visibility: hidden;
+}
+
+/* Colours of each volume, shared by the shelf, the opening and the book. */
+.journal-theme-flowers {
+  --cover: #003b34;
+  --cover-spine: #003b34;
+}
+
+.journal-theme-bouquets {
+  --cover: #651d32;
+  --cover-spine: #531729;
+}
+
+.journal-theme-fruits {
+  --cover: #eee7d5;
+  --cover-spine: #dcd2bd;
+  --cover-border: #7d7049;
+  --cover-frame: rgba(87, 105, 70, .58);
+  --cover-ink: #315843;
+  --cover-foil: #315843;
+  --cover-spine-ink: #5f6e50;
+  --cover-text-shadow: none;
+}
+
+.journal-cover {
+  position: absolute;
+  top: 8px;
+  left: calc(50% - var(--cover-width, var(--cover-w)) / 2);
+  width: var(--cover-width, var(--cover-w));
+  height: var(--cover-h);
+  overflow: visible;
+  border: 0;
+  border-radius: 5px 11px 11px 5px;
+  padding: 0;
+  background: var(--cover);
+  cursor: pointer;
+  box-shadow: 18px 26px 44px rgba(27, 48, 39, .32);
+  transform-origin: center;
+  transition: transform 720ms cubic-bezier(.3,.7,.2,1), opacity 320ms ease;
+}
+
+.journal-cover-spine {
+  position: absolute;
+  top: 1.7%;
+  bottom: 1.7%;
+  left: -6.75%;
+  width: 6.85%;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid rgba(239, 207, 120, .55);
+  color: var(--cover-spine-ink, #efcf78);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.24), transparent 28%, rgba(255,255,255,.05) 68%, rgba(0,0,0,.16)),
+    var(--cover-spine);
+  font-family: var(--font-heading);
+  font-size: .48rem;
+  letter-spacing: .18em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  pointer-events: none;
+}
+
+.journal-cover-pages {
+  position: absolute;
+  top: 2.6%;
+  right: -4.8%;
+  bottom: 1.2%;
+  width: 5%;
+  border: 1px solid rgba(91,73,43,.18);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, #d8cfb8 0, #f8f3e7 48%, #d2c7ac 100%);
+  pointer-events: none;
+}
+
+.journal-cover.offset--1 {
+  z-index: 3;
+  transform: translate3d(calc(var(--cover-shift) * -1), 0, 0) rotateY(-7deg) scale(.82);
+}
+
+.journal-cover.offset-1 {
+  z-index: 3;
+  transform: translate3d(var(--cover-shift), 0, 0) rotateY(7deg) scale(.82);
+}
+
+.journal-cover.offset-0 {
+  z-index: 5;
+  transform: none;
+}
+
+.journal-cover.is-moving-to-front {
+  z-index: 7;
+}
+
+/* Sized in shares of its own width (252 on the shelf), so the same cover is
+   identical at any scale. */
+.journal-cover-board {
+  --u: calc(100cqw / 252);
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 5px 11px 11px 5px;
+  background: var(--cover);
+  color: var(--cover-ink, #fff);
+  pointer-events: none;
+}
+
+.journal-cover-board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: calc(var(--u) * 2) solid var(--cover-border, rgba(239, 207, 120, .78));
+  border-radius: inherit;
+  outline: calc(var(--u) * 1) solid var(--cover-frame, rgba(239, 207, 120, .52));
+  outline-offset: calc(var(--u) * -10);
+}
+
+.journal-cover-art {
+  position: absolute;
+  top: calc(var(--u) * 32);
+  right: calc(var(--u) * 20);
+  left: calc(var(--u) * 20);
+  height: calc(var(--u) * 180);
+  overflow: hidden;
+  border: 1px solid rgba(239, 207, 120, .62);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(0,0,0,.22);
+}
+
+.journal-cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.journal-cover-kicker {
+  position: absolute;
+  top: calc(var(--u) * 16);
+  right: 0;
+  left: 0;
+  color: var(--cover-ink, #fff7dc);
+  font-size: calc(var(--u) * 8.4);
+  font-weight: 700;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.journal-cover-title {
+  position: absolute;
+  right: calc(var(--u) * 16);
+  bottom: calc(var(--u) * 48);
+  left: calc(var(--u) * 16);
+  font-family: var(--font-heading);
+  font-size: calc(var(--u) * 30);
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: var(--cover-text-shadow, 0 2px 10px rgba(0,0,0,.45));
+}
+
+.journal-cover-foil {
+  position: absolute;
+  color: var(--cover-foil, #efcf78);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.journal-cover-foil-top {
+  top: calc(var(--u) * 219);
+  right: 0;
+  left: 0;
+  font-size: calc(var(--u) * 11);
+}
+
+.journal-cover-foil-bottom {
+  right: calc(var(--u) * 18);
+  bottom: calc(var(--u) * 22);
+  left: calc(var(--u) * 18);
+  border-top: 1px solid rgba(239,207,120,.55);
+  padding-top: calc(var(--u) * 5);
+  font-size: calc(var(--u) * 6.7);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.journal-close-book {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  margin: 0 auto 12px;
+  gap: 7px;
+  border: 1px solid rgba(0,60,53,.35);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(251,248,241,.9);
+  color: var(--emerald);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.journal-close-book svg {
+  width: 16px;
+  height: 16px;
+}
+
+[dir="rtl"] .journal-close-book svg {
+  transform: scaleX(-1);
+}
+
+.journal-reader {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+}
+
+/* The buttons arrive once the book has, and leave before it does. */
+.journal-reader > :not(.book-stage) {
+  transition: opacity 260ms ease;
+}
+
+.is-opening .journal-reader > :not(.book-stage),
+.is-closing .journal-reader > :not(.book-stage) {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .book-stage {
-  width: min(640px, 100%);
+  position: relative;
+  width: min(var(--book-width), 100%);
   margin: 0 auto;
-  filter: drop-shadow(0 32px 28px rgba(27, 48, 39, 0.22));
 }
 
-.interactive-book,
-.book-loading {
+.book-flight {
+  transform-origin: 0 0;
+}
+
+.book-slide {
+  position: relative;
+}
+
+.is-opening .book-flight,
+.is-closing .book-flight,
+.is-opening .book-slide,
+.is-closing .book-slide {
+  will-change: transform;
+}
+
+.interactive-book {
   width: 100%;
 }
 
-.book-loading {
-  display: grid;
-  aspect-ratio: 1.44;
-  place-items: center;
-  border: 12px solid var(--emerald);
+.is-opening .book-host,
+.is-closing .book-host {
+  pointer-events: none;
+}
+
+/* Until the cover lands, the left-hand page is the cover's own back. */
+@media (min-width: 640px) {
+  .book-host.is-half-covered {
+    clip-path: inset(-40px -40px -40px 50%);
+  }
+}
+
+/* A plain shadow lying under the book. It is drawn once, where a filter on
+   the book itself had to be worked out again on every frame of a turn. */
+.book-stage-shadow {
+  position: absolute;
+  right: 3%;
+  bottom: -26px;
+  left: 3%;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(27, 48, 39, .42), rgba(27, 48, 39, .16) 60%, transparent);
+  pointer-events: none;
+  transition: transform 700ms ease;
+}
+
+.book-stage-shadow.is-book-closed {
+  transform: scaleX(.55);
+}
+
+/* The spine and page edges of the shelf cover, fading as it becomes the book. */
+.book-casing {
+  position: absolute;
+  border-radius: 5px 11px 11px 5px;
+  box-shadow: 18px 26px 44px rgba(27, 48, 39, .32);
+}
+
+/* The cover turning on its hinge. */
+.book-swing {
+  position: absolute;
+  perspective: 1900px;
+  perspective-origin: 0 50%;
+  pointer-events: none;
+}
+
+.book-swing-leaf,
+.book-swing-face,
+.book-swing-cast,
+.book-swing-gutter,
+.book-swing-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.book-swing-leaf {
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-swing-face {
+  overflow: hidden;
+  border-radius: 5px 11px 11px 5px;
+  backface-visibility: hidden;
+}
+
+.book-swing-back {
+  border-radius: 0;
   background: #fbf8f1;
-  color: var(--gold);
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  box-shadow: 0 28px 38px rgba(23, 60, 45, 0.18);
+  transform: rotateY(180deg);
+}
+
+/* The same shading the book gives a left-hand page. */
+.book-swing-gutter {
+  background: linear-gradient(to left, rgba(0,0,0,.28), rgba(0,0,0,.095) 8%, transparent 24%);
+}
+
+.book-swing-shade {
+  background: #000;
+  opacity: 0;
+}
+
+.book-swing-cast {
+  background: linear-gradient(to right, rgba(0,0,0,.42), rgba(0,0,0,.12) 45%, transparent 85%);
+}
+
+.book-cover-face {
+  position: relative;
+  height: 100%;
 }
 
 .book-stage .grabfold-frame {
   --grabfold-paper: #fbf8f1;
   --grabfold-edge: #d8cdb8;
   --grabfold-lift: #fffdf7;
-  background: transparent;
-}
-
-.book-stage .grabfold-root,
-.book-stage .grabfold-page,
-.book-stage .grabfold-slot,
-.book-stage .grabfold-content {
-  background: transparent;
-}
-
-.book-stage .grabfold-page {
-  overflow: hidden;
-  border: 1px solid rgba(103, 82, 48, 0.18);
-  background: #fbf8f1;
-  box-shadow:
-    inset 0 0 28px rgba(108, 87, 53, 0.08),
-    0 4px 12px rgba(23, 60, 45, 0.08);
 }
 
 .book-page,
@@ -123,9 +676,7 @@
 .book-endpaper {
   height: 100%;
   color: var(--emerald);
-  background:
-    repeating-linear-gradient(90deg, rgba(80, 62, 35, 0.018) 0 1px, transparent 1px 5px),
-    #fbf8f1;
+  background: #fbf8f1;
   font-family: var(--font-body);
 }
 
@@ -200,7 +751,7 @@
 .book-rose-copy {
   justify-content: center;
   padding: clamp(22px, 8%, 42px);
-  text-align: left;
+  text-align: start;
 }
 
 .book-rose-copy h2 {
@@ -271,13 +822,13 @@
   display: grid;
   height: 100%;
   place-content: center;
-  border: 8px solid #002f29;
+  border: 8px solid var(--cover-spine, #002f29);
   outline: 1px solid rgba(213, 170, 85, 0.6);
   outline-offset: -15px;
   background:
     linear-gradient(135deg, rgba(255,255,255,0.04), transparent 36%),
-    var(--emerald);
-  color: var(--gold);
+    var(--cover, var(--emerald));
+  color: var(--cover-foil, var(--gold));
   text-align: center;
   box-shadow: inset 14px 0 18px rgba(0, 0, 0, 0.18);
 }
@@ -295,15 +846,9 @@
 
 .book-cover h2 {
   margin: 10px 0;
-  color: var(--white);
+  color: var(--cover-ink, var(--white));
   font-size: clamp(1.35rem, 5vw, 2.15rem);
   letter-spacing: 0.03em;
-}
-
-.book-cover-ornament {
-  margin-bottom: 20px;
-  color: var(--gold);
-  font-size: 1.4rem;
 }
 
 .book-endpaper {
@@ -326,7 +871,9 @@
   font-size: 2rem;
 }
 
+/* The book is bound on the left in both languages, so its arrows are too. */
 .book-controls {
+  direction: ltr;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -334,20 +881,9 @@
   gap: 14px;
 }
 
-.book-controls button {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid rgba(0, 60, 53, 0.32);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--emerald);
-  cursor: pointer;
-}
-
 .book-page-indicator {
   min-width: 150px;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--emerald);
   font-size: 0.78rem;
   font-weight: 700;
@@ -364,39 +900,181 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 639px) {
+/* Short laptop screens: books and arrows in view without scrolling. */
+@media (min-width: 901px) and (max-height: 760px) {
   .book-section {
-    padding: 22px 12px 18px;
+    padding-top: 20px;
+  }
+
+  .book-section-eyebrow {
+    margin-bottom: 7px;
   }
 
   .book-section-heading {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .book-section-heading h2 {
-    font-size: 1.65rem;
+    font-size: 2.3rem;
   }
 
   .book-section-heading > p:last-child {
-    font-size: 0.78rem;
+    margin-top: 6px;
   }
 
-  .book-category-filters {
-    width: 100%;
-    gap: 6px;
+  .journal-theatre,
+  .journal-display-layout {
+    align-items: start;
   }
 
-  .book-category-filters button {
-    flex: 1 1 calc(50% - 6px);
-    padding-inline: 8px;
+  .journal-volume-panel {
+    padding: 20px 26px;
+  }
+
+  .journal-volume-panel h3 {
+    font-size: 2rem;
+  }
+
+  .journal-volume-summary {
+    margin-top: 6px;
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+
+  .journal-volume-highlights {
+    margin: 12px 0;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .journal-volume-highlights li {
+    font-size: .76rem;
+    line-height: 1.35;
+  }
+}
+
+/* Wider screens: more room for the books, and lettering to match. */
+@media (min-width: 1360px) {
+  .journal-theatre {
+    --cover-max: 300px;
+  }
+
+  .journal-display-layout {
+    width: min(1300px, 100%);
+  }
+}
+
+@media (min-width: 901px) {
+  .book-rose-copy h2 {
+    font-size: 2.4rem;
+  }
+
+  .book-rose-copy p:not(.book-page-eyebrow) {
+    font-size: .98rem;
+  }
+
+  .book-rose-copy .book-page-eyebrow {
+    font-size: .7rem;
+  }
+}
+
+/* Keep the shelf's arrows in view where there is no height to spare. */
+@media (min-width: 901px) and (max-height: 860px) {
+  .journal-theatre,
+  .journal-display-layout {
+    align-items: start;
+  }
+}
+
+/* Large monitors. */
+@media (min-width: 1600px) and (min-height: 820px) {
+  .journal-theatre {
+    --book-width: clamp(640px, calc((100svh - 300px) * 1.44 + 36px), 920px);
+    --cover-max: 360px;
+  }
+
+  .journal-display-layout {
+    width: min(1400px, 100%);
+  }
+
+  .book-section {
+    padding-block: 44px 40px;
+  }
+
+  .book-section-heading h2 {
+    font-size: 3.2rem;
+  }
+
+  .book-section-heading > p:last-child {
+    font-size: 1rem;
+  }
+
+  .journal-volume-summary {
+    font-size: 1rem;
+  }
+
+  .journal-volume-highlights li {
+    font-size: .88rem;
+  }
+
+  .journal-volume-highlights strong {
+    font-size: .94rem;
+  }
+}
+
+/* Tablets and phones: the card goes under the books. Stacked, the shelf is
+   taller than the open book, so it steps out of the way. */
+@media (max-width: 900px) {
+  /* Fixed to the top at one size, so it holds still as the height changes. */
+  .book-section {
+    background-position: 0 0, center top;
+    background-size: auto, auto 1300px;
+  }
+
+  .journal-theatre {
+    --cover-max: 280px;
+    align-items: start;
+    min-height: 0;
+  }
+
+  .journal-display-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    gap: 22px;
+  }
+
+  .is-open .journal-display-layout {
+    position: absolute;
+    right: 0;
+    left: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .book-section {
+    padding: 26px 14px 24px;
+  }
+
+  .book-section-heading {
+    margin-bottom: 14px;
+  }
+
+  .book-section-heading h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Tucked in closer, so all three books stay on a narrow screen. */
+  .journal-carousel-stage {
+    --cover-w: min(49cqw, 230px);
+    --cover-shift: calc(var(--cover-w) * .53);
+  }
+
+  .journal-volume-actions > * {
+    flex: 1 1 130px;
   }
 
   .book-stage {
-    width: min(300px, 100%);
-  }
-
-  .book-page {
-    padding: clamp(14px, 5vw, 22px);
+    width: clamp(250px, calc((100svh - 270px) * .72), min(100%, 440px));
   }
 
   .book-page h2 {
@@ -404,7 +1082,11 @@
   }
 
   .book-page p:not(.book-page-eyebrow) {
-    font-size: clamp(0.62rem, 2.7vw, 0.76rem);
+    font-size: .82rem;
+  }
+
+  .book-page-eyebrow {
+    font-size: .66rem;
   }
 
   .book-page-list {
@@ -417,35 +1099,29 @@
 
   .book-rose-copy {
     justify-content: flex-start;
-    padding: clamp(16px, 7vw, 24px);
+    padding: 20px 20px 18px 26px;
   }
 
   .book-rose-copy h2 {
-    margin: 4px 0 12px;
-    font-size: clamp(1.15rem, 6vw, 1.55rem);
+    margin: 2px 0 12px;
+    font-size: clamp(1.3rem, 6.4vw, 1.7rem);
   }
 
   .book-rose-copy .book-rose-mobile-image {
     display: block;
+    flex: 1 1 0;
     width: 100%;
-    height: 48%;
-    min-height: 150px;
-    max-height: 210px;
-    margin: 0 0 12px;
-    object-fit: contain;
+    min-height: 0;
+    margin: 0 0 14px;
+    object-fit: cover;
     border: 0;
+    border-radius: 4px;
   }
 
   .book-rose-copy p:not(.book-page-eyebrow) {
     max-width: 100%;
     margin: 0;
-    font-size: clamp(0.62rem, 2.8vw, 0.76rem);
-    line-height: 1.42;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .book-stage {
-    filter: drop-shadow(0 20px 18px rgba(27, 48, 39, 0.18));
+    font-size: .82rem;
+    line-height: 1.45;
   }
 }

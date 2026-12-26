@@ -1,38 +1,39 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import useLanguage from '../i18n/useLanguage'
 import './CarouselCardStack.css'
 
 const cards = [
   {
     title: 'Flower Bouquets',
     description: 'Artfully composed bouquets for every celebration.',
-    image: '/Flower Bouquets Qatar.png',
+    image: '/Flower Bouquets Qatar.webp',
   },
   {
     title: 'Fresh Fruits',
     description: 'A vibrant selection of premium seasonal fruits.',
-    image: '/about/Vibrant Fresh Fruit Market Display.png',
+    image: '/about/Vibrant Fresh Fruit Market Display.webp',
   },
   {
     title: 'Fruit Hampers',
     description: 'Elegant, generous hampers made to delight.',
-    image: '/about/Luxury Florist and Fruit Boutique.png',
+    image: '/about/Luxury Florist and Fruit Boutique.webp',
   },
   {
     title: 'Wedding Decorations',
     description: 'Refined florals designed for unforgettable moments.',
-    image: '/images/ornate-archway-overlooking-doha-skyline.png',
+    image: '/images/ornate-archway-overlooking-doha-skyline.webp',
   },
   {
     title: 'Home Floral Styling',
     description: 'Beautiful botanical touches for inspired interiors.',
-    image: '/images/luxurious-floral-living-room.png',
+    image: '/images/luxurious-floral-living-room.webp',
   },
   {
     title: 'Corporate Decorations',
     description: 'Distinctive floral statements for remarkable spaces.',
-    image: '/images/bulk-wholesale-doha-sunset.png',
+    image: '/images/bulk-wholesale-doha-sunset.webp',
   },
 ]
 
@@ -48,6 +49,9 @@ function CarouselCardStack() {
   const [isPaused, setIsPaused] = useState(false)
   const [layout, setLayout] = useState('desktop')
   const reduceMotion = useReducedMotion()
+  const { t } = useLanguage()
+  const sectionRef = useRef(null)
+  const isInView = useInView(sectionRef, { amount: 0.15 })
 
   const move = (step) => {
     setActiveIndex((current) => (current + step + cards.length) % cards.length)
@@ -66,12 +70,12 @@ function CarouselCardStack() {
   }, [])
 
   useEffect(() => {
-    if (reduceMotion || isPaused) return undefined
+    if (reduceMotion || isPaused || !isInView) return undefined
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % cards.length)
     }, 4800)
     return () => window.clearInterval(timer)
-  }, [reduceMotion, isPaused])
+  }, [reduceMotion, isPaused, isInView])
 
   function handleDragEnd(_event, info) {
     if (Math.abs(info.offset.x) < 55) return
@@ -80,14 +84,15 @@ function CarouselCardStack() {
 
   return (
     <section
+      ref={sectionRef}
       className="carousel-stack-section"
       aria-labelledby="carousel-stack-title"
       onPointerEnter={() => setIsPaused(true)}
       onPointerLeave={() => setIsPaused(false)}
     >
       <div className="carousel-stack-heading">
-        <p>Leela Signature Collections</p>
-        <h2 id="carousel-stack-title">Flowers & fruits, thoughtfully composed</h2>
+        <p>{t('Leela Signature Collections')}</p>
+        <h2 id="carousel-stack-title">{t('Flowers & fruits, thoughtfully composed')}</h2>
       </div>
 
       <div className="carousel-stack-viewport">
@@ -114,7 +119,7 @@ function CarouselCardStack() {
               key={card.title}
               initial={false}
               animate={{
-                left: `${50 + position}%`,
+                x: `${position}vw`,
                 scale,
                 opacity,
                 rotateY: layout === 'mobile' ? 0 : rotation,
@@ -123,13 +128,15 @@ function CarouselCardStack() {
               }}
               transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 25, mass: 0.85 }}
               transformTemplate={(_transform, generatedTransform) => `translate(-50%, -50%) ${generatedTransform}`}
-              drag={isActive ? 'x' : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.18}
-              onDragEnd={handleDragEnd}
             >
-              <div className="carousel-stack-card">
-                <img src={card.image} alt="" width="800" height="1000" loading="lazy" />
+              <motion.div
+                className="carousel-stack-card"
+                drag={isActive ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={handleDragEnd}
+              >
+                <img src={card.image} alt="" width="800" height="1000" loading="lazy" decoding="async" draggable="false" />
                 <div className="carousel-stack-card-shade" />
                 <div className="carousel-stack-card-copy">
                   <AnimatePresence mode="wait" initial={false}>
@@ -141,20 +148,20 @@ function CarouselCardStack() {
                         exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
                         transition={{ duration: 0.28 }}
                       >
-                        <h3>{card.title}</h3>
-                        <p>{card.description}</p>
+                        <h3>{t(card.title)}</h3>
+                        <p>{t(card.description)}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           )
         })}
       </div>
 
-      <div className="carousel-stack-controls" aria-label="Carousel navigation">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous slide">
+      <div className="carousel-stack-controls" role="group" aria-label={t('Carousel navigation')}>
+        <button type="button" onClick={() => move(-1)} aria-label={t('Previous slide')}>
           <ChevronLeft aria-hidden="true" />
         </button>
         <div className="carousel-stack-dots" aria-hidden="true">
@@ -162,7 +169,7 @@ function CarouselCardStack() {
             <span className={index === activeIndex ? 'is-active' : ''} key={card.title} />
           ))}
         </div>
-        <button type="button" onClick={() => move(1)} aria-label="Next slide">
+        <button type="button" onClick={() => move(1)} aria-label={t('Next slide')}>
           <ChevronRight aria-hidden="true" />
         </button>
       </div>

@@ -35,20 +35,18 @@ function ServicesSection({ onEnquire }) {
   ]
 
   return (
-    <motion.section
-      className="services-section"
-      id="services"
-      aria-labelledby="services-title"
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduceMotion ? 0 : 0.5 }}
-    >
-      <div className="section-heading">
+    <section className="services-section" id="services" aria-labelledby="services-title">
+      <motion.div
+        className="section-heading"
+        initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: reduceMotion ? 0 : 0.5 }}
+      >
         <p className="section-eyebrow">{services.eyebrow}</p>
         <h2 id="services-title">{services.title}</h2>
         <p>{services.description}</p>
-      </div>
+      </motion.div>
 
       <div className="services-container">
         {serviceItems.map((service, index) => (
@@ -68,6 +66,7 @@ function ServicesSection({ onEnquire }) {
                   width={siteConfig.imageDimensions[service.imagePath].width}
                   height={siteConfig.imageDimensions[service.imagePath].height}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="service-visual-caption">{copy.footer.locationValue}</span>
               </div>
@@ -97,7 +96,7 @@ function ServicesSection({ onEnquire }) {
           </motion.article>
         ))}
       </div>
-    </motion.section>
+    </section>
   )
 }
 

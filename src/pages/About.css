@@ -182,8 +182,9 @@
 .about-passion blockquote,
 .about-quality blockquote {
   margin: 28px 0 0;
-  padding: 22px 0 22px 24px;
-  border-left: 2px solid var(--gold);
+  padding-block: 22px;
+  padding-inline: 24px 0;
+  border-inline-start: 2px solid var(--gold);
   color: var(--emerald);
   font-size: clamp(1.35rem, 2.5vw, 2.15rem);
   line-height: 1.25;
@@ -198,9 +199,11 @@
 .about-timeline li {
   position: relative;
   display: grid;
-  grid-template-columns: 78px 1fr;
-  padding: 0 0 46px 28px;
-  border-left: 1px solid rgba(198, 173, 120, 0.72);
+  grid-template-columns: minmax(78px, auto) 1fr;
+  padding: 0;
+  padding-block-end: 46px;
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid rgba(198, 173, 120, 0.72);
   gap: 18px;
 }
 
@@ -208,7 +211,7 @@
   content: '';
   position: absolute;
   top: 3px;
-  left: -5px;
+  inset-inline-start: -5px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -331,7 +334,7 @@
 .about-passion-images img:last-child {
   aspect-ratio: 3 / 4;
   margin-bottom: 52px;
-  margin-left: -32px;
+  margin-inline-start: -32px;
   object-fit: cover;
   border-radius: 6px;
   box-shadow: 0 16px 38px rgba(7, 59, 43, 0.16);
@@ -581,7 +584,7 @@
   }
 
   .about-timeline li {
-    grid-template-columns: 66px 1fr;
+    grid-template-columns: minmax(66px, auto) 1fr;
   }
 
   .about-passion {
@@ -593,7 +596,7 @@
   }
 
   .about-passion-images img:last-child {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .about-quality {

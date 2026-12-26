@@ -5,6 +5,7 @@ import { siteConfig } from '../config/siteConfig'
 import { getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
 import { trackEvent } from '../services/analytics'
+import Ltr from './Ltr'
 import './Header.css'
 
 function SocialLink({ href, Icon, label, pending, detail, eventName }) {
@@ -35,7 +36,7 @@ function Header() {
   const menuNavRef = useRef(null)
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { language, copy } = useLanguage()
+  const { language, copy, t } = useLanguage()
   const localizedPath = path => getLocalizedPath(path, language)
   const changeLanguage = nextLanguage => {
     setIsMenuOpen(false)
@@ -72,8 +73,8 @@ function Header() {
             />
           )}
           <span className="brand-wordmark">
-            <strong>{siteConfig.wordmark}</strong>
-            <small>{siteConfig.businessName}</small>
+            <strong lang="en">{siteConfig.wordmark}</strong>
+            <small>{t(siteConfig.businessName)}</small>
           </span>
         </Link>
 
@@ -113,19 +114,19 @@ function Header() {
             {siteConfig.whatsappUrl && (
               <a href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_click')}>
                 <MessageCircle aria-hidden="true" />
-                <span>{siteConfig.whatsappNumber}</span>
+                <span><Ltr>{siteConfig.whatsappNumber}</Ltr></span>
               </a>
             )}
             {siteConfig.emailAddress && (
               <a href={`mailto:${siteConfig.emailAddress}`} onClick={() => trackEvent('email_click')}>
                 <Mail aria-hidden="true" />
-                <span>{siteConfig.emailAddress}</span>
+                <span><Ltr>{siteConfig.emailAddress}</Ltr></span>
               </a>
             )}
           </div>
 
           <div className="language-switcher" role="group" aria-label={copy.header.language}>
-            <button type="button" aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>EN</button>
+            <button type="button" aria-pressed={language === 'en'} lang="en" onClick={() => changeLanguage('en')}>EN</button>
             <span aria-hidden="true">|</span>
             <button type="button" lang="ar" aria-pressed={language === 'ar'} onClick={() => changeLanguage('ar')}>العربية</button>
           </div>

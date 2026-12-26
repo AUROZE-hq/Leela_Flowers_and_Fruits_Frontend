@@ -12,7 +12,7 @@ export const siteConfig = {
   socialImagePath: business.socialImagePath,
   imageDimensions: business.imageDimensions,
   logoPath: business.logoPath,
-  videoPath: '/videos/Deco1.mp4',
+  videoPath: '/videos/Deco1-web.mp4',
   posterPath: '/images/loading-pencil-background.webp',
   homeDecorationImagePath: '/images/home-decoration-living-room.webp',
   wholesaleImagePath: '/images/bulk-wholesale-doha-sunset.webp',

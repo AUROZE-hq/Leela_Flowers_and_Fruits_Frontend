@@ -87,7 +87,7 @@
   place-items: center;
   color: var(--gold);
   background: var(--emerald);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "El Messiri", "Times New Roman", serif;
   font-size: clamp(3rem, 8vw, 5rem);
 }
 
@@ -98,7 +98,7 @@
 .loading-brand-heading {
   margin: 0;
   color: var(--emerald);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "El Messiri", "Times New Roman", serif;
   font-size: clamp(2.2rem, 4.3vw, 3rem);
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -136,7 +136,7 @@
   margin: 14px 0 0;
   max-width: 440px;
   color: var(--forest);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "El Messiri", "Times New Roman", serif;
   font-size: clamp(1.05rem, 2.45vw, 1.45rem);
   font-style: italic;
   font-weight: 600;
@@ -165,7 +165,7 @@
   min-height: 1.1em;
   margin: 0 0 12px;
   color: var(--forest);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "El Messiri", "Times New Roman", serif;
   font-size: clamp(0.78rem, 1.3vw, 1.05rem);
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -285,7 +285,7 @@
 .loading-percent {
   min-width: 47px;
   color: var(--emerald);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "El Messiri", "Times New Roman", serif;
   font-size: 1.1rem;
   font-weight: 700;
   text-align: right;

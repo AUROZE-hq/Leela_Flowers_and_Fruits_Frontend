@@ -73,7 +73,7 @@ const emptyForm = {
 }
 
 function FlowerDeliveryLanding() {
-  const { language, copy } = useLanguage()
+  const { language, copy, t } = useLanguage()
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
 
@@ -91,28 +91,28 @@ function FlowerDeliveryLanding() {
   function submitEnquiry(event) {
     event.preventDefault()
     const nextErrors = {}
-    if (!form.name.trim()) nextErrors.name = 'Please enter your name.'
-    if (!/^\+?[\d\s().-]{7,}$/.test(form.phone.trim())) nextErrors.phone = 'Please enter a valid phone number.'
-    if (!form.location.trim()) nextErrors.location = 'Please enter a preferred delivery location.'
-    if (!form.arrangement.trim()) nextErrors.arrangement = 'Please choose an arrangement.'
-    if (!form.occasion.trim()) nextErrors.occasion = 'Please choose an occasion.'
+    if (!form.name.trim()) nextErrors.name = t('Please enter your name.')
+    if (!/^\+?[\d\s().-]{7,}$/.test(form.phone.trim())) nextErrors.phone = t('Please enter a valid phone number.')
+    if (!form.location.trim()) nextErrors.location = t('Please enter a preferred delivery location.')
+    if (!form.arrangement.trim()) nextErrors.arrangement = t('Please choose an arrangement.')
+    if (!form.occasion.trim()) nextErrors.occasion = t('Please choose an occasion.')
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
 
     const message = [
-      'Flower delivery enquiry',
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `Preferred location: ${form.location}`,
-      `Preferred date: ${form.date || 'To be discussed'}`,
-      `Arrangement: ${form.arrangement}`,
-      `Occasion: ${form.occasion}`,
-      form.message ? `Message: ${form.message}` : '',
+      t('Flower delivery enquiry'),
+      `${t('Name')}: ${form.name}`,
+      `${t('Phone')}: ${form.phone}`,
+      `${t('Preferred location')}: ${form.location}`,
+      `${t('Preferred date')}: ${form.date || t('To be discussed')}`,
+      `${t('Arrangement')}: ${form.arrangement}`,
+      `${t('Occasion')}: ${form.occasion}`,
+      form.message ? `${t('Message')}: ${form.message}` : '',
     ].filter(Boolean).join('\n')
     window.open(whatsappHref(message), '_blank', 'noopener,noreferrer')
   }
 
-  const whatsappGeneral = whatsappHref('Hello Leela, I would like to enquire about flower delivery in Doha.')
+  const whatsappGeneral = whatsappHref(t('Hello Leela, I would like to enquire about flower delivery in Doha.'))
   const localizedPath = path => getLocalizedPath(path, language)
 
   return (
@@ -120,23 +120,23 @@ function FlowerDeliveryLanding() {
       <div className="flower-delivery-page">
         <section className="fd-hero">
           <div className="fd-hero-copy">
-            <p className="fd-eyebrow">Flowers in Doha</p>
+            <p className="fd-eyebrow">{t('Flowers in Doha')}</p>
             <h1>{language === 'ar' ? 'توصيل الزهور في الدوحة' : 'Beautiful Flowers, Delivered with Care.'}</h1>
             <p className="fd-hero-description">
-              Discover elegant floral arrangements for birthdays, anniversaries, celebrations and special moments in Doha.
+              {t('Discover elegant floral arrangements for birthdays, anniversaries, celebrations and special moments in Doha.')}
             </p>
             <div className="fd-hero-actions">
-              <Link className="fd-button fd-button-primary" to={localizedPath('/flower-bouquets-qatar')}>Explore Flower Bouquets</Link>
+              <Link className="fd-button fd-button-primary" to={localizedPath('/flower-bouquets-qatar')}>{t('Explore Flower Bouquets')}</Link>
               <a className="fd-button fd-button-secondary" href={whatsappGeneral} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" /> Enquire on WhatsApp
+                <MessageCircle aria-hidden="true" /> {t('Enquire on WhatsApp')}
               </a>
             </div>
-            <p className="fd-availability-note">Delivery availability, coverage and timing are confirmed directly with Leela.</p>
+            <p className="fd-availability-note">{t('Delivery availability, coverage and timing are confirmed directly with Leela.')}</p>
           </div>
           <figure className="fd-hero-image">
             <img
               src="/images/flower-delivery-doha-hero.png"
-              alt="Luxury bouquet of red and ivory roses arranged for delivery in Doha"
+              alt={t('Luxury bouquet of red and ivory roses arranged for delivery in Doha')}
               width="1152"
               height="768"
               loading="eager"
@@ -147,18 +147,18 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-section fd-collections">
           <div className="fd-section-heading">
-            <p className="fd-eyebrow">Explore the collection</p>
-            <h2>Find the Perfect Flowers</h2>
-            <p>Explore beautiful floral arrangements for every occasion and special moment.</p>
+            <p className="fd-eyebrow">{t('Explore the collection')}</p>
+            <h2>{t('Find the Perfect Flowers')}</h2>
+            <p>{t('Explore beautiful floral arrangements for every occasion and special moment.')}</p>
           </div>
           <div className="fd-card-grid fd-collection-grid">
             {collections.map(([title, description, route], index) => (
               <article className="fd-image-card" key={title}>
-                <img src={collectionImages[index]} alt={`${title} floral arrangement`} width="900" height="1100" loading="lazy" />
+                <img src={collectionImages[index]} alt={t('{item} floral arrangement', { item: t(title) })} width="900" height="1100" loading="lazy" />
                 <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <Link to={localizedPath(route)}>Explore <span aria-hidden="true">→</span></Link>
+                  <h3>{t(title)}</h3>
+                  <p>{t(description)}</p>
+                  <Link to={localizedPath(route)}>{t('Explore')} <span className="fd-link-arrow" aria-hidden="true">→</span></Link>
                 </div>
               </article>
             ))}
@@ -167,15 +167,15 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-section fd-benefits">
           <div className="fd-section-heading">
-            <p className="fd-eyebrow">The Leela approach</p>
-            <h2>Why Choose Leela</h2>
+            <p className="fd-eyebrow">{t('The Leela approach')}</p>
+            <h2>{t('Why Choose Leela')}</h2>
           </div>
           <div className="fd-benefit-grid">
             {benefits.map(([Icon, title, description]) => (
               <article key={title}>
                 <Icon aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3>{t(title)}</h3>
+                <p>{t(description)}</p>
               </article>
             ))}
           </div>
@@ -183,8 +183,8 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-section fd-steps">
           <div className="fd-section-heading">
-            <p className="fd-eyebrow">Simple and personal</p>
-            <h2>How to Arrange Your Flower Enquiry</h2>
+            <p className="fd-eyebrow">{t('Simple and personal')}</p>
+            <h2>{t('How to Arrange Your Flower Enquiry')}</h2>
           </div>
           <ol className="fd-step-list">
             {[
@@ -194,8 +194,8 @@ function FlowerDeliveryLanding() {
             ].map(([number, title, description]) => (
               <li key={number}>
                 <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3>{t(title)}</h3>
+                <p>{t(description)}</p>
               </li>
             ))}
           </ol>
@@ -203,14 +203,14 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-section fd-occasions">
           <div className="fd-section-heading">
-            <p className="fd-eyebrow">For meaningful moments</p>
-            <h2>Flowers for Every Occasion</h2>
+            <p className="fd-eyebrow">{t('For meaningful moments')}</p>
+            <h2>{t('Flowers for Every Occasion')}</h2>
           </div>
           <div className="fd-card-grid fd-occasion-grid">
             {occasions.map(([title, route], index) => (
               <Link className="fd-occasion-card" to={localizedPath(route)} key={title}>
-                <img src={occasionImages[index]} alt={`${title} floral arrangement`} width="900" height="1100" loading="lazy" />
-                <span>{title}</span>
+                <img src={occasionImages[index]} alt={t('{item} floral arrangement', { item: t(title) })} width="900" height="1100" loading="lazy" />
+                <span>{t(title)}</span>
               </Link>
             ))}
           </div>
@@ -218,80 +218,80 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-section fd-enquiry">
           <div className="fd-enquiry-copy">
-            <p className="fd-eyebrow">Personal flower enquiries</p>
-            <h2>Planning a Flower Delivery in Doha?</h2>
-            <p>Share your preferred flowers, location and occasion with our team. We will help you confirm availability and delivery details.</p>
+            <p className="fd-eyebrow">{t('Personal flower enquiries')}</p>
+            <h2>{t('Planning a Flower Delivery in Doha?')}</h2>
+            <p>{t('Share your preferred flowers, location and occasion with our team. We will help you confirm availability and delivery details.')}</p>
             <ul>
-              <li><Check aria-hidden="true" /> Discuss arrangements directly</li>
-              <li><Check aria-hidden="true" /> Confirm delivery details with Leela</li>
+              <li><Check aria-hidden="true" /> {t('Discuss arrangements directly')}</li>
+              <li><Check aria-hidden="true" /> {t('Confirm delivery details with Leela')}</li>
             </ul>
           </div>
           <form className="fd-enquiry-form" onSubmit={submitEnquiry} noValidate>
             <div className="fd-form-grid">
               <label>
-                <span>Customer name</span>
+                <span>{t('Customer name')}</span>
                 <input name="name" value={form.name} onChange={updateField} aria-invalid={Boolean(errors.name)} />
                 {errors.name && <small>{errors.name}</small>}
               </label>
               <label>
-                <span>Phone number</span>
+                <span>{t('Phone number')}</span>
                 <input name="phone" type="tel" value={form.phone} onChange={updateField} aria-invalid={Boolean(errors.phone)} />
                 {errors.phone && <small>{errors.phone}</small>}
               </label>
               <label>
-                <span>Preferred delivery location</span>
+                <span>{t('Preferred delivery location')}</span>
                 <input name="location" value={form.location} onChange={updateField} aria-invalid={Boolean(errors.location)} />
                 {errors.location && <small>{errors.location}</small>}
               </label>
               <label>
-                <span>Preferred date</span>
+                <span>{t('Preferred date')}</span>
                 <input name="date" type="date" value={form.date} onChange={updateField} />
               </label>
               <label>
-                <span>Flower arrangement</span>
+                <span>{t('Flower arrangement')}</span>
                 <select name="arrangement" value={form.arrangement} onChange={updateField} aria-invalid={Boolean(errors.arrangement)}>
-                  <option value="">Choose an arrangement</option>
-                  <option>Rose bouquet</option>
-                  <option>Mixed flower bouquet</option>
-                  <option>Elegant arrangement</option>
-                  <option>Special occasion flowers</option>
+                  <option value="">{t('Choose an arrangement')}</option>
+                  <option>{t('Rose bouquet')}</option>
+                  <option>{t('Mixed flower bouquet')}</option>
+                  <option>{t('Elegant arrangement')}</option>
+                  <option>{t('Special occasion flowers')}</option>
                 </select>
                 {errors.arrangement && <small>{errors.arrangement}</small>}
               </label>
               <label>
-                <span>Occasion</span>
+                <span>{t('Occasion')}</span>
                 <select name="occasion" value={form.occasion} onChange={updateField} aria-invalid={Boolean(errors.occasion)}>
-                  <option value="">Choose an occasion</option>
-                  <option>Birthday</option>
-                  <option>Anniversary</option>
-                  <option>Wedding</option>
-                  <option>Congratulations</option>
-                  <option>Corporate event</option>
-                  <option>Special celebration</option>
+                  <option value="">{t('Choose an occasion')}</option>
+                  <option>{t('Birthday')}</option>
+                  <option>{t('Anniversary')}</option>
+                  <option>{t('Wedding')}</option>
+                  <option>{t('Congratulations')}</option>
+                  <option>{t('Corporate event')}</option>
+                  <option>{t('Special celebration')}</option>
                 </select>
                 {errors.occasion && <small>{errors.occasion}</small>}
               </label>
               <label className="fd-form-full">
-                <span>Additional message</span>
+                <span>{t('Additional message')}</span>
                 <textarea name="message" rows="4" value={form.message} onChange={updateField} />
               </label>
             </div>
             <button className="fd-button fd-button-primary fd-whatsapp-submit" type="submit">
-              <MessageCircle aria-hidden="true" /> Send WhatsApp Enquiry
+              <MessageCircle aria-hidden="true" /> {t('Send WhatsApp Enquiry')}
             </button>
           </form>
         </section>
 
         <nav className="fd-section fd-related" aria-label={copy.pages.flowerDelivery.relatedLinksLabel}>
           <div className="fd-section-heading">
-            <p className="fd-eyebrow">Explore more</p>
-            <h2>Related Services</h2>
+            <p className="fd-eyebrow">{t('Explore more')}</p>
+            <h2>{t('Related Services')}</h2>
           </div>
           <div className="fd-related-grid">
             {relatedServices.map(([title, route, image]) => (
               <Link className="fd-related-card" to={localizedPath(route)} key={title}>
                 <img src={image} alt="" width="900" height="650" loading="lazy" />
-                <span>{title}</span>
+                <span>{t(title)}</span>
               </Link>
             ))}
           </div>
@@ -299,12 +299,12 @@ function FlowerDeliveryLanding() {
 
         <section className="fd-final-cta">
           <Flower2 aria-hidden="true" />
-          <p className="fd-eyebrow">Make every moment bloom</p>
-          <h2>Make Every Moment Bloom.</h2>
-          <p>Discover the beauty of flowers with Leela Flowers and Fruits Cayambe.</p>
+          <p className="fd-eyebrow">{t('Make every moment bloom')}</p>
+          <h2>{t('Make Every Moment Bloom.')}</h2>
+          <p>{t('Discover the beauty of flowers with Leela Flowers and Fruits Cayambe.')}</p>
           <div className="fd-hero-actions">
-            <Link className="fd-button fd-button-primary" to={localizedPath('/flower-bouquets-qatar')}>Explore Bouquets</Link>
-            <Link className="fd-button fd-button-secondary" to={localizedPath('/contact')}>Contact Leela</Link>
+            <Link className="fd-button fd-button-primary" to={localizedPath('/flower-bouquets-qatar')}>{t('Explore Bouquets')}</Link>
+            <Link className="fd-button fd-button-secondary" to={localizedPath('/contact')}>{t('Contact Leela')}</Link>
           </div>
         </section>
       </div>

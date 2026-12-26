@@ -4,6 +4,7 @@ import { siteConfig } from '../config/siteConfig'
 import { getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
 import { analyticsConfigured, openAnalyticsSettings, trackEvent } from '../services/analytics'
+import Ltr from './Ltr'
 import './Footer.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -12,7 +13,7 @@ function FooterContact({ Icon, label, value, href, eventName }) {
   const content = (
     <>
       <Icon aria-hidden="true" />
-      <span><small>{label}</small>{value}</span>
+      <span><small>{label}</small>{href ? <Ltr>{value}</Ltr> : value}</span>
     </>
   )
 
@@ -28,7 +29,7 @@ function FooterContact({ Icon, label, value, href, eventName }) {
 }
 
 function Footer() {
-  const { language, copy } = useLanguage()
+  const { language, copy, t } = useLanguage()
   const localizedPath = path => getLocalizedPath(path, language)
 
   return (
@@ -42,7 +43,7 @@ function Footer() {
             height={siteConfig.imageDimensions[siteConfig.logoPath].height}
             loading="lazy"
           />
-          <span className="footer-name">{siteConfig.businessName}</span>
+          <span className="footer-name">{t(siteConfig.businessName)}</span>
           <span className="footer-tagline">{copy.footer.brandLabel}</span>
           <p>{copy.footer.tagline}</p>
         </div>
@@ -87,7 +88,7 @@ function Footer() {
         </nav>
       </div>
       <div className="footer-copyright">
-        © {copyrightYear} {siteConfig.businessName}. {copy.footer.copyright}
+        © {copyrightYear} {t(siteConfig.businessName)}. {copy.footer.copyright}
       </div>
     </footer>
   )
