@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router'
 import {
   ArrowRight,
   Globe2,
+  PackageCheck,
   HeartHandshake,
   Leaf,
   ShieldCheck,
@@ -20,7 +21,7 @@ export function meta() {
   return createPageMeta('/about')
 }
 
-const benefitIcons = [Sparkles, ShieldCheck, Truck, Globe2, ShoppingBag, HeartHandshake]
+const benefitIcons = [Sparkles, ShieldCheck, Truck, PackageCheck, ShoppingBag, HeartHandshake]
 
 const aboutImageFallbacks = {
   '/about/01-about-hero.jpg': '/about/Ecuadorian%20Flower%20Farm%20Beneath%20Snowy%20Peaks.png',
@@ -64,7 +65,7 @@ const benefits = [
   ['Premium Quality', 'Carefully selected, high-quality flowers and fresh fruits.'],
   ['Freshness-Focused Handling', 'Freshness and proper handling are priorities throughout the supply process.'],
   ['Reliable Supply', 'Dependable supply solutions for our customers.'],
-  ['International Reach', 'Connecting Ecuadorian products with international markets and Qatar.'],
+  ['Door-to-Door Delivery', 'We provide Door-to-Door Delivery Services to our customers in Doha.'],
   ['Retail and Wholesale Solutions', 'Solutions for individuals, retailers, wholesalers and business customers.'],
   ['Customer Satisfaction', 'Building long-term relationships through trust, transparency and professional service.'],
 ]
