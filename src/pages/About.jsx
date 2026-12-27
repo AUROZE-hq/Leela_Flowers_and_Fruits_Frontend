@@ -124,7 +124,7 @@ function About() {
               <p>{t('We specialize in growing, sourcing, exporting, and supplying high-quality fresh flowers and fruits to meet the needs of customers across different markets.')}</p>
               <p>{t('With a strong commitment to quality, freshness, and reliability, we serve as a trusted partner for international buyers, wholesalers, and business customers.')}</p>
               <p>{t('Expanding our reach into Qatar, we are developing our retail and wholesale supply services to bring premium flowers and fresh products closer to local customers and businesses.')}</p>
-              <p>{t('At Leela Flowers and Fruits, we combine agricultural expertise, product quality, and customer-focused service to create lasting business relationships and deliver value from farm to market.')}</p>
+              <p>{t('At Leela Flowers and Fruits, we combine agricultural expertise, product quality, and customer-focused service to create sustainable business relationships and deliver value from farm to market.')}</p>
             </div>
             <figure className="about-who-image">
               <AboutImage src="/about/02-who-we-are.jpg" alt={t('Flower-growing environment representing Leela\'s Ecuadorian agricultural expertise')} width="1000" height="1250" />
