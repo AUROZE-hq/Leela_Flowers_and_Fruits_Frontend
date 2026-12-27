@@ -176,7 +176,7 @@ const english = {
       eyebrow: 'Fresh-fruit supply',
       title: 'Fresh Fruits Qatar',
       description: 'Fresh-fruit supply is part of Leela’s stated business enquiry offering for hotels, companies, event organisers and other business customers.',
-      imageLayout: 'split',
+      imageLayout: 'banner',
       image: {
         src: '/service/freshFruitsQatar.jpeg',
         alt: 'Leela flowers and fresh fruit beside a delivery truck in Doha at sunset',
@@ -682,7 +682,7 @@ const arabic = {
       eyebrow: 'توريد الفواكه الطازجة',
       title: 'الفواكه الطازجة في قطر',
       description: 'تستقبل ليلى استفسارات توريد الفواكه الطازجة من الفنادق والشركات ومنظمي الفعاليات والعملاء التجاريين.',
-      imageLayout: 'split',
+      imageLayout: 'banner',
       image: {
         src: '/service/freshFruitsQatar.jpeg',
         alt: 'زهور وفواكه بجوار مركبة في الدوحة عند الغروب',
