@@ -393,6 +393,7 @@ const english = {
   },
   header: {
     homeLabel: 'Leela Flowers and Fruits Cayambe home',
+    brandSubtitle: 'Flowers and Fruits Cayambe',
     socialLabel: 'Social and contact links',
     instagram: 'Instagram',
     whatsapp: 'WhatsApp',
@@ -899,6 +900,7 @@ const arabic = {
   },
   header: {
     homeLabel: 'الصفحة الرئيسية لليلى للزهور والفواكه كايامبي',
+    brandSubtitle: 'زهور وفواكه كايامبي',
     socialLabel: 'روابط التواصل',
     instagram: 'إنستغرام',
     whatsapp: 'واتساب',

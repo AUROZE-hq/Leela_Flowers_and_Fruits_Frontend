@@ -73,8 +73,16 @@ function Header() {
             />
           )}
           <span className="brand-wordmark">
-            <strong lang="en">{siteConfig.wordmark}</strong>
-            <small>{t(siteConfig.businessName)}</small>
+            <img
+              className="brand-wordmark-image"
+              src="/images/leela-wordmark.png"
+              alt="Leela"
+              width={siteConfig.imageDimensions['/images/leela-wordmark.png'].width}
+              height={siteConfig.imageDimensions['/images/leela-wordmark.png'].height}
+              loading="eager"
+              decoding="async"
+            />
+            <small>{copy.header.brandSubtitle}</small>
           </span>
         </Link>
 

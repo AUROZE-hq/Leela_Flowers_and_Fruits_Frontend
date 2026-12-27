@@ -39,21 +39,28 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 2px;
+  align-items: start;
+  justify-content: center;
+  gap: 4px;
 }
 
-.brand-wordmark strong {
-  font-family: var(--font-heading);
-  font-size: 1.32rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1;
+.brand-wordmark-image {
+  display: block;
+  width: auto;
+  height: clamp(30px, 4.2vw, 38px);
+  max-width: min(168px, 46vw);
+  object-fit: contain;
+  object-position: start center;
 }
 
 .brand-wordmark small {
   color: var(--forest);
+  font-family: var(--font-heading);
   font-size: 0.64rem;
+  font-weight: 500;
   letter-spacing: 0.04em;
+  line-height: 1.25;
+  max-width: 168px;
 }
 
 .primary-nav {
@@ -326,12 +333,13 @@ a.social-link:hover {
     height: 42px;
   }
 
-  .brand-wordmark strong {
-    font-size: 1.1rem;
+  .brand-wordmark-image {
+    height: 28px;
+    max-width: 138px;
   }
 
   .brand-wordmark small {
-    max-width: 130px;
+    max-width: 138px;
     font-size: 0.55rem;
   }
 
