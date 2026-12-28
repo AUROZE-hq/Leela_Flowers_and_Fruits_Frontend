@@ -23,19 +23,17 @@ const rosePhoto = index => `/bookimage/photo-${index + 1}.webp`
 
 export const BOOK_PAGES = ROSE_PAGES.map((page, index) => ({ ...page, id: `rose-${index + 1}` }))
 
-const FRUIT_BOOK_DEFAULT_IMAGE = '/about/FruitBook.jpeg'
-
 export const FRUIT_PAGES = [
-  { title: 'Banana', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Creamy, naturally sweet bananas selected for freshness and everyday enjoyment.' },
-  { title: 'Avocado', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Buttery, nutrient-rich avocados chosen for smooth texture and quality.' },
-  { title: 'Dragon Fruit', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Vivid tropical dragon fruit with delicate sweetness and striking colour.' },
-  { title: 'Blueberry', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Plump blueberries with a bright, gently sweet flavour.' },
-  { title: 'Apple', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Crisp, refreshing apples selected for colour, aroma and flavour.' },
-  { title: 'Orange', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Bright citrus with a naturally sweet and refreshing character.' },
-  { title: 'Mango', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Fragrant, golden mangoes chosen for their rich, tropical sweetness.' },
-  { title: 'Pineapple', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'A sunny tropical favourite with lively sweetness and aroma.' },
-  { title: 'Grapes', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Juicy, carefully selected grapes for gifting and sharing.' },
-  { title: 'Strawberry', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Fresh berries with vibrant colour and delicate sweetness.' },
+  { title: 'Banana', image: '/fruitimages/Banana.jpeg', details: 'Creamy, naturally sweet bananas selected for freshness and everyday enjoyment.' },
+  { title: 'Avocado', image: '/fruitimages/Avocado.jpeg', details: 'Buttery, nutrient-rich avocados chosen for smooth texture and quality.' },
+  { title: 'Dragon Fruit', image: '/fruitimages/DragonFruit.jpeg', details: 'Vivid tropical dragon fruit with delicate sweetness and striking colour.' },
+  { title: 'Blueberry', image: '/fruitimages/Blueberry.jpeg', details: 'Plump blueberries with a bright, gently sweet flavour.' },
+  { title: 'Apple', image: '/fruitimages/Apple.jpeg', details: 'Crisp, refreshing apples selected for colour, aroma and flavour.' },
+  { title: 'Orange', image: '/fruitimages/Orange.jpeg', details: 'Bright citrus with a naturally sweet and refreshing character.' },
+  { title: 'Mango', image: '/fruitimages/Mango.jpeg', details: 'Fragrant, golden mangoes chosen for their rich, tropical sweetness.' },
+  { title: 'Pineapple', image: '/fruitimages/PineApple.jpeg', details: 'A sunny tropical favourite with lively sweetness and aroma.' },
+  { title: 'Grapes', image: '/fruitimages/Grapes.jpeg', details: 'Juicy, carefully selected grapes for gifting and sharing.' },
+  { title: 'Strawberry', image: '/fruitimages/Strawberry.jpeg', details: 'Fresh berries with vibrant colour and delicate sweetness.' },
 ].map((page, index) => ({ ...page, id: `fruit-${index + 1}`, category: 'Fruits' }))
 
 const BOUQUET_BOOK_DEFAULT_IMAGE = '/about/BouquetsBook.png'
