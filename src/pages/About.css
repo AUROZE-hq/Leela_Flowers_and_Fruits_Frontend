@@ -604,6 +604,14 @@
     gap: 28px;
   }
 
+  .about-quality-copy {
+    order: 1;
+  }
+
+  .about-quality-image {
+    order: 2;
+  }
+
   .about-services-grid p {
     min-height: 0;
   }
