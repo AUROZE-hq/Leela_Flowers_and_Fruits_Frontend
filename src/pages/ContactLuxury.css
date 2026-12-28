@@ -11,14 +11,53 @@
 .luxury-button-outline { background: transparent; color: #004d40; }
 .luxury-contact-hero-image { overflow: hidden; min-height: 650px; background: #e8dfd1; }
 .luxury-contact-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.luxury-contact-cards { width: min(1180px, calc(100% - 48px)); display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 auto; padding: 42px 0 64px; gap: 18px; }
-.luxury-contact-card { display: grid; grid-template-columns: 48px 1fr; min-height: 150px; align-items: center; padding: 24px; border: 1px solid rgba(184,150,77,.44); border-radius: 12px; background: #fff; color: #153d34; text-decoration: none; box-shadow: 0 12px 34px rgba(21,61,52,.08); transition: transform .25s ease, box-shadow .25s ease; }
+.luxury-contact-cards {
+  width: min(1180px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 auto;
+  padding: 42px 0 64px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.luxury-contact-cards.luxury-contact-cards--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.luxury-contact-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  height: 100%;
+  min-width: 0;
+  min-height: 150px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid rgba(184,150,77,.44);
+  border-radius: 12px;
+  background: #fff;
+  color: #153d34;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(21,61,52,.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow: hidden;
+}
 .luxury-contact-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(21,61,52,.14); }
 .luxury-contact-card-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(184,150,77,.7); border-radius: 50%; color: #b8964d; }
 .luxury-contact-card-icon svg { width: 18px; }
 .luxury-contact-card strong { display: block; color: #004d40; font-family: var(--font-heading); font-size: 1.35rem; }
 .luxury-contact-card small { display: block; margin: 5px 0 8px; color: #777; line-height: 1.35; }
+.luxury-contact-card > span:last-child { min-width: 0; }
 .luxury-contact-card b { color: #004d40; font-size: .82rem; word-break: break-word; }
+.luxury-contact-card[href^="mailto:"] b {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(0.68rem, 0.8vw, 0.82rem);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
 .luxury-concierge { width: min(1180px, calc(100% - 48px)); display: grid; grid-template-columns: 41% 59%; margin: 0 auto 90px; scroll-margin-top: 30px; border-radius: 14px; box-shadow: 0 26px 70px rgba(21,61,52,.13); }
 .luxury-concierge-panel { position: relative; overflow: hidden; padding: clamp(42px, 5vw, 72px); background: #004d40; color: #fff; }
 .luxury-concierge-panel .luxury-eyebrow { margin-bottom: 12px; }
@@ -95,8 +134,6 @@
   .luxury-contact-hero-image { min-height: 570px; }
   .luxury-contact-hero-copy { padding: 64px 38px; }
   .luxury-contact-hero-title { font-size: clamp(2.8rem, 7vw, 4.4rem); }
-  .luxury-contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .luxury-contact-card:last-child { grid-column: 1 / -1; }
   .luxury-concierge { grid-template-columns: 38% 62%; }
   .luxury-concierge-panel { padding: 42px 30px; }
   .luxury-faq { grid-template-columns: 34% 66%; gap: 38px; }
@@ -119,8 +156,7 @@
   .luxury-contact-hero-title { font-size: clamp(2.7rem, 13vw, 4rem); }
   .luxury-hero-description { font-size: .96rem; }
   .luxury-hero-actions { display: grid; grid-template-columns: 1fr; }
-  .luxury-contact-cards { width: calc(100% - 32px); grid-template-columns: 1fr; padding: 30px 0 46px; }
-  .luxury-contact-card:last-child { grid-column: auto; }
+  .luxury-contact-cards { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); padding: 30px 0 46px; }
   .luxury-contact-card { min-height: 132px; }
   .luxury-concierge { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); margin-bottom: 62px; }
   .luxury-concierge-panel { padding: 42px 28px; }

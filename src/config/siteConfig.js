@@ -20,6 +20,7 @@ export const siteConfig = {
   instagramUrl: business.instagramUrl,
   whatsappUrl: business.whatsappUrl,
   whatsappNumber: business.whatsappNumber,
+  secondaryPhoneNumber: business.secondaryPhoneNumber,
   emailAddress: business.emailAddress,
   enquiryApiEndpoint: import.meta.env.VITE_ENQUIRY_API_URL?.trim() || '',
   serviceValues: {

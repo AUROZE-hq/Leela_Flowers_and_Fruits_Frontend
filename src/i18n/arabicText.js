@@ -20,6 +20,7 @@ export const arabicText = {
   'Message': 'الرسالة',
   'Name': 'الاسم',
   'Phone': 'الهاتف',
+  'Our second contact line in Doha.': 'خط الاتصال الثاني لدينا في الدوحة.',
   'Occasion': 'المناسبة',
   'Quantity': 'الكمية',
   'Preferred Date': 'التاريخ المفضل',

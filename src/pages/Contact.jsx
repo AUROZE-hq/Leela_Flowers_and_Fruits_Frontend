@@ -4,12 +4,13 @@ import {
   MapPin,
   MessageCircle,
   Minus,
+  Phone,
   Plus,
   Send,
   Sprout,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import { getLocaleRoute, getLocalizedPath } from '../i18n/localeRouting'
@@ -84,6 +85,7 @@ function Contact() {
   const { pathname } = useLocation()
   const { language } = getLocaleRoute(pathname)
   const formRef = useRef(null)
+  const contactCardsRef = useRef(null)
   const [openFaq, setOpenFaq] = useState(0)
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
@@ -100,6 +102,45 @@ function Contact() {
     `${t('Message')}: ${values.message}`,
   ].join('\n')
   const whatsappFallback = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(whatsappMessage)}`
+
+  useEffect(() => {
+    const section = contactCardsRef.current
+    if (!section) return undefined
+
+    const syncContactCardGrid = () => {
+      const emailLine = section.querySelector('.luxury-contact-card[href^="mailto:"] b')
+      if (!emailLine) return
+
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        section.classList.remove('luxury-contact-cards--compact')
+        return
+      }
+
+      section.classList.remove('luxury-contact-cards--compact')
+      const overflowsInFourUp = emailLine.scrollWidth > emailLine.clientWidth + 1
+      if (overflowsInFourUp) {
+        section.classList.add('luxury-contact-cards--compact')
+      }
+    }
+
+    const scheduleSync = () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(syncContactCardGrid)
+      })
+    }
+
+    scheduleSync()
+    const resizeObserver = new ResizeObserver(scheduleSync)
+    resizeObserver.observe(section)
+    window.addEventListener('resize', scheduleSync)
+    const fontsReady = document.fonts?.ready
+    if (fontsReady) fontsReady.then(scheduleSync)
+
+    return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener('resize', scheduleSync)
+    }
+  }, [])
 
   function updateField(event) {
     const { name, value } = event.target
@@ -182,12 +223,13 @@ function Contact() {
           </motion.div>
         </section>
 
-        <section className="luxury-contact-cards" aria-label={t('Contact options')}>
+        <section ref={contactCardsRef} className="luxury-contact-cards" aria-label={t('Contact options')}>
           {[
             { Icon: MessageCircle, title: 'WhatsApp', text: 'Quick enquiries and instant assistance.', value: siteConfig.whatsappNumber, href: siteConfig.whatsappUrl, external: true },
+            { Icon: Phone, title: 'Phone', text: 'Our second contact line in Doha.', value: siteConfig.secondaryPhoneNumber, href: siteConfig.secondaryPhoneNumber ? `tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}` : '', external: false },
             { Icon: Mail, title: 'Email', text: 'Business and wholesale enquiries.', value: siteConfig.emailAddress, href: `mailto:${siteConfig.emailAddress}` },
             { Icon: MapPin, title: 'Location', text: 'Doha, Qatar', value: 'View on Map', translated: true, href: 'https://www.google.com/maps/search/?api=1&query=Doha%2C%20Qatar', external: true },
-          ].map(({ Icon, title, text, value, translated, href, external }, index) => (
+          ].filter(card => card.value).map(({ Icon, title, text, value, translated, href, external }, index) => (
             <motion.a
               className="luxury-contact-card"
               href={href}
@@ -226,6 +268,15 @@ function Contact() {
             <dl>
               <div><MapPin aria-hidden="true" /><dt>{t('Location')}</dt><dd>{t('Doha, Qatar')}</dd></div>
               <div><MessageCircle aria-hidden="true" /><dt>{t('WhatsApp')}</dt><dd><Ltr>{siteConfig.whatsappNumber}</Ltr></dd></div>
+              {siteConfig.secondaryPhoneNumber && (
+                <div>
+                  <Phone aria-hidden="true" />
+                  <dt>{t('Phone')}</dt>
+                  <dd>
+                    <a href={`tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`}><Ltr>{siteConfig.secondaryPhoneNumber}</Ltr></a>
+                  </dd>
+                </div>
+              )}
               <div><Mail aria-hidden="true" /><dt>{t('Email')}</dt><dd><Ltr>{siteConfig.emailAddress}</Ltr></dd></div>
             </dl>
             <div className="luxury-botanical luxury-botanical-right" aria-hidden="true"><Sprout /></div>

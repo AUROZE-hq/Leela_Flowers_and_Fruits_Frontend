@@ -1,4 +1,4 @@
-import { Camera, Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { Camera, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import { getLocalizedPath } from '../i18n/localeRouting'
@@ -64,6 +64,15 @@ function Footer() {
           <h2>{copy.footer.connect}</h2>
           <FooterContact Icon={Camera} label={copy.header.instagram} value={siteConfig.instagramUsername ? `@${siteConfig.instagramUsername}` : copy.footer.pending} href={siteConfig.instagramUrl} eventName="instagram_click" />
           <FooterContact Icon={MessageCircle} label={copy.header.whatsapp} value={siteConfig.whatsappNumber || copy.footer.pending} href={siteConfig.whatsappUrl} eventName="whatsapp_click" />
+          {siteConfig.secondaryPhoneNumber && (
+            <FooterContact
+              Icon={Phone}
+              label={copy.footer.phone}
+              value={siteConfig.secondaryPhoneNumber}
+              href={`tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`}
+              eventName="phone_click"
+            />
+          )}
           <FooterContact Icon={Mail} label={copy.header.email} value={siteConfig.emailAddress || copy.footer.pending} href={siteConfig.emailAddress ? `mailto:${siteConfig.emailAddress}` : ''} eventName="email_click" />
           {analyticsConfigured && (
             <button className="footer-privacy-button" type="button" onClick={openAnalyticsSettings}>
