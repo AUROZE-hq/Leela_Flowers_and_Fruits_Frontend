@@ -23,23 +23,34 @@ const rosePhoto = index => `/bookimage/photo-${index + 1}.webp`
 
 export const BOOK_PAGES = ROSE_PAGES.map((page, index) => ({ ...page, id: `rose-${index + 1}` }))
 
+const FRUIT_BOOK_DEFAULT_IMAGE = '/about/FruitBook.jpeg'
+
 export const FRUIT_PAGES = [
-  { title: 'Apple', image: '/about/Vibrant Fresh Fruit Market Display.webp', details: 'Crisp, refreshing seasonal apples selected for colour and flavour.' },
-  { title: 'Orange', image: '/about/Vibrant Fresh Fruit Market Display.webp', details: 'Bright citrus with a naturally sweet and refreshing character.' },
-  { title: 'Mango', image: '/about/Luxury Florist and Fruit Boutique.webp', details: 'Fragrant, golden mangoes chosen for their rich, tropical sweetness.' },
-  { title: 'Pineapple', image: '/about/Luxury Florist and Fruit Boutique.webp', details: 'A sunny tropical favourite with lively sweetness and aroma.' },
-  { title: 'Grapes', image: '/about/Vibrant Fresh Fruit Market Display.webp', details: 'Juicy, carefully selected grapes for gifting and sharing.' },
-  { title: 'Strawberry', image: '/about/Luxury Florist and Fruit Boutique.webp', details: 'Fresh berries with vibrant colour and delicate sweetness.' },
-  { title: 'Watermelon', image: '/about/Vibrant Fresh Fruit Market Display.webp', details: 'Refreshing watermelon selected for clean sweetness and crisp texture.' },
-  { title: 'Kiwi', image: '/about/Luxury Florist and Fruit Boutique.webp', details: 'Vibrant kiwi with a bright balance of sweet and tangy flavour.' },
+  { title: 'Banana', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Creamy, naturally sweet bananas selected for freshness and everyday enjoyment.' },
+  { title: 'Avocado', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Buttery, nutrient-rich avocados chosen for smooth texture and quality.' },
+  { title: 'Dragon Fruit', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Vivid tropical dragon fruit with delicate sweetness and striking colour.' },
+  { title: 'Blueberry', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Plump blueberries with a bright, gently sweet flavour.' },
+  { title: 'Apple', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Crisp, refreshing apples selected for colour, aroma and flavour.' },
+  { title: 'Orange', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Bright citrus with a naturally sweet and refreshing character.' },
+  { title: 'Mango', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Fragrant, golden mangoes chosen for their rich, tropical sweetness.' },
+  { title: 'Pineapple', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'A sunny tropical favourite with lively sweetness and aroma.' },
+  { title: 'Grapes', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Juicy, carefully selected grapes for gifting and sharing.' },
+  { title: 'Strawberry', image: FRUIT_BOOK_DEFAULT_IMAGE, details: 'Fresh berries with vibrant colour and delicate sweetness.' },
 ].map((page, index) => ({ ...page, id: `fruit-${index + 1}`, category: 'Fruits' }))
 
+const BOUQUET_BOOK_DEFAULT_IMAGE = '/about/BouquetsBook.png'
+
 export const BOUQUET_PAGES = [
-  { title: 'Rose Bouquet', image: '/about/Dew-Kissed Red Rose Bouquet.webp', details: 'A romantic rose composition designed for heartfelt gifting.' },
-  { title: 'Mixed Flower Bouquet', image: '/Flower Bouquets Qatar.webp', details: 'A fresh, balanced arrangement of elegant seasonal blooms.' },
-  { title: 'Premium Gift Bouquet', image: '/Flower Bouquets Qatar3.webp', details: 'A considered luxury bouquet for memorable occasions.' },
-  { title: 'Wedding Bouquet', image: '/Flower Bouquets Qatar4.webp', details: 'Graceful bridal florals crafted around colour, silhouette and ceremony.' },
-  { title: 'Celebration Bouquet', image: '/Flower Bouquets Qatar5.webp', details: 'A joyful statement arrangement for celebrations and special moments.' },
+  { title: 'Korean-Style Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Soft stems and clean wrapping in a modern, contemporary Korean floral style.' },
+  { title: 'Luxury Rose Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Refined roses arranged for an upscale, memorable gift.' },
+  { title: 'Mixed Flower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'A fresh, balanced arrangement of elegant seasonal blooms.' },
+  { title: 'Tulip Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Graceful tulips with sculptural lines and cheerful seasonal colour.' },
+  { title: 'Lily Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Stately lilies chosen for fragrance, presence and timeless elegance.' },
+  { title: 'Sunflower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Bright sunflowers that bring warmth, optimism and joyful energy.' },
+  { title: 'Hat Box Arrangement', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Chic blooms presented in a premium hat box for lasting style.' },
+  { title: 'Basket Arrangement', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'A woven basket generously filled with fresh flowers for a welcoming gift.' },
+  { title: 'Bridal Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Bridal florals crafted around colour, silhouette and your ceremony.' },
+  { title: 'Premium Imported Flower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Exceptional imported blooms selected for rarity, quality and luxury.' },
 ].map((page, index) => ({ ...page, id: `bouquet-${index + 1}`, category: 'Bouquets' }))
 
 export const FLOWER_PAGES = ROSE_PAGES.map((page, index) => ({

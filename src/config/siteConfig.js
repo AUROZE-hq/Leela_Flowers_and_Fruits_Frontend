@@ -15,7 +15,7 @@ export const siteConfig = {
   videoPath: '/videos/Deco1-web.mp4',
   posterPath: '/images/loading-pencil-background.webp',
   homeDecorationImagePath: '/images/home-decoration-living-room.webp',
-  wholesaleImagePath: '/images/bulk-wholesale-doha-sunset.webp',
+  wholesaleImagePath: '/images/Leela-Flowers-Fruits-Doha.png',
   instagramUsername: business.instagramUsername,
   instagramUrl: business.instagramUrl,
   whatsappUrl: business.whatsappUrl,
