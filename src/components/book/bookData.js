@@ -1,14 +1,14 @@
 export const BOOK_SHEETS = 15
 
 export const ROSE_PAGES = [
-  { title: 'FREEDOM', image: '/bookimage/1.webp', details: 'A classic deep-red Freedom rose with long stems and a clean, commanding presence.' },
-  { title: 'CANDLELIGHT ROSE', image: '/bookimage/2.webp', details: 'A soft ivory-cream Candlelight rose with a warm, candlelit glow and elegant form.' },
+  { title: 'FREEDOM', image: '/flowerimages/Freedom.jpg', details: 'A classic deep-red Freedom rose with long stems and a clean, commanding presence.' },
+  { title: 'CANDLELIGHT ROSE', image: '/flowerimages/CandlelightRose.jpeg', details: 'A soft ivory-cream Candlelight rose with a warm, candlelit glow and elegant form.' },
   { title: 'QUICKSAND ROSE', image: '/bookimage/3.webp', details: 'A muted beige-nude Quicksand rose prized for its modern, understated neutrality.' },
   { title: 'ORANGE CRUSH', image: '/bookimage/4.webp', details: 'A vivid orange Crush rose with energetic colour and a bright, tropical spirit.' },
   { title: 'BICOLOR SILANTOI', image: '/bookimage/5.webp', details: 'A two-tone Silantoi rose blending pink and cream for striking contrast on every bloom.' },
   { title: 'COOL WATER ROSE', image: '/bookimage/6.webp', details: 'A cool lavender-lilac Cool Water rose with a calm, fresh and softly romantic tone.' },
-  { title: 'AMNESIA ROSE', image: '/bookimage/7.webp', details: 'A dusty mauve Amnesia rose with antique colouring and a gently nostalgic character.' },
-  { title: 'CIRCUS ROSE', image: '/bookimage/8.webp', details: 'A playful Circus rose with lively, multi-toned petals and a bold, festive personality.' },
+  { title: 'AMNESIA ROSE', image: '/flowerimages/AmnesiaRose.jpeg', details: 'A dusty mauve Amnesia rose with antique colouring and a gently nostalgic character.' },
+  { title: 'CIRCUS ROSE', image: '/flowerimages/CircusRose.jpeg', details: 'A playful Circus rose with lively, multi-toned petals and a bold, festive personality.' },
   { title: 'BURNING SKY', image: '/bookimage/9.webp', details: 'A fiery orange-red Burning Sky rose evoking sunset warmth and dramatic depth.' },
   { title: 'PINK X-PRESSION', image: '/bookimage/10.webp', details: 'An expressive bright-pink X-Pression rose with confident colour and strong visual impact.' },
   { title: 'TIFFANY', image: '/bookimage/11.webp', details: 'A refined peach-pink Tiffany rose with a feminine, timeless and softly glamorous look.' },
@@ -36,39 +36,34 @@ export const FRUIT_PAGES = [
   { title: 'Strawberry', image: '/fruitimages/Strawberry.jpeg', details: 'Fresh berries with vibrant colour and delicate sweetness.' },
 ].map((page, index) => ({ ...page, id: `fruit-${index + 1}`, category: 'Fruits' }))
 
-const BOUQUET_BOOK_DEFAULT_IMAGE = '/about/BouquetsBook.png'
-
 export const BOUQUET_PAGES = [
-  { title: 'Korean-Style Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Soft stems and clean wrapping in a modern, contemporary Korean floral style.' },
-  { title: 'Luxury Rose Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Refined roses arranged for an upscale, memorable gift.' },
-  { title: 'Mixed Flower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'A fresh, balanced arrangement of elegant seasonal blooms.' },
-  { title: 'Tulip Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Graceful tulips with sculptural lines and cheerful seasonal colour.' },
-  { title: 'Lily Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Stately lilies chosen for fragrance, presence and timeless elegance.' },
-  { title: 'Sunflower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Bright sunflowers that bring warmth, optimism and joyful energy.' },
-  { title: 'Hat Box Arrangement', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Chic blooms presented in a premium hat box for lasting style.' },
-  { title: 'Basket Arrangement', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'A woven basket generously filled with fresh flowers for a welcoming gift.' },
-  { title: 'Bridal Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Bridal florals crafted around colour, silhouette and your ceremony.' },
-  { title: 'Premium Imported Flower Bouquet', image: BOUQUET_BOOK_DEFAULT_IMAGE, details: 'Exceptional imported blooms selected for rarity, quality and luxury.' },
+  { title: 'Korean-Style Bouquet', image: '/bouquetimage/KoreanStyleBouquet.jpeg', details: 'Soft stems and clean wrapping in a modern, contemporary Korean floral style.' },
+  { title: 'Luxury Rose Bouquet', image: '/bouquetimage/LuxuryRoseBouquet.jpeg', details: 'Refined roses arranged for an upscale, memorable gift.' },
+  { title: 'Mixed Flower Bouquet', image: '/bouquetimage/MixedFlowerBouquet.jpeg', details: 'A fresh, balanced arrangement of elegant seasonal blooms.' },
+  { title: 'Tulip Bouquet', image: '/bouquetimage/TulipBouquet.jpeg', details: 'Graceful tulips with sculptural lines and cheerful seasonal colour.' },
+  { title: 'Lily Bouquet', image: '/bouquetimage/LilyBouquet.jpeg', details: 'Stately lilies chosen for fragrance, presence and timeless elegance.' },
+  { title: 'Sunflower Bouquet', image: '/bouquetimage/SunflowerBouquet.jpeg', details: 'Bright sunflowers that bring warmth, optimism and joyful energy.' },
+  { title: 'Hat Box Arrangement', image: '/bouquetimage/HatBoxArrangement.jpeg', details: 'Chic blooms presented in a premium hat box for lasting style.' },
+  { title: 'Basket Arrangement', image: '/bouquetimage/BasketArrangement.jpeg', details: 'A woven basket generously filled with fresh flowers for a welcoming gift.' },
+  { title: 'Bridal Bouquet', image: '/bouquetimage/BridalBouquet.jpeg', details: 'Bridal florals crafted around colour, silhouette and your ceremony.' },
 ].map((page, index) => ({ ...page, id: `bouquet-${index + 1}`, category: 'Bouquets' }))
 
-const FLOWER_BOOK_DEFAULT_IMAGE = '/about/FlowerBook.png'
-
 const EXTENDED_FLOWER_PAGES = [
-  { title: 'Hydrangeas', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Lush hydrangea blooms with generous volume and soft, romantic colour.' },
-  { title: 'Carnations', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Classic carnations valued for lasting form, texture and versatile styling.' },
-  { title: 'Tulips Rose', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Cup-shaped tulip blooms with clean stems and vivid seasonal colour in multiple shades.' },
-  { title: 'Sunflowers', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Bold sunflowers that add warmth, height and cheerful focal points.' },
-  { title: 'Gypsophila', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Airy gypsophila for delicate filler and light, romantic movement.' },
-  { title: 'Amaranthus Red', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Cascading amaranthus in deep red for dramatic texture and vertical interest.' },
-  { title: 'Anemone Mixed', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Mixed anemones with contrasting centres and refined, graphic petals.' },
-  { title: 'Delphinium Blue', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Tall delphinium spires in clear blue for structure and classic elegance.' },
-  { title: 'Solidago', image: FLOWER_BOOK_DEFAULT_IMAGE, details: 'Golden solidago sprays that brighten arrangements with fine, luminous texture.' },
+  { title: 'Hydrangeas', image: '/flowerimages/Hydrangeas.jpeg', details: 'Lush hydrangea blooms with generous volume and soft, romantic colour.' },
+  { title: 'Carnations', image: '/flowerimages/Carnations.jpeg', details: 'Classic carnations valued for lasting form, texture and versatile styling.' },
+  { title: 'Tulips Rose', image: '/flowerimages/Tulips Rose.jpeg', details: 'Cup-shaped tulip blooms with clean stems and vivid seasonal colour in multiple shades.' },
+  { title: 'Sunflowers', image: '/flowerimages/Sunflowers.jpeg', details: 'Bold sunflowers that add warmth, height and cheerful focal points.' },
+  { title: 'Gypsophila', image: '/flowerimages/Gypsophila.jpeg', details: 'Airy gypsophila for delicate filler and light, romantic movement.' },
+  { title: 'Amaranthus Red', image: '/flowerimages/AmaranthusRed.jpeg', details: 'Cascading amaranthus in deep red for dramatic texture and vertical interest.' },
+  { title: 'Anemone Mixed', image: '/flowerimages/AnemoneMixed.jpeg', details: 'Mixed anemones with contrasting centres and refined, graphic petals.' },
+  { title: 'Delphinium Blue', image: '/flowerimages/DelphiniumBlue.jpeg', details: 'Tall delphinium spires in clear blue for structure and classic elegance.' },
+  { title: 'Solidago', image: '/flowerimages/Solidago.jpeg', details: 'Golden solidago sprays that brighten arrangements with fine, luminous texture.' },
 ]
 
 const ROSE_FLOWER_PAGES = ROSE_PAGES.map((page, index) => ({
   ...page,
   id: `flower-${index + 1}`,
-  photo: rosePhoto(index),
+  photo: page.image.startsWith('/flowerimages/') ? page.image : rosePhoto(index),
   category: 'Flowers',
 }))
 
