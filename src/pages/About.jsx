@@ -74,7 +74,7 @@ const services = [
   { title: 'Flower Growing & Sourcing', description: 'Premium flowers grown and sourced with attention to quality and freshness.', route: '/flower-bouquets-qatar', image: '/about/07-flower-growing.jpg', alt: 'Flower growing and sourcing greenhouse setting' },
   { title: 'Flower Export & Supply', description: 'Flower supply connections for international buyers and business customers.', route: '/wholesale-flowers-qatar', image: '/about/08-flower-export.jpg', alt: 'Prepared flowers arranged for export and supply' },
   { title: 'Fresh Fruit Supply', description: 'Fresh fruit supply enquiries for retail and business requirements.', route: '/fresh-fruits-qatar', image: '/about/09-fresh-fruits.jpg', alt: 'Fresh premium fruit prepared for supply' },
-  { title: 'Wholesale Supply', description: 'Wholesale solutions for retailers, wholesalers and organisations.', route: '/wholesale-flowers-qatar', image: '/about/08-flower-export.jpg', alt: 'Flowers prepared for wholesale supply' },
+  { title: 'Wholesale Supply', description: 'Wholesale solutions for retailers, wholesalers and organisations.', route: '/wholesale-flowers-qatar', image: '/about/WholesaleSupply.jpeg', alt: 'Flowers prepared for wholesale supply' },
   { title: 'Retail Flower & Fruit Sales', description: 'Retail-oriented flower and fruit experiences for individual customers.', route: '/flower-bouquets-qatar', image: '/about/10-business-partnerships.jpg', alt: 'Premium floral and fruit retail presentation' },
   { title: 'Business-to-Business Partnerships', description: 'Collaborative supply relationships for businesses and international partners.', route: '/contact', image: '/about/B2Bpartners.jpeg', alt: 'Professional floral and fruit business partnership presentation' },
 ]
