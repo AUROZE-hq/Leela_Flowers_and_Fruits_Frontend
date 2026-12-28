@@ -121,7 +121,7 @@ function About() {
           </div>
           <div className="about-who-grid">
             <div className="about-who-copy">
-              <p>{t('Leela Flowers and Fruits is an Ecuador-based flower and fruit business located in Cayambe, a region internationally recognized for its exceptional flower-growing conditions.')}</p>
+              <p>{t('Leela Flowers and Fruits is an Ecuador-based business located in Cayambe, specializing in premium floral products and fresh produce. We are in a region internationally recognized for its exceptional flower-growing conditions.')}</p>
               <p>{t('We specialize in growing, sourcing, exporting, and supplying high-quality fresh flowers and fruits to meet the needs of customers across different markets.')}</p>
               <p>{t('With a strong commitment to quality, freshness, and reliability, we serve as a trusted partner for international buyers, wholesalers, and business customers.')}</p>
               <p>{t('Expanding our reach into Qatar, we are developing our retail and wholesale supply services to bring premium flowers and fresh products closer to local customers and businesses.')}</p>
