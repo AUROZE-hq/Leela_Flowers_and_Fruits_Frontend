@@ -18,6 +18,7 @@ export const siteConfig = {
   wholesaleImagePath: '/images/Leela-Flowers-Fruits-Doha.png',
   instagramUsername: business.instagramUsername,
   instagramUrl: business.instagramUrl,
+  facebookUrl: business.facebookUrl,
   whatsappUrl: business.whatsappUrl,
   whatsappNumber: business.whatsappNumber,
   secondaryPhoneNumber: business.secondaryPhoneNumber,

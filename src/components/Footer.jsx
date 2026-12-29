@@ -44,6 +44,14 @@ function InstagramIcon() {
   )
 }
 
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.9c0-.9.3-1.6 1.7-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.7V22h3.3z" />
+    </svg>
+  )
+}
+
 /** A column of links. On phones its heading becomes a button that folds the list. */
 function FooterLinks({ id, title, links, className = '' }) {
   const { language, copy } = useLanguage()
@@ -94,9 +102,14 @@ function Footer() {
           <img src={siteConfig.logoPath} alt="" width={logoSize.width} height={logoSize.height} loading="lazy" />
           <strong>{t(siteConfig.businessName)}</strong>
           <p>{copy.footer.tagline}</p>
-          <a className="footer-instagram" href={siteConfig.instagramUrl} target="_blank" rel="noreferrer" aria-label={`${copy.header.instagram}: @${siteConfig.instagramUsername}`} onClick={() => trackEvent('instagram_click')}>
-            <InstagramIcon /><Ltr>@{siteConfig.instagramUsername}</Ltr>
-          </a>
+          <div className="footer-social">
+            <a href={siteConfig.instagramUrl} target="_blank" rel="noreferrer" aria-label={`${copy.header.instagram}: @${siteConfig.instagramUsername}`} onClick={() => trackEvent('instagram_click')}>
+              <InstagramIcon />{copy.header.instagram}
+            </a>
+            <a href={siteConfig.facebookUrl} target="_blank" rel="noreferrer" aria-label={copy.header.facebook} onClick={() => trackEvent('facebook_click')}>
+              <FacebookIcon />{copy.header.facebook}
+            </a>
+          </div>
         </div>
 
         <FooterLinks id="footer-pages" title={copy.footer.quickLinks} links={pageLinks} />

@@ -150,7 +150,7 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl, language) {
           '@type': 'ImageObject',
           url: absoluteUrl(siteUrl, business.logoPath),
         },
-        sameAs: [business.instagramUrl],
+        sameAs: [business.instagramUrl, business.facebookUrl].filter(Boolean),
       },
       {
         '@type': 'Florist',
@@ -162,7 +162,7 @@ function createStructuredData(siteUrl, page, canonicalUrl, imageUrl, language) {
         logo: absoluteUrl(siteUrl, business.logoPath),
         email: business.emailAddress,
         telephone: business.whatsappNumber,
-        sameAs: [business.instagramUrl],
+        sameAs: [business.instagramUrl, business.facebookUrl].filter(Boolean),
         parentOrganization: { '@id': organizationId },
       },
       {
