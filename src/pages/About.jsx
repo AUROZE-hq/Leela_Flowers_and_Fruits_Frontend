@@ -25,13 +25,11 @@ const benefitIcons = [Sparkles, ShieldCheck, Truck, PackageCheck, ShoppingBag, H
 
 const aboutImageFallbacks = {
   '/about/01-about-hero.jpg': '/about/Ecuadorian%20Flower%20Farm%20Beneath%20Snowy%20Peaks.png',
-  '/about/03-our-story.jpg': '/about/Ecuadorian%20Flower%20Farm%20Beneath%20Snowy%20Peaks.png',
   '/about/04-passion-flowers.jpg': '/about/Luxurious%20Mixed%20Bouquet%20with%20Sunflowers.png',
   '/about/05-rose-detail.jpg': '/about/Dew-Kissed%20Red%20Rose%20Bouquet.png',
   '/about/06-quality-handling.jpg': '/about/Industrial%20Rose%20Packing%20Line.png',
   '/about/07-flower-growing.jpg': '/about/Rows%20of%20Roses%20in%20a%20Sunlit%20Greenhouse.png',
   '/about/08-flower-export.jpg': '/about/Rose%20Packing%20in%20Bloom.png',
-  '/about/09-fresh-fruits.jpg': '/about/Vibrant%20Fresh%20Fruit%20Market%20Display.png',
   '/about/10-business-partnerships.jpg': '/about/Luxury%20Florist%20and%20Fruit%20Boutique.png',
 }
 
@@ -72,7 +70,7 @@ const benefits = [
 const services = [
   { title: 'Flower Growing & Sourcing', description: 'Premium flowers grown and sourced with attention to quality and freshness.', route: '/flower-bouquets-qatar', image: '/about/07-flower-growing.jpg', alt: 'Flower growing and sourcing greenhouse setting' },
   { title: 'Flower Export & Supply', description: 'Flower supply connections for international buyers and business customers.', route: '/wholesale-flowers-qatar', image: '/about/08-flower-export.jpg', alt: 'Prepared flowers arranged for export and supply' },
-  { title: 'Fresh Fruit Supply', description: 'Fresh fruit supply enquiries for retail and business requirements.', route: '/fresh-fruits-qatar', image: '/about/09-fresh-fruits.jpg', alt: 'Fresh premium fruit prepared for supply' },
+  { title: 'Fresh Fruit Supply', description: 'Fresh fruit supply enquiries for retail and business requirements.', route: '/fresh-fruits-qatar', image: '/about/FreshFruitSuply.jpeg', alt: 'Fresh premium fruit prepared for supply' },
   { title: 'Wholesale Supply', description: 'Wholesale solutions for retailers, wholesalers and organisations.', route: '/wholesale-flowers-qatar', image: '/about/WholesaleSupply.jpeg', alt: 'Flowers prepared for wholesale supply' },
   { title: 'Retail Flower & Fruit Sales', description: 'Retail-oriented flower and fruit experiences for individual customers.', route: '/flower-bouquets-qatar', image: '/about/10-business-partnerships.jpg', alt: 'Premium floral and fruit retail presentation' },
   { title: 'Business-to-Business Partnerships', description: 'Collaborative supply relationships for businesses and international partners.', route: '/contact', image: '/about/B2Bpartners.jpeg', alt: 'Professional floral and fruit business partnership presentation' },
@@ -138,7 +136,7 @@ function About() {
             <h2>{t('Our Story')}</h2>
           </div>
           <figure className="about-story-image">
-            <AboutImage src="/about/03-our-story.jpg" alt={t('Cayambe Ecuador floral-growing landscape illustrating Leela\'s story')} width="1600" height="900" />
+            <AboutImage src="/about/ShopImage.png" alt={t('Cayambe Ecuador floral-growing landscape illustrating Leela\'s story')} width="1024" height="842" />
           </figure>
           <div className="about-story-grid">
             <div className="about-story-copy">
