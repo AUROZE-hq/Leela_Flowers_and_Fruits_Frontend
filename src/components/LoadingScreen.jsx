@@ -15,6 +15,12 @@ const LOGO_PATH = '/images/leela-logo.jpeg'
 const BOUQUET_PATH = '/loading/bouquet.webp'
 const LOADING_ASSETS = [LOGO_PATH, BOUQUET_PATH]
 
+// The whole screen aims to last five and a half seconds, including its closing fade.
+const SCREEN_SECONDS = 5.5
+const CLOSING_SECONDS = 0.45
+const LONGEST_ANIMATION = 5.05
+const SHORTEST_ANIMATION = 3
+
 function LoadingScreen({ onComplete }) {
   const { copy, t } = useLanguage()
   const [assets, setAssets] = useState(null)
@@ -60,14 +66,17 @@ function LoadingScreen({ onComplete }) {
 
     let cancelled = false
     let exitTimer
+    // Time already spent opening the page counts towards that total.
+    const remaining = SCREEN_SECONDS - CLOSING_SECONDS - performance.now() / 1000
+    const bouquetSeconds = Math.min(LONGEST_ANIMATION, Math.max(SHORTEST_ANIMATION, remaining))
     const timeline = animate(progress, [0, 100], {
-      duration: shouldReduceMotion || !assets[BOUQUET_PATH] ? 1.2 : 7,
+      duration: shouldReduceMotion || !assets[BOUQUET_PATH] ? 1.2 : bouquetSeconds,
       ease: 'linear',
     })
 
     timeline.then(() => {
       if (!cancelled) {
-        exitTimer = window.setTimeout(onComplete, shouldReduceMotion ? 100 : 500)
+        exitTimer = window.setTimeout(onComplete, shouldReduceMotion ? 100 : 200)
       }
     })
 
@@ -82,7 +91,7 @@ function LoadingScreen({ onComplete }) {
     <motion.div
       className="loading-screen"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: shouldReduceMotion ? 0.1 : 0.45, ease: 'easeInOut' } }}
+      exit={{ opacity: 0, transition: { duration: shouldReduceMotion ? 0.1 : 0.25, ease: 'easeInOut' } }}
       aria-label={copy.loading.ariaLabel}
     >
       <BouquetScene

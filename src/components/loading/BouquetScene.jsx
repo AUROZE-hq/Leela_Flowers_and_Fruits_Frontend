@@ -81,24 +81,29 @@ function createFlap(sheet, name, angle, resolution) {
   const size = [Math.max(...along) - box[0], Math.max(...across) - box[1]]
 
   const front = createCanvas(size[0] * resolution, size[1] * resolution)
-  const context = front.getContext('2d', { willReadFrequently: true })
+  const context = front.getContext('2d')
   context.scale(resolution, resolution)
   context.translate(-box[0], -box[1])
   context.rotate(-angle)
   context.drawImage(sheet, sx, sy, sw, sh, x, y, w, h)
 
   // Trim the travel to where there is paper, so the roll starts at its edge.
-  const { data } = context.getImageData(0, 0, front.width, front.height)
-  let first = front.width
+  // A thumbnail is enough to find it, and far quicker to read back.
+  const shrink = 6
+  const probe = createCanvas(front.width / shrink, front.height / shrink)
+  const reader = probe.getContext('2d', { willReadFrequently: true })
+  reader.drawImage(front, 0, 0, probe.width, probe.height)
+  const { data } = reader.getImageData(0, 0, probe.width, probe.height)
+  let first = probe.width
   let last = 0
-  for (let row = 0; row < front.height; row += 3) {
-    for (let column = 0; column < front.width; column += 2) {
-      if (data[(row * front.width + column) * 4 + 3] > 40) {
-        first = Math.min(first, column)
-        last = Math.max(last, column)
-      }
+  for (let pixel = 0; pixel < probe.width * probe.height; pixel += 1) {
+    if (data[pixel * 4 + 3] > 40) {
+      first = Math.min(first, pixel % probe.width)
+      last = Math.max(last, pixel % probe.width)
     }
   }
+  first = Math.max(0, first - 1) * shrink
+  last = Math.min(front.width, (last + 2) * shrink)
 
   const back = createCanvas(front.width, front.height)
   const reverse = back.getContext('2d')
@@ -108,7 +113,7 @@ function createFlap(sheet, name, angle, resolution) {
   reverse.fillRect(0, 0, back.width, back.height)
 
   return {
-    front, back, angle, box, resolution, first, last: last + 2,
+    front, back, angle, box, resolution, first, last,
     stage: createCanvas(front.width * 2, front.height),
   }
 }
