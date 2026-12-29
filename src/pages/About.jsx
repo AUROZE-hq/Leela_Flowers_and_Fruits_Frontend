@@ -28,7 +28,6 @@ const aboutImageFallbacks = {
   '/about/04-passion-flowers.jpg': '/about/Luxurious%20Mixed%20Bouquet%20with%20Sunflowers.png',
   '/about/05-rose-detail.jpg': '/about/Dew-Kissed%20Red%20Rose%20Bouquet.png',
   '/about/06-quality-handling.jpg': '/about/Industrial%20Rose%20Packing%20Line.png',
-  '/about/07-flower-growing.jpg': '/about/Rows%20of%20Roses%20in%20a%20Sunlit%20Greenhouse.png',
   '/about/08-flower-export.jpg': '/about/Rose%20Packing%20in%20Bloom.png',
   '/about/10-business-partnerships.jpg': '/about/Luxury%20Florist%20and%20Fruit%20Boutique.png',
 }
@@ -68,7 +67,7 @@ const benefits = [
 ]
 
 const services = [
-  { title: 'Flower Growing & Sourcing', description: 'Premium flowers grown and sourced with attention to quality and freshness.', route: '/flower-bouquets-qatar', image: '/about/07-flower-growing.jpg', alt: 'Flower growing and sourcing greenhouse setting' },
+  { title: 'Flower Growing & Sourcing', description: 'Premium flowers grown and sourced with attention to quality and freshness.', route: '/flower-bouquets-qatar', image: '/about/FlowerGrowingSourcing.jpeg', alt: 'Flower growing and sourcing greenhouse setting' },
   { title: 'Flower Export & Supply', description: 'Flower supply connections for international buyers and business customers.', route: '/wholesale-flowers-qatar', image: '/about/08-flower-export.jpg', alt: 'Prepared flowers arranged for export and supply' },
   { title: 'Fresh Fruit Supply', description: 'Fresh fruit supply enquiries for retail and business requirements.', route: '/fresh-fruits-qatar', image: '/about/FreshFruitSuply.jpeg', alt: 'Fresh premium fruit prepared for supply' },
   { title: 'Wholesale Supply', description: 'Wholesale solutions for retailers, wholesalers and organisations.', route: '/wholesale-flowers-qatar', image: '/about/WholesaleSupply.jpeg', alt: 'Flowers prepared for wholesale supply' },
