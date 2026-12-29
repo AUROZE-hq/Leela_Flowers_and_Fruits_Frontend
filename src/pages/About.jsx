@@ -25,7 +25,6 @@ const benefitIcons = [Sparkles, ShieldCheck, Truck, PackageCheck, ShoppingBag, H
 
 const aboutImageFallbacks = {
   '/about/01-about-hero.jpg': '/about/Ecuadorian%20Flower%20Farm%20Beneath%20Snowy%20Peaks.png',
-  '/about/02-who-we-are.jpg': '/about/Ecuadorian%20Highlands%20Rose%20Farms%20and%20Snowy%20Peaks.png',
   '/about/03-our-story.jpg': '/about/Ecuadorian%20Flower%20Farm%20Beneath%20Snowy%20Peaks.png',
   '/about/04-passion-flowers.jpg': '/about/Luxurious%20Mixed%20Bouquet%20with%20Sunflowers.png',
   '/about/05-rose-detail.jpg': '/about/Dew-Kissed%20Red%20Rose%20Bouquet.png',
@@ -128,7 +127,7 @@ function About() {
               <p>{t('At Leela Flowers and Fruits, we combine agricultural expertise, product quality, and customer-focused service to create sustainable business relationships and deliver value from farm to market.')}</p>
             </div>
             <figure className="about-who-image">
-              <AboutImage src="/about/02-who-we-are.jpg" alt={t('Flower-growing environment representing Leela\'s Ecuadorian agricultural expertise')} width="1000" height="1250" />
+              <AboutImage src="/about/FarmWalk.jpeg" alt={t('Flower-growing environment representing Leela\'s Ecuadorian agricultural expertise')} width="1344" height="756" />
             </figure>
           </div>
         </section>
