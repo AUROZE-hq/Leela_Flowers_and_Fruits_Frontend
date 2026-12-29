@@ -21,7 +21,7 @@ export function links() {
   return [
     { rel: 'icon', type: 'image/jpeg', href: '/images/leela-logo.jpeg' },
     { rel: 'preload', as: 'image', href: '/images/leela-logo.jpeg' },
-    { rel: 'preload', as: 'image', href: '/images/loading-pencil-background.webp', fetchPriority: 'high' },
+    { rel: 'preload', as: 'image', href: '/loading/bouquet.webp', fetchPriority: 'high' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
     { rel: 'preload', as: 'style', href: fontStylesheet },

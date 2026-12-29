@@ -1,5 +1,6 @@
-import { Camera, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { Link } from 'react-router'
+import { ChevronDown, Mail, MapPin, Phone } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { siteConfig } from '../config/siteConfig'
 import { getLocalizedPath } from '../i18n/localeRouting'
 import useLanguage from '../i18n/useLanguage'
@@ -8,96 +9,125 @@ import Ltr from './Ltr'
 import './Footer.css'
 
 const copyrightYear = new Date().getFullYear()
+const logoSize = siteConfig.imageDimensions[siteConfig.logoPath]
+const phoneUrl = siteConfig.secondaryPhoneNumber && `tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Doha%2C%20Qatar'
 
-function FooterContact({ Icon, label, value, href, eventName }) {
-  const content = (
-    <>
-      <Icon aria-hidden="true" />
-      <span><small>{label}</small>{href ? <Ltr>{value}</Ltr> : value}</span>
-    </>
+const pageLinks = [['/', 'home'], ['/about', 'about'], ['/contact', 'contact']]
+const serviceLinks = [
+  ['/flower-delivery-doha', 'flowerDelivery'],
+  ['/flower-bouquets-qatar', 'flowerBouquets'],
+  ['/home-flower-decoration', 'homeDecoration'],
+  ['/wedding-event-flower-decoration', 'weddingEventDecoration'],
+  ['/hotel-corporate-flower-decoration', 'hotelDecoration'],
+  ['/institutional-flower-decoration-qatar', 'institutionalDecoration'],
+  ['/wholesale-flowers-qatar', 'wholesaleFlowers'],
+  ['/fresh-fruits-qatar', 'freshFruits'],
+  ['/wholesale-fruits-qatar', 'wholesaleFruits'],
+]
+
+function WhatsappIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
   )
+}
 
-  if (!href) return <div className="footer-link-pending">{content}</div>
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.3" />
+      <path d="M17.4 6.6h.01" />
+    </svg>
+  )
+}
 
-  const isExternal = href.startsWith('http')
+/** A column of links. On phones its heading becomes a button that folds the list. */
+function FooterLinks({ id, title, links, className = '' }) {
+  const { language, copy } = useLanguage()
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <a href={href} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noreferrer' : undefined} onClick={() => trackEvent(eventName)}>
-      {content}
-    </a>
+    <nav className={`footer-group ${className}`} aria-label={title}>
+      <h2 className="footer-title">
+        <span>{title}</span>
+        <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(open => !open)}>
+          {title}<ChevronDown aria-hidden="true" />
+        </button>
+      </h2>
+      <ul id={id} className={isOpen ? 'is-open' : undefined}>
+        {links.map(([path, key]) => (
+          <li key={path}><Link to={getLocalizedPath(path, language)}>{copy.navigation[key]}</Link></li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
 function Footer() {
+  const { pathname } = useLocation()
   const { language, copy, t } = useLanguage()
-  const localizedPath = path => getLocalizedPath(path, language)
 
   return (
     <footer className="site-footer">
+      <div className="footer-order">
+        <div>
+          <h2>{copy.footer.orderTitle}</h2>
+          <p>{copy.footer.orderText}</p>
+        </div>
+        <div className="footer-order-actions">
+          <a className="footer-button footer-button-gold" href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_click')}>
+            <WhatsappIcon />{t('WhatsApp Us')}
+          </a>
+          {phoneUrl && (
+            <a className="footer-button" href={phoneUrl} onClick={() => trackEvent('phone_click')}>
+              <Phone aria-hidden="true" />{copy.footer.call}
+            </a>
+          )}
+        </div>
+      </div>
+
       <div className="footer-inner">
         <div className="footer-brand">
-          <img
-            src={siteConfig.logoPath}
-            alt=""
-            width={siteConfig.imageDimensions[siteConfig.logoPath].width}
-            height={siteConfig.imageDimensions[siteConfig.logoPath].height}
-            loading="lazy"
-          />
-          <span className="footer-name">{t(siteConfig.businessName)}</span>
-          <span className="footer-tagline">{copy.footer.brandLabel}</span>
+          <img src={siteConfig.logoPath} alt="" width={logoSize.width} height={logoSize.height} loading="lazy" />
+          <strong>{t(siteConfig.businessName)}</strong>
           <p>{copy.footer.tagline}</p>
+          <a className="footer-instagram" href={siteConfig.instagramUrl} target="_blank" rel="noreferrer" aria-label={`${copy.header.instagram}: @${siteConfig.instagramUsername}`} onClick={() => trackEvent('instagram_click')}>
+            <InstagramIcon /><Ltr>@{siteConfig.instagramUsername}</Ltr>
+          </a>
         </div>
 
-        <address className="footer-details">
-          <h2>{copy.footer.location}</h2>
-          <div>
-            <MapPin aria-hidden="true" />
-            <span><small>{copy.footer.location}</small>{copy.footer.locationValue}</span>
-          </div>
-          <div>
-            <Clock aria-hidden="true" />
-            <span><small>{copy.footer.hours}</small>{copy.footer.hoursPending}</span>
-          </div>
-        </address>
+        <FooterLinks id="footer-pages" title={copy.footer.quickLinks} links={pageLinks} />
+        <FooterLinks id="footer-services" title={t('Our Services')} links={serviceLinks} className="footer-services" />
 
-        <nav className="footer-links" aria-label={copy.footer.connect}>
-          <h2>{copy.footer.connect}</h2>
-          <FooterContact Icon={Camera} label={copy.header.instagram} value={siteConfig.instagramUsername ? `@${siteConfig.instagramUsername}` : copy.footer.pending} href={siteConfig.instagramUrl} eventName="instagram_click" />
-          <FooterContact Icon={MessageCircle} label={copy.header.whatsapp} value={siteConfig.whatsappNumber || copy.footer.pending} href={siteConfig.whatsappUrl} eventName="whatsapp_click" />
-          {siteConfig.secondaryPhoneNumber && (
-            <FooterContact
-              Icon={Phone}
-              label={copy.footer.phone}
-              value={siteConfig.secondaryPhoneNumber}
-              href={`tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`}
-              eventName="phone_click"
-            />
-          )}
-          <FooterContact Icon={Mail} label={copy.header.email} value={siteConfig.emailAddress || copy.footer.pending} href={siteConfig.emailAddress ? `mailto:${siteConfig.emailAddress}` : ''} eventName="email_click" />
-          {analyticsConfigured && (
-            <button className="footer-privacy-button" type="button" onClick={openAnalyticsSettings}>
-              {copy.privacy.manage}
-            </button>
-          )}
-        </nav>
-        <nav className="footer-page-links" aria-label={copy.navigation.primary}>
-          <h2>{copy.navigation.pages}</h2>
-          <Link to={localizedPath('/')}>{copy.navigation.home}</Link>
-          <Link to={localizedPath('/about')}>{copy.navigation.about}</Link>
-          <Link to={localizedPath('/contact')}>{copy.navigation.contact}</Link>
-          <Link to={localizedPath('/flower-delivery-doha')}>{copy.navigation.flowerDelivery}</Link>
-          <Link to={localizedPath('/flower-bouquets-qatar')}>{copy.navigation.flowerBouquets}</Link>
-          <Link to={localizedPath('/home-flower-decoration')}>{copy.navigation.homeDecoration}</Link>
-          <Link to={localizedPath('/wholesale-flowers-qatar')}>{copy.navigation.wholesaleFlowers}</Link>
-          <Link to={localizedPath('/fresh-fruits-qatar')}>{copy.navigation.freshFruits}</Link>
-          <Link to={localizedPath('/hotel-corporate-flower-decoration')}>{copy.navigation.hotelDecoration}</Link>
-          <Link to={localizedPath('/wedding-event-flower-decoration')}>{copy.navigation.weddingEventDecoration}</Link>
-          <Link to={localizedPath('/institutional-flower-decoration-qatar')}>{copy.navigation.institutionalDecoration}</Link>
-          <Link to={localizedPath('/wholesale-fruits-qatar')}>{copy.navigation.wholesaleFruits}</Link>
-        </nav>
+        <address className="footer-group">
+          <h2 className="footer-title">{t('Contact Us')}</h2>
+          <ul>
+            <li><a href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer" aria-label={`${copy.header.whatsapp}: ${siteConfig.whatsappNumber}`} onClick={() => trackEvent('whatsapp_click')}><WhatsappIcon /><Ltr>{siteConfig.whatsappNumber}</Ltr></a></li>
+            {phoneUrl && (
+              <li><a href={phoneUrl} aria-label={`${copy.footer.phone}: ${siteConfig.secondaryPhoneNumber}`} onClick={() => trackEvent('phone_click')}><Phone aria-hidden="true" /><Ltr>{siteConfig.secondaryPhoneNumber}</Ltr></a></li>
+            )}
+            <li><a href={`mailto:${siteConfig.emailAddress}`} onClick={() => trackEvent('email_click')}><Mail aria-hidden="true" /><Ltr>{siteConfig.emailAddress}</Ltr></a></li>
+            <li><a href={mapUrl} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />{copy.footer.locationValue}</a></li>
+          </ul>
+        </address>
       </div>
-      <div className="footer-copyright">
-        © {copyrightYear} {t(siteConfig.businessName)}. {copy.footer.copyright}
+
+      <div className="footer-scene" aria-hidden="true">
+        <img className="footer-roses" src="/footer/roses.webp" alt="" width="760" height="430" loading="lazy" />
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {copyrightYear} {t(siteConfig.businessName)}. {copy.footer.copyright}</span>
+        <div>
+          {analyticsConfigured && <button type="button" onClick={openAnalyticsSettings}>{copy.privacy.manage}</button>}
+          <nav className="footer-languages" aria-label={copy.header.language}>
+            <Link to={getLocalizedPath(pathname, 'en')} lang="en" hrefLang="en" aria-current={language === 'en' ? 'true' : undefined}>English</Link>
+            <Link to={getLocalizedPath(pathname, 'ar')} lang="ar" hrefLang="ar" aria-current={language === 'ar' ? 'true' : undefined}>العربية</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   )

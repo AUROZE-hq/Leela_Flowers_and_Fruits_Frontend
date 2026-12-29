@@ -1,40 +1,73 @@
 import {
-  CalendarDays,
-  Mail,
-  MapPin,
-  MessageCircle,
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Cherry,
+  CircleCheck,
+  ConciergeBell,
+  Flower2,
+  Gem,
+  Handshake,
+  House,
+  Leaf,
   Minus,
+  Package,
   Phone,
   Plus,
   Send,
-  Sprout,
+  Truck,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
-import { siteConfig } from '../config/siteConfig'
-import { getLocaleRoute, getLocalizedPath } from '../i18n/localeRouting'
-import { submitEnquiry } from '../services/enquiryService'
-import { createPageMeta } from '../seo/seoMetadata'
-import useLanguage from '../i18n/useLanguage'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
 import Ltr from '../components/Ltr'
-import PageLayout from './PageLayout'
+import { siteConfig } from '../config/siteConfig'
+import { getLocalizedPath } from '../i18n/localeRouting'
+import useLanguage from '../i18n/useLanguage'
+import { createPageMeta } from '../seo/seoMetadata'
+import { submitEnquiry } from '../services/enquiryService'
+import { createContactText } from './contactArabic'
 import './ContactLuxury.css'
 
 export function meta() {
   return createPageMeta('/contact')
 }
 
-const serviceOptions = [
-  'Flower Bouquets',
-  'Fresh Fruits',
-  'Home Flower Decoration',
-  'Wedding & Event Decoration',
-  'Hotel & Corporate Decoration',
-  'Wholesale Flowers',
-  'Wholesale Fruits',
-  'Other Enquiries',
+// Script and italic lettering for the accent words. Loaded on this page only.
+export function links() {
+  return [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,500;1,600&display=swap' }]
+}
+
+const heroPoints = [
+  { Icon: Truck, text: 'Flower Delivery in Doha' },
+  { Icon: BadgeCheck, text: 'Fresh & Premium Quality' },
+  { Icon: Building2, text: 'For Homes, Hotels & Businesses' },
 ]
+
+const services = [
+  { Icon: Flower2, text: 'Flower Bouquets', href: '/flower-bouquets-qatar', tone: 'rose' },
+  { Icon: Cherry, text: 'Fresh Fruits', href: '/fresh-fruits-qatar', tone: 'fruit' },
+  { Icon: House, text: 'Home Flower Decoration', href: '/home-flower-decoration' },
+  { Icon: Building2, text: 'Hotel & Corporate Decoration', href: '/hotel-corporate-flower-decoration' },
+  { Icon: Package, text: 'Wholesale Flowers & Fruits', href: '/wholesale-flowers-qatar' },
+  { Icon: RingsIcon, text: 'Wedding & Event Decoration', href: '/wedding-event-flower-decoration' },
+]
+
+const needs = ['Custom Bouquets & Arrangements', 'For Homes, Hotels, Companies & Events', 'Flexible Packages']
+
+const strengths = [
+  { Icon: Gem, title: 'Premium Selection', text: 'Handpicked fresh flowers & fruits' },
+  { Icon: Truck, title: 'Delivery Enquiries', text: 'Doha and nearby areas' },
+  { Icon: Handshake, title: 'B2B & B2C Services', text: 'For individuals and businesses' },
+  { Icon: Leaf, title: 'Flexible Options', text: 'Packages for every need' },
+]
+
+const serviceOptions = ['Bouquet', 'Fresh Fruits', 'Decoration', 'Wholesale', 'Event']
+
+// Without a form endpoint, enquiries are handed over to WhatsApp.
+const sendsThroughWhatsapp = !siteConfig.enquiryApiEndpoint
 
 const faqs = [
   {
@@ -61,91 +94,87 @@ const faqs = [
 
 const emptyValues = {
   fullName: '',
-  email: '',
   whatsapp: '',
-  service: '',
+  email: '',
   preferredDate: '',
-  message: '',
+  services: [],
 }
 
 function validate(values, t) {
   const errors = {}
   if (!values.fullName.trim()) errors.fullName = t('Please enter your full name.')
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = t('Enter a valid email address.')
   const digits = values.whatsapp.replace(/\D/g, '')
-  if (!digits || digits.length < 7 || digits.length > 15) errors.whatsapp = t('Enter a valid WhatsApp number.')
-  if (!values.service) errors.service = t('Please choose a service.')
-  if (!values.message.trim()) errors.message = t('Please share a few details about your enquiry.')
+  if (digits.length < 7 || digits.length > 15) errors.whatsapp = t('Enter a valid WhatsApp number.')
+  const email = values.email.trim()
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = t('Enter a valid email address.')
   return errors
+}
+
+/** Today as YYYY-MM-DD in the visitor's own time zone. */
+function today() {
+  const now = new Date()
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+}
+
+function RingsIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="8.5" cy="15" r="5.5" />
+      <circle cx="15.5" cy="15" r="5.5" />
+      <path d="m6.5 6.5 2 2.5 2-2.5L9.5 5h-2zM13.5 6.5l2 2.5 2-2.5-1-1.5h-2z" />
+    </svg>
+  )
+}
+
+function WhatsappIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  )
+}
+
+/** Sets the last words of a heading in the accent style. */
+function AccentHeading({ text, words = 1 }) {
+  const parts = text.split(' ')
+  return <>{parts.slice(0, -words).join(' ')} <em>{parts.slice(-words).join(' ')}</em></>
 }
 
 function Contact() {
   const reduceMotion = useReducedMotion()
-  const { copy, t } = useLanguage()
-  const { pathname } = useLocation()
-  const { language } = getLocaleRoute(pathname)
+  const { copy, language, t: translate } = useLanguage()
+  const t = createContactText(language, translate)
   const formRef = useRef(null)
-  const contactCardsRef = useRef(null)
   const [openFaq, setOpenFaq] = useState(0)
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState(null)
 
+  const chosenServices = values.services.map(service => t(service)).join(language === 'ar' ? '، ' : ', ')
   const whatsappMessage = [
-    t('Hello Leela, I would like to enquire about {item}.', { item: t(values.service || 'your services') }),
+    t('Hello Leela, I would like to enquire about {item}.', { item: chosenServices || t('your services') }),
     '',
-    `${t('Name')}: ${values.fullName}`,
-    `${t('Email')}: ${values.email}`,
-    `${t('WhatsApp')}: ${values.whatsapp}`,
+    `${t('Name')}: ${values.fullName.trim()}`,
+    `${t('WhatsApp')}: ${values.whatsapp.trim()}`,
+    ...(values.email.trim() ? [`${t('Email')}: ${values.email.trim()}`] : []),
     `${t('Preferred date')}: ${values.preferredDate || t('Not specified')}`,
-    `${t('Message')}: ${values.message}`,
   ].join('\n')
   const whatsappFallback = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(whatsappMessage)}`
-
-  useEffect(() => {
-    const section = contactCardsRef.current
-    if (!section) return undefined
-
-    const syncContactCardGrid = () => {
-      const emailLine = section.querySelector('.luxury-contact-card[href^="mailto:"] b')
-      if (!emailLine) return
-
-      if (window.matchMedia('(max-width: 640px)').matches) {
-        section.classList.remove('luxury-contact-cards--compact')
-        return
-      }
-
-      section.classList.remove('luxury-contact-cards--compact')
-      const overflowsInFourUp = emailLine.scrollWidth > emailLine.clientWidth + 1
-      if (overflowsInFourUp) {
-        section.classList.add('luxury-contact-cards--compact')
-      }
-    }
-
-    const scheduleSync = () => {
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(syncContactCardGrid)
-      })
-    }
-
-    scheduleSync()
-    const resizeObserver = new ResizeObserver(scheduleSync)
-    resizeObserver.observe(section)
-    window.addEventListener('resize', scheduleSync)
-    const fontsReady = document.fonts?.ready
-    if (fontsReady) fontsReady.then(scheduleSync)
-
-    return () => {
-      resizeObserver.disconnect()
-      window.removeEventListener('resize', scheduleSync)
-    }
-  }, [])
 
   function updateField(event) {
     const { name, value } = event.target
     setValues(current => ({ ...current, [name]: value }))
     setErrors(current => ({ ...current, [name]: undefined }))
+    setStatus(null)
+  }
+
+  function toggleService(event) {
+    const { value, checked } = event.target
+    setValues(current => ({
+      ...current,
+      services: serviceOptions.filter(option => (option === value ? checked : current.services.includes(option))),
+    }))
     setStatus(null)
   }
 
@@ -159,26 +188,28 @@ function Contact() {
       return
     }
 
+    if (sendsThroughWhatsapp) {
+      window.open(whatsappFallback, '_blank', 'noopener,noreferrer')
+      setStatus({
+        kind: 'fallback',
+        message: t('Your enquiry is ready in WhatsApp. Press send there to reach our team. If WhatsApp did not open, use this link.'),
+      })
+      return
+    }
+
     setIsSubmitting(true)
     setStatus(null)
     try {
-      const result = await submitEnquiry({
+      await submitEnquiry({
         name: values.fullName.trim(),
         email: values.email.trim(),
         whatsapp: values.whatsapp.trim(),
-        service: values.service,
+        service: values.services.join(', '),
         preferredDate: values.preferredDate,
-        message: values.message.trim(),
+        message: '',
       })
-      if (result.status === 'unconfigured') {
-        setStatus({
-          kind: 'fallback',
-          message: t('This website form is not connected to a submission backend yet. Continue securely through WhatsApp and your details will not be represented as submitted.'),
-        })
-      } else {
-        setValues(emptyValues)
-        setStatus({ kind: 'success', message: t('Thank you. Your enquiry has been sent.') })
-      }
+      setValues(emptyValues)
+      setStatus({ kind: 'success', message: t('Thank you. Your enquiry has been sent.') })
     } catch {
       setStatus({ kind: 'error', message: t('We could not submit your enquiry. Please try again or contact us directly on WhatsApp.') })
     } finally {
@@ -190,208 +221,188 @@ function Contact() {
     formRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
   }
 
+  function fieldProps(name) {
+    return {
+      id: `luxury-${name}`,
+      name,
+      value: values[name],
+      onChange: updateField,
+      'aria-invalid': Boolean(errors[name]),
+      'aria-describedby': errors[name] ? `luxury-${name}-error` : undefined,
+    }
+  }
+
+  function fieldError(name) {
+    return errors[name] && <small className="lc-error" id={`luxury-${name}-error`}>{errors[name]}</small>
+  }
+
   return (
-    <PageLayout>
-      <div className="luxury-contact">
-        <section className="luxury-contact-hero">
-          <motion.div
-            className="luxury-contact-hero-copy"
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.7 }}
-          >
-            <h1 className="sr-only">{copy.pages.contact.title}</h1>
-            <p className="luxury-eyebrow">{t('Get in touch')}</p>
-            <h2 className="luxury-contact-hero-title">{t('Let\'s Create Something Beautiful')}</h2>
-            <p className="luxury-hero-description">
-              {t('Whether you need elegant flowers for your home, fresh fruits for your business or beautiful arrangements for a special occasion, our team is here to help.')}
-            </p>
-            <div className="luxury-hero-actions">
-              <button type="button" className="luxury-button luxury-button-primary" onClick={scrollToForm}>{t('Contact Our Team')}</button>
-              <a className="luxury-button luxury-button-outline" href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" /> {t('WhatsApp Us')}
-              </a>
-            </div>
-          </motion.div>
-          <motion.div
-            className="luxury-contact-hero-image"
-            initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.035 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img src="/Flower Bouquets Qatar.png" alt={t('Premium pink and white floral bouquet')} width="1200" height="1500" fetchPriority="high" />
-          </motion.div>
-        </section>
-
-        <section ref={contactCardsRef} className="luxury-contact-cards" aria-label={t('Contact options')}>
-          {[
-            { Icon: MessageCircle, title: 'WhatsApp', text: 'Quick enquiries and instant assistance.', value: siteConfig.whatsappNumber, href: siteConfig.whatsappUrl, external: true },
-            { Icon: Phone, title: 'Phone', text: 'Our second contact line in Doha.', value: siteConfig.secondaryPhoneNumber, href: siteConfig.secondaryPhoneNumber ? `tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}` : '', external: false },
-            { Icon: Mail, title: 'Email', text: 'Business and wholesale enquiries.', value: siteConfig.emailAddress, href: `mailto:${siteConfig.emailAddress}` },
-            { Icon: MapPin, title: 'Location', text: 'Doha, Qatar', value: 'View on Map', translated: true, href: 'https://www.google.com/maps/search/?api=1&query=Doha%2C%20Qatar', external: true },
-          ].filter(card => card.value).map(({ Icon, title, text, value, translated, href, external }, index) => (
-            <motion.a
-              className="luxury-contact-card"
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer' : undefined}
-              key={title}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : index * 0.08 }}
+    <div className="site-shell lc-shell">
+      <Header />
+      <main className="page-main">
+        <section className="lc-hero">
+          <img className="lc-hero-photo" src="/contact/hero.webp" alt={t('Bouquet of red, pink and white roses with a view of the Doha skyline')} width="1536" height="1024" fetchPriority="high" />
+          <div className="lc-wrap">
+            <motion.div
+              className="lc-hero-copy"
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.7 }}
             >
-              <span className="luxury-contact-card-icon"><Icon aria-hidden="true" /></span>
-              <span>
-                <strong>{t(title)}</strong>
-                <small>{t(text)}</small>
-                <b>{translated ? t(value) : <Ltr>{value}</Ltr>}</b>
-              </span>
-            </motion.a>
-          ))}
+              <h1 className="lc-overline">{copy.pages.contact.title}</h1>
+              <h2 className="lc-hero-title"><AccentHeading text={t('Let\'s Create Something Beautiful')} /></h2>
+              <p>{t('Premium flowers, fresh fruits, and elegant decorations for your home, hotel, business, or special occasion in Doha and across Qatar.')}</p>
+              <div className="lc-actions">
+                <a className="lc-button lc-button-green" href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer"><WhatsappIcon />{t('WhatsApp Us')}</a>
+                <button type="button" className="lc-button lc-button-gold" onClick={scrollToForm}>{t('Start an Enquiry')}<ArrowRight aria-hidden="true" /></button>
+              </div>
+              <ul className="lc-hero-points">
+                {heroPoints.map(({ Icon, text }) => <li key={text}><Icon aria-hidden="true" />{t(text)}</li>)}
+              </ul>
+            </motion.div>
+          </div>
+          <svg className="lc-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+            <path className="lc-wave-fill" d="M0 80C120 74 150 34 300 30H1140C1290 30 1330 6 1440 2V91H0Z" />
+            <path className="lc-wave-line" d="M0 80C120 74 150 34 300 30H1140C1290 30 1330 6 1440 2" />
+          </svg>
         </section>
 
-        <motion.section
-          className="luxury-concierge"
-          ref={formRef}
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: reduceMotion ? 0 : 0.65 }}
-        >
-          <aside className="luxury-concierge-panel">
-            <div className="luxury-botanical luxury-botanical-left" aria-hidden="true"><Sprout /></div>
-            <p className="luxury-eyebrow">{t('Your personal')}</p>
-            <h2>{t('Floral Concierge')}</h2>
-            <div className="luxury-gold-divider" />
-            <p>{t('Looking for elegant floral arrangements for your home, hotel, event or business? Our team is ready to assist you.')}</p>
-            <dl>
-              <div><MapPin aria-hidden="true" /><dt>{t('Location')}</dt><dd>{t('Doha, Qatar')}</dd></div>
-              <div><MessageCircle aria-hidden="true" /><dt>{t('WhatsApp')}</dt><dd><Ltr>{siteConfig.whatsappNumber}</Ltr></dd></div>
-              {siteConfig.secondaryPhoneNumber && (
-                <div>
-                  <Phone aria-hidden="true" />
-                  <dt>{t('Phone')}</dt>
-                  <dd>
-                    <a href={`tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`}><Ltr>{siteConfig.secondaryPhoneNumber}</Ltr></a>
-                  </dd>
-                </div>
-              )}
-              <div><Mail aria-hidden="true" /><dt>{t('Email')}</dt><dd><Ltr>{siteConfig.emailAddress}</Ltr></dd></div>
-            </dl>
-            <div className="luxury-botanical luxury-botanical-right" aria-hidden="true"><Sprout /></div>
-          </aside>
-
-          <div className="luxury-enquiry-panel">
-            <h2>{t('Tell Us What You Need')}</h2>
-            <h3 className="luxury-enquiry-kicker">{t('Personal enquiry')}</h3>
-            <p>{t('Share a few details about your requirement and our team will get back to you soon.')}</p>
-            <form className="luxury-enquiry-form" onSubmit={handleSubmit} noValidate>
-              <div className="luxury-form-field luxury-form-full">
-                <label htmlFor="luxury-fullName">{t('Full Name')} <span>*</span></label>
-                <input id="luxury-fullName" name="fullName" autoComplete="name" value={values.fullName} onChange={updateField} required aria-invalid={Boolean(errors.fullName)} />
-                {errors.fullName && <small className="luxury-field-error">{errors.fullName}</small>}
-              </div>
-              <div className="luxury-form-field">
-                <label htmlFor="luxury-email">{t('Email Address')} <span>*</span></label>
-                <input id="luxury-email" name="email" type="email" autoComplete="email" value={values.email} onChange={updateField} required aria-invalid={Boolean(errors.email)} />
-                {errors.email && <small className="luxury-field-error">{errors.email}</small>}
-              </div>
-              <div className="luxury-form-field">
-                <label htmlFor="luxury-whatsapp">{t('WhatsApp Number')} <span>*</span></label>
-                <input id="luxury-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={values.whatsapp} onChange={updateField} required aria-invalid={Boolean(errors.whatsapp)} />
-                {errors.whatsapp && <small className="luxury-field-error">{errors.whatsapp}</small>}
-              </div>
-              <div className="luxury-form-field">
-                <label htmlFor="luxury-service">{t('Service Selection')} <span>*</span></label>
-                <select id="luxury-service" name="service" value={values.service} onChange={updateField} required aria-invalid={Boolean(errors.service)}>
-                  <option value="">{t('Choose a service')}</option>
-                  {serviceOptions.map(option => <option value={option} key={option}>{t(option)}</option>)}
-                </select>
-                {errors.service && <small className="luxury-field-error">{errors.service}</small>}
-              </div>
-              <div className="luxury-form-field">
-                <label htmlFor="luxury-preferredDate">{t('Preferred Date')}</label>
-                <div className="luxury-date-field">
-                  <input id="luxury-preferredDate" name="preferredDate" type="date" value={values.preferredDate} onChange={updateField} />
-                  <CalendarDays aria-hidden="true" />
-                </div>
-              </div>
-              <div className="luxury-form-field luxury-form-full">
-                <label htmlFor="luxury-message">{t('Message')} <span>*</span></label>
-                <textarea id="luxury-message" name="message" rows="5" value={values.message} onChange={updateField} required aria-invalid={Boolean(errors.message)} />
-                {errors.message && <small className="luxury-field-error">{errors.message}</small>}
-              </div>
-              <button className="luxury-submit luxury-form-full" type="submit" disabled={isSubmitting}>
-                {t(isSubmitting ? 'Preparing enquiry…' : 'Send Enquiry')} <Send aria-hidden="true" />
-              </button>
-              {status && (
-                <div className={`luxury-form-status luxury-form-status-${status.kind} luxury-form-full`} role={status.kind === 'error' ? 'alert' : 'status'}>
-                  {status.message}
-                  {status.kind === 'fallback' && <a href={whatsappFallback} target="_blank" rel="noreferrer">{t('Continue in WhatsApp')} <MessageCircle aria-hidden="true" /></a>}
-                </div>
-              )}
-            </form>
-          </div>
-        </motion.section>
-
-        <section className="luxury-faq">
-          <div className="luxury-faq-intro">
-            <p className="luxury-eyebrow">{t('FAQ')}</p>
-            <h2>{t('Frequently Asked Questions')}</h2>
-            <p>{t('Find quick answers to common enquiries about our flowers, fruits and decoration services in Qatar.')}</p>
-            <Sprout className="luxury-faq-plant" aria-hidden="true" />
-          </div>
-          <div className="luxury-faq-list">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index
-              return (
-                <div className={`luxury-faq-item${isOpen ? ' is-open' : ''}`} key={faq.question}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? -1 : index)}>
-                    <span>{t(faq.question)}</span>
-                    {isOpen ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: reduceMotion ? 0 : 0.32 }}
-                      >
-                        <p>{t(faq.answer)}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        <motion.section
-          className="luxury-final-banner"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: reduceMotion ? 0 : 0.7 }}
-        >
-          <img className="luxury-banner-floral" src="/about/Dew-Kissed Red Rose Bouquet.png" alt="" width="800" height="1000" loading="lazy" />
-          <img className="luxury-banner-fruit" src="/Luxurious Fruit and Rose Still Life.png" alt="" width="1600" height="900" loading="lazy" />
-          <div>
-            <h2>{t('Every Beautiful Arrangement Starts With a Conversation.')}</h2>
-            <p>{t('Let\'s discuss your floral, fruit and decoration requirements.')}</p>
-            <button type="button" onClick={scrollToForm}>{t('Contact Our Team')}</button>
-          </div>
-        </motion.section>
-
-        <nav className="luxury-contact-related" aria-label={copy.pages.contact.relatedLinksLabel}>
-          {copy.pages.contact.relatedLinks.map(link => (
-            <Link to={getLocalizedPath(link.href, language)} key={link.href}>{link.label}</Link>
+        <nav className="lc-wrap lc-services" aria-label={copy.pages.contact.relatedLinksLabel}>
+          {services.map(({ Icon, text, href, tone }) => (
+            <Link to={getLocalizedPath(href, language)} className={tone ? `lc-tone-${tone}` : undefined} key={href}>
+              <Icon aria-hidden="true" /><span>{t(text)}</span>
+            </Link>
           ))}
         </nav>
-      </div>
-    </PageLayout>
+
+        <section className="lc-needs">
+          <img className="lc-sprig lc-sprig-start" src="/contact/sprig.svg" alt="" width="220" height="330" loading="lazy" />
+          <img className="lc-sprig lc-sprig-end" src="/contact/sprig.svg" alt="" width="220" height="330" loading="lazy" />
+          <div className="lc-wrap lc-needs-grid">
+            <div className="lc-needs-copy">
+              <h2><AccentHeading text={t('Tell Us What You Need')} words={language === 'ar' ? 1 : 2} /></h2>
+              <p>{t('Share a few details about your requirement and our team will get back to you soon.')}</p>
+              <ul>{needs.map(text => <li key={text}><CircleCheck aria-hidden="true" />{t(text)}</li>)}</ul>
+              <button type="button" className="lc-button lc-button-green" onClick={scrollToForm}>{t('Get a Quick Quote')}<ArrowRight aria-hidden="true" /></button>
+            </div>
+            <img className="lc-needs-photo" src="/contact/shop-flowers.webp" alt={t('Fresh flowers in glass vases on a florist counter')} width="721" height="798" loading="lazy" />
+            <aside className="lc-concierge">
+              <h2><ConciergeBell aria-hidden="true" />{t('Floral Concierge')}</h2>
+              <p>{t('Looking for elegant floral arrangements for your home, hotel, event or business? Our team is ready to assist you.')}</p>
+              {siteConfig.secondaryPhoneNumber && (
+                <a className="lc-button lc-button-gold" href={`tel:+${siteConfig.secondaryPhoneNumber.replace(/\D/g, '')}`}>
+                  <Phone aria-hidden="true" /><span>{t('Call Us:')} <Ltr>{siteConfig.secondaryPhoneNumber}</Ltr></span>
+                </a>
+              )}
+            </aside>
+          </div>
+        </section>
+
+        <section className="lc-strengths">
+          <ul className="lc-wrap">
+            {strengths.map(({ Icon, title, text }) => (
+              <li key={title}><Icon aria-hidden="true" /><div><h3>{t(title)}</h3><span>{t(text)}</span></div></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="lc-enquiry" ref={formRef}>
+          <form className="lc-form" onSubmit={handleSubmit} noValidate>
+            <h2>{t('Request an Enquiry')}</h2>
+            <p>{t('Let us know your requirements and we\'ll get in touch shortly.')}</p>
+            <div className="lc-fields">
+              <div className="lc-field">
+                <label htmlFor="luxury-fullName">{t('Full Name')} <span>*</span></label>
+                <input {...fieldProps('fullName')} autoComplete="name" placeholder={t('Your name')} required />
+                {fieldError('fullName')}
+              </div>
+              <div className="lc-field">
+                <label htmlFor="luxury-whatsapp">{t('WhatsApp Number')} <span>*</span></label>
+                <input {...fieldProps('whatsapp')} type="tel" inputMode="tel" autoComplete="tel" placeholder="+974 0000 0000" required />
+                {fieldError('whatsapp')}
+              </div>
+              <div className="lc-field">
+                <label htmlFor="luxury-email">{t('Email Address')}</label>
+                <input {...fieldProps('email')} type="email" autoComplete="email" placeholder="you@example.com" />
+                {fieldError('email')}
+              </div>
+              <div className="lc-field">
+                <label htmlFor="luxury-preferredDate">{t('Preferred Date')}</label>
+                <input {...fieldProps('preferredDate')} type="date" onFocus={event => { event.target.min = today() }} />
+              </div>
+            </div>
+            <fieldset>
+              <legend>{t('What do you need?')} <small>{t('(Select all that apply)')}</small></legend>
+              <div className="lc-options">
+                {serviceOptions.map(option => (
+                  <label key={option}>
+                    <input type="checkbox" name="services" value={option} checked={values.services.includes(option)} onChange={toggleService} />
+                    {t(option)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <button className="lc-button lc-button-green lc-submit" type="submit" disabled={isSubmitting}>
+              <Send aria-hidden="true" />{t(isSubmitting ? 'Preparing enquiry…' : 'Send Enquiry')}
+            </button>
+            {sendsThroughWhatsapp && !status && <p className="lc-submit-note">{t('Opens in WhatsApp, ready for you to send.')}</p>}
+            {status && (
+              <div className={`lc-status lc-status-${status.kind}`} role={status.kind === 'error' ? 'alert' : 'status'}>
+                {status.message}
+                {status.kind !== 'success' && <> <a href={whatsappFallback} target="_blank" rel="noreferrer">{t('Continue in WhatsApp')}</a></>}
+              </div>
+            )}
+          </form>
+          <img src="/contact/fruit-and-roses.webp" alt={t('Fruit basket and a bouquet of pink and white roses on a marble table')} width="1222" height="845" loading="lazy" />
+        </section>
+
+        <section className="lc-faq">
+          <img className="lc-sprig lc-sprig-start" src="/contact/sprig.svg" alt="" width="220" height="330" loading="lazy" />
+          <div className="lc-wrap lc-faq-grid">
+            <div>
+              <h2>{t('Frequently Asked Questions')}</h2>
+              <p>{t('Find quick answers to common enquiries about our flowers, fruits and decoration services in Qatar.')}</p>
+            </div>
+            <div className="lc-faq-list">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index
+                return (
+                  <div className="lc-faq-item" key={faq.question}>
+                    <button type="button" aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? -1 : index)}>
+                      <span>{t(faq.question)}</span>
+                      {isOpen ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: reduceMotion ? 0 : 0.28 }}
+                        >
+                          <p>{t(faq.answer)}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="lc-closing">
+          <img src="/contact/closing.webp" alt="" width="1672" height="941" loading="lazy" />
+          <div>
+            <p className="lc-overline">{t('Leela Flowers and Fruits Cayambe')}</p>
+            <h2><AccentHeading text={t('Every Beautiful Arrangement Starts With a Conversation.')} /></h2>
+            <p>{t('Let\'s discuss your floral, fruit and decoration requirements.')}</p>
+            <button type="button" className="lc-button lc-button-gold" onClick={scrollToForm}>{t('Contact Our Team')}<ArrowRight aria-hidden="true" /></button>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
   )
 }
 
